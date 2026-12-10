@@ -150,7 +150,9 @@ test('verify_full that is not a simple command, an unknown branch or a refused e
   const st = await readDfState(jobWith(passing).root);
   const c = await independentVerify({ state: { ...st, job: { ...st.job, branch: 'job/does-not-exist' } }, pin: pinOf({ ...st, job: { ...st.job, branch: 'job/does-not-exist' } }), runnerFor, executionId: 'e1', scratchParent: scratch() });
   assert.ok(isErr(c) && c.error.code === 'VERIFY_HEAD_UNKNOWN');
-  const d = await independentVerify({ state: await readDfState(jobWith(passing, 'bash run.sh').root), pin: pinOf(await readDfState(jobWith(passing, 'bash run.sh').root)), runnerFor, executionId: 'e1', scratchParent: scratch() });
+  // one job for both the state and the pin (two jobs made in different minutes have different ids: a slow run failed on it)
+  const dState = await readDfState(jobWith(passing, 'bash run.sh').root);
+  const d = await independentVerify({ state: dState, pin: pinOf(dState), runnerFor, executionId: 'e1', scratchParent: scratch() });
   assert.ok(isErr(d) && d.error.code === 'COMMAND_DENIED', JSON.stringify(d));
 });
 

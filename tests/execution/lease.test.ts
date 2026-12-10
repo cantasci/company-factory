@@ -9,12 +9,17 @@ after(closeAll);
 test('one holder; takeover only after expiry with a new token; a stale holder is fenced out', { skip }, async () => {
   const { pool } = await freshSchema({ max: 12 });
   const lease = new LeaseManager(pool);
-  const grabs = await Promise.all(Array.from({ length: 10 }, (_, i) => lease.acquire('repo-1', `w${i}`, 1)));
+  // Concurrency with a long lease: on a heavily loaded machine (load average above 700 on 2026-12-10) ten acquirers spread
+  // over more than a 1-second lease, the first lease expired and a second acquirer took it over with token 2 — correct
+  // behaviour (takeover after expiry, new token), but not what this check is about.
+  const grabs = await Promise.all(Array.from({ length: 10 }, (_, i) => lease.acquire('repo-c', `w${i}`, 60)));
   assert.deepEqual(grabs.filter((t) => t !== null), [1], 'exactly one of 10 concurrent acquirers wins');
-  const a = `w${grabs.indexOf(1)}`;
+  // Expiry and fencing with one holder and a short lease.
+  const a = 'a';
+  assert.equal(await lease.acquire('repo-1', a, 3), 1);
   assert.deepEqual(await lease.fencedWrite('repo-1', a, 1, 'card T-01 merge'), { ok: true });
-  assert.equal(await lease.acquire('repo-1', 'b', 1), null, 'no takeover while the lease is live');
-  await new Promise((r) => setTimeout(r, 1300));
+  assert.equal(await lease.acquire('repo-1', 'b', 3), null, 'no takeover while the lease is live');
+  await new Promise((r) => setTimeout(r, 3300));
   assert.equal(await lease.acquire('repo-1', 'b', 30), 2);
   assert.equal(await lease.renew('repo-1', a, 1, 30), false);
   assert.deepEqual(await lease.fencedWrite('repo-1', a, 1, 'late write from A'), { ok: false, code: 'FENCED_OUT', current_token: 2 });

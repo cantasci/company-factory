@@ -15,6 +15,7 @@ import { readDfState } from '../../src/adapters/deliver-floor/state.ts';
 import { closeAll, conn, freshSchema, pgSkip } from '../support/pg.ts';
 import { dfSkip, NODE_REPO, PATH_DIRS, repoWith, sandbox, toPlanGate } from '../adapters/deliver-floor/support.ts';
 import { tempDir } from '../support/tmp.ts';
+import { APPROVED_TOOLS } from '../../src/mcp/approved-tools.ts';
 
 after(closeAll);
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -29,8 +30,7 @@ test('the person\'s commands: start shows Ruflo\'s advice and a signed plan; app
   symlinkSync(join(ROOT, 'node_modules'), join(plugin, 'runtime', 'node_modules'));
 
   const { pool, schema } = await freshSchema({ max: 2 });
-  assert.ok(!('error' in (await new PolicyStore(pool).set(MCP_TOOL_POLICY, { tools: { 'ruflo/guidance_recommend': { capability: 'repository_read', side_effects: 'workspace', retry_safe: false,
-    evidence: 'tests/plugin/commands.test.ts', args: { type: 'object', additionalProperties: false, required: ['task'], properties: { task: { type: 'string', maxLength: 4000 } } } } } }, { changedBy: 'test', reason: 'advice tool for the command test' }))));
+  assert.ok(!('error' in (await new PolicyStore(pool).set(MCP_TOOL_POLICY, { tools: { 'ruflo/guidance_recommend': APPROVED_TOOLS['ruflo/guidance_recommend']!.rule } }, { changedBy: 'test', reason: 'advice tool for the command test' }))));
   const data = join(ROOT, '.sandbox/s5', `cmd-${randomBytes(4).toString('hex')}`);
   mkdirSync(join(data, 'keys'), { recursive: true });
   symlinkSync(RUFLO, join(data, 'ruflo'));

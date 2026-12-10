@@ -5,6 +5,8 @@
 //   npx company-factory install [options]   install or repair; a second run reuses what is already correct
 //   npx company-factory doctor  [options]   check an install (the plugin copy Claude Code uses, the database, Ruflo, hooks)
 //   npx company-factory verify              check this package's files against the plugin manifest; changes nothing
+//   npx company-factory allow <tool>        allow an owner-approved Ruflo tool in the production tool policy (audited)
+//   npx company-factory revoke <tool>       take it out again
 //
 // Options: --data <dir> (default ~/.company-factory) · --claude-config <dir> (default $CLAUDE_CONFIG_DIR or ~/.claude) ·
 // --pg-port <port> (default 55432) · --pg-container <name> · --pg-volume <name> · --npm-cache <dir> (default <data>/npm-cache)
@@ -297,7 +299,7 @@ function installedPath() {
 }
 
 // ---------- main ----------
-const HELP = `usage: npx company-factory install|doctor|verify [--data <dir>] [--claude-config <dir>] [--pg-port <port>] [--pg-container <name>] [--pg-volume <name>] [--npm-cache <dir>] [--prefer-offline|--offline]`;
+const HELP = `usage: npx company-factory install|doctor|verify|allow <tool>|revoke <tool> [--data <dir>] [--claude-config <dir>] [--pg-port <port>] [--pg-container <name>] [--pg-volume <name>] [--npm-cache <dir>] [--prefer-offline|--offline]`;
 try {
   if (cmd === 'install') {
     say(`company-factory install → data folder ${data}`);
@@ -315,6 +317,17 @@ try {
     const where = installedPath();
     if (!where) fail('doctor', `${PLUGIN_ID} is not installed in ${claudeConfig}`, 'npx company-factory install');
     doctor(where);
+  } else if (cmd === 'allow' || cmd === 'revoke') {
+    const tool = argv[1] && !argv[1].startsWith('--') ? argv[1] : '';
+    if (!tool) fail(cmd, `which tool? npx company-factory ${cmd} <tool>`, 'for example: guidance_recommend');
+    const where = installedPath();
+    if (!where) fail(cmd, `${PLUGIN_ID} is not installed in ${claudeConfig}`, 'npx company-factory install');
+    const by = opt('--by', os.userInfo().username);
+    const r = run(process.execPath, ['--no-warnings', path.join(where, 'runtime', 'scripts', 'setup.ts'), cmd, tool, '--by', by], { env: { CF_DATA_DIR: data }, timeout: 60_000 });
+    if (!r.ok) fail(cmd, r.err || r.out, 'run npx company-factory doctor');
+    const res = JSON.parse(r.out.split('\n').at(-1));
+    log(cmd, true, res);
+    say(`✓ ${res.tool} ${cmd === 'allow' ? 'allowed' : 'revoked'}${res.changed ? ` (tool policy version ${res.version}, by ${by})` : ' already — nothing changed'}; allowed now: ${res.allowed.length ? res.allowed.join(', ') : 'none'}`);
   } else if (cmd === 'verify') {
     const problems = manifestProblems(path.join(PKG_MARKET, NAME));
     if (problems.length) { say(`✗ the package's plugin does not match its manifest:\n    - ${problems.slice(0, 20).join('\n    - ')}`); process.exitCode = 1; }

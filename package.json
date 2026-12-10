@@ -1,7 +1,7 @@
 {
   "name": "company-factory",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Apache-2.0",
   "description": "Software Factory Adapter & Policy layer between Deliver Floor (delivery state) and Ruflo (advice). Product skeleton; see docs/SKELETON-PLAN.md.",
   "type": "module",

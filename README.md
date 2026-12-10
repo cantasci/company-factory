@@ -32,7 +32,7 @@ delivery, and every decision is kept in a permanent audit record.
 ## Installation
 
 ```bash
-npx github:cantasci/company-factory#v0.1.0 install
+npx github:cantasci/company-factory#v0.1.1 install
 ```
 
 The installer checks the requirements before it changes anything, verifies the integrity of every file it installs,
@@ -40,11 +40,19 @@ sets up a local database, installs the Claude Code plugin and runs a health chec
 installation; it reuses what is already correct.
 
 ```bash
-npx github:cantasci/company-factory#v0.1.0 doctor    # check an existing installation
-npx github:cantasci/company-factory#v0.1.0 verify    # check the package's integrity only
+npx github:cantasci/company-factory#v0.1.1 doctor    # check an existing installation
+npx github:cantasci/company-factory#v0.1.1 verify    # check the package's integrity only
 ```
 
 Restart Claude Code after installing.
+
+Planning advice is off until you allow it. The tool is read-only for your repository; the change is recorded with who
+and when, and can be reverted:
+
+```bash
+npx github:cantasci/company-factory#v0.1.1 allow guidance_recommend
+npx github:cantasci/company-factory#v0.1.1 revoke guidance_recommend
+```
 
 ## Usage
 

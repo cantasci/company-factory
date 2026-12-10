@@ -18,15 +18,14 @@ import { LeaseManager } from '../../src/execution/lease.ts';
 import type { SigningKey } from '../../src/contract/plan.ts';
 import { closeAll, freshSchema, pgSkip } from '../support/pg.ts';
 import { dfSkip, dlConfig, git, repoWith, sandbox } from '../adapters/deliver-floor/support.ts';
+import { APPROVED_TOOLS } from '../../src/mcp/approved-tools.ts';
 
 after(closeAll);
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const CLI = join(ROOT, '.sandbox/r1/install/node_modules/@claude-flow/cli/bin/cli.js');
 const skip = pgSkip || dfSkip;
 const rufloSkip = skip || (existsSync(CLI) ? false : 'the pinned Ruflo sandbox install (.sandbox/r1/install) is missing');
-const ADVICE_RULE = { 'ruflo/guidance_recommend': { capability: 'repository_read', side_effects: 'workspace', retry_safe: false,
-  evidence: 'tests/adapters/ruflo/client.test.ts; tests/factory/flow.test.ts',
-  args: { type: 'object', additionalProperties: false, required: ['task'], properties: { task: { type: 'string', maxLength: 4000 } } } } };
+const ADVICE_RULE = { 'ruflo/guidance_recommend': APPROVED_TOOLS['ruflo/guidance_recommend']!.rule };
 const okAdvisor: Advisor = { call: async () => ({ ok: true, text: '{"recommendations":["test advice"]}', attempts: 1 }) };
 
 async function setup(o: { allowAdvice: boolean; advisor?: (gate: McpGate, run: string) => Advisor }) {

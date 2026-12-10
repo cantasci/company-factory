@@ -12,9 +12,11 @@ import { fileURLToPath } from 'node:url';
 import { tempDir } from '../support/tmp.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const VERSION = (JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string }).version;
+const V = VERSION.replace(/\./g, '\\.');
 const SPIKE_CACHE = join(ROOT, '.sandbox/r1/npmcache'), CACHE = join(ROOT, '.sandbox/npx/cache');
 const has = (bin: string, ...args: string[]) => spawnSync(bin, args, { stdio: 'ignore' }).status === 0;
-const skip = !process.env.CF_DOCKER_TESTS ? 'CF_DOCKER_TESTS not set: run scripts/test-full.sh'
+const skip = !process.env.CF_NPX_TESTS ? 'CF_NPX_TESTS not set: scripts/test-full.sh runs these alone, after the other tests'
   : !has('docker', 'info') ? 'Docker is not running' : !has('claude', '--version') ? 'the claude CLI is missing'
   : !existsSync(SPIKE_CACHE) ? 'the spike npm cache (.sandbox/r1/npmcache) is missing' : false;
 
@@ -32,19 +34,19 @@ test('npx company-factory install: installs, checks, repairs idempotently; refus
   const pkg = join(base, 'pkg'), home = join(base, 'home'), data = join(base, 'data'), claude = join(base, 'claude');
   mkdirSync(home); mkdirSync(claude);
   execFileSync(process.execPath, ['--no-warnings', join(ROOT, 'scripts/build-npm.ts'), '--out', pkg], { cwd: ROOT, stdio: 'ignore' });
-  const env = { ...process.env, HOME: home, npm_config_cache: CACHE, npm_config_update_notifier: 'false', CLAUDE_CONFIG_DIR: undefined, CF_DATA_DIR: undefined };
+  const env = { ...process.env, HOME: home, npm_config_cache: CACHE, npm_config_update_notifier: 'false', npm_config_audit: 'false', npm_config_fund: 'false', CLAUDE_CONFIG_DIR: undefined, CF_DATA_DIR: undefined };
   execFileSync('npm', ['pack', '--pack-destination', base], { cwd: pkg, env, stdio: 'ignore' });
-  const tgz = join(base, 'company-factory-0.1.0.tgz');
+  const tgz = join(base, `company-factory-${VERSION}.tgz`);
   const opts = ['--data', data, '--claude-config', claude, '--pg-port', pg.port, '--pg-container', pg.container, '--pg-volume', pg.volume, '--npm-cache', CACHE, '--prefer-offline'];
-  const npx = (cmd: string) => spawnSync('npx', ['--yes', `--package=${tgz}`, '--', 'company-factory', cmd, ...opts], { env, encoding: 'utf8', timeout: 15 * 60_000 });
+  const npx = (...a: string[]) => spawnSync('npx', ['--yes', `--package=${tgz}`, '--', 'company-factory', ...a, ...opts], { env, encoding: 'utf8', timeout: 15 * 60_000 });
 
   const first = npx('install');
   assert.equal(first.status, 0, first.stdout + first.stderr);
   for (const s of ['[1/8]', '[2/8]', '[3/8]', '[4/8]', '[5/8]', '[6/8]', '[7/8]', '[8/8]']) assert.ok(first.stdout.includes(s), s);
-  assert.match(first.stdout, /✓ company-factory 0\.1\.0: \d+ files match the manifest/);
+  assert.match(first.stdout, new RegExp(`✓ company-factory ${V}: \\d+ files match the manifest`));
   assert.match(first.stdout, /✓ Ruflo 3\.84\.2 installed and verified against the pinned lockfile/);
   assert.match(first.stdout, /migrations applied: 001_ledger\.sql.*008_df_plan_gate\.sql; config\.json and planning key written/);
-  assert.match(first.stdout, /✓ company-factory@company-factory 0\.1\.0 installed and enabled \(.*\/plugins\/cache\/company-factory\/company-factory\/0\.1\.0\)/);
+  assert.match(first.stdout, new RegExp(`✓ company-factory@company-factory ${V} installed and enabled \\(.*/plugins/cache/company-factory/company-factory/${V}\\)`));
   for (const c of ['config', 'database', 'ruflo', 'manifest', 'guard_hooks']) assert.match(first.stdout, new RegExp(`✓ ${c}: `), c);
   assert.match(first.stdout, /ℹ tool_policy: no Ruflo tool is allowed yet/, 'the installer allows no Ruflo tool (D-040, D-041)');
   for (const f of ['config.json', 'pg.password', 'keys/planner.key']) assert.equal(statSync(join(data, f)).mode & 0o777, 0o600, f);
@@ -55,6 +57,19 @@ test('npx company-factory install: installs, checks, repairs idempotently; refus
   const doctor = npx('doctor');
   assert.equal(doctor.status, 0, doctor.stdout + doctor.stderr);
   assert.match(doctor.stdout, /✓ manifest: .*matches its manifest/);
+
+  // the owner's tool decision (D-046): only approved rules, audited, reversible
+  const unknown = npx('allow', 'terminal_execute');
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stdout, /is not an approved tool; approved: ruflo\/guidance_recommend/);
+  const allowed = npx('allow', 'guidance_recommend', '--by', 'owner');
+  assert.equal(allowed.status, 0, allowed.stdout + allowed.stderr);
+  assert.match(allowed.stdout, /✓ ruflo\/guidance_recommend allowed \(tool policy version \d+, by owner\); allowed now: ruflo\/guidance_recommend/);
+  assert.match(npx('allow', 'guidance_recommend', '--by', 'owner').stdout, /allowed already — nothing changed/);
+  assert.match(npx('doctor').stdout, /ℹ tool_policy: allowed: ruflo\/guidance_recommend/);
+  const revoked = npx('revoke', 'guidance_recommend', '--by', 'owner');
+  assert.match(revoked.stdout, /✓ ruflo\/guidance_recommend revoked \(tool policy version \d+, by owner\); allowed now: none/);
+  assert.match(npx('doctor').stdout, /ℹ tool_policy: no Ruflo tool is allowed yet/);
 
   const again = npx('install');
   assert.equal(again.status, 0, again.stdout + again.stderr);
@@ -87,7 +102,7 @@ test('npx company-factory install: installs, checks, repairs idempotently; refus
 
 // The GitHub route (D-045): a release commit on `release` + tag, fetched by npx through git, exactly as
 // `npx github:cantasci/company-factory#v0.1.0` does — here from a throw-away bare repository instead of GitHub.
-test('release: the tagged release commit holds only the package, is idempotent, and npx installs it through git', { skip: !existsSync(SPIKE_CACHE) ? 'the spike npm cache is missing' : false }, () => {
+test('release: the tagged release commit holds only the package, is idempotent, and npx installs it through git', { skip: !process.env.CF_NPX_TESTS ? 'CF_NPX_TESTS not set: scripts/test-full.sh runs these alone, after the other tests' : !existsSync(SPIKE_CACHE) ? 'the spike npm cache is missing' : false }, () => {
   if (!existsSync(CACHE)) { mkdirSync(dirname(CACHE), { recursive: true }); execFileSync('/bin/cp', ['-cR', SPIKE_CACHE, CACHE]); }
   const base = tempDir('cf-rel-');
   const bare = join(base, 'origin.git'), home = join(base, 'home');
@@ -100,20 +115,20 @@ test('release: the tagged release commit holds only the package, is idempotent, 
   const mainCommit = execFileSync('/usr/bin/git', ['--git-dir', bare, 'commit-tree', empty, '-m', 'source'], { env: { ...process.env, ...who }, encoding: 'utf8' }).trim();
   execFileSync('/usr/bin/git', ['--git-dir', bare, 'update-ref', 'refs/heads/main', mainCommit]);
   const first = release();
-  assert.equal(first.tag, 'v0.1.0');
+  assert.equal(first.tag, `v${VERSION}`);
   const g = (...a: string[]) => execFileSync('/usr/bin/git', ['--git-dir', bare, ...a], { encoding: 'utf8' }).trim();
-  assert.equal(g('rev-parse', 'refs/tags/v0.1.0'), first.release);
+  assert.equal(g('rev-parse', `refs/tags/v${VERSION}`), first.release);
   assert.equal(g('rev-parse', 'refs/heads/release'), first.release);
   assert.deepEqual(g('ls-tree', '--name-only', 'release').split('\n').sort(), ['LICENSE', 'README.md', 'bin', 'package.json', 'plugin']);
-  assert.match(g('log', '-1', '--format=%B', 'release'), /Install: npx github:cantasci\/company-factory#v0\.1\.0 install/);
-  assert.deepEqual(release(), { release: first.release, tag: 'v0.1.0', unchanged: true }, 'the same content makes no second commit');
+  assert.match(g('log', '-1', '--format=%B', 'release'), new RegExp(`Install: npx github:cantasci/company-factory#v${V} install`));
+  assert.deepEqual(release(), { release: first.release, tag: `v${VERSION}`, unchanged: true }, 'the same content makes no second commit');
 
-  const env = { ...process.env, HOME: home, npm_config_cache: CACHE, npm_config_update_notifier: 'false' };
-  const npx = (...a: string[]) => spawnSync('npx', ['--yes', `--package=git+file://${bare}#v0.1.0`, '--', 'company-factory', ...a], { env, encoding: 'utf8', timeout: 5 * 60_000 });
+  const env = { ...process.env, HOME: home, npm_config_cache: CACHE, npm_config_update_notifier: 'false', npm_config_audit: 'false', npm_config_fund: 'false' };
+  const npx = (...a: string[]) => spawnSync('npx', ['--yes', `--package=git+file://${bare}#v${VERSION}`, '--', 'company-factory', ...a], { env, encoding: 'utf8', timeout: 5 * 60_000 });
   const v = npx('--version');
   assert.equal(v.status, 0, v.stdout + v.stderr);
-  assert.equal(v.stdout.trim(), '0.1.0');
+  assert.equal(v.stdout.trim(), VERSION);
   const verify = npx('verify');
   assert.equal(verify.status, 0, verify.stdout + verify.stderr);
-  assert.match(verify.stdout, /^✓ company-factory 0\.1\.0: \d+ plugin files match the manifest$/m);
+  assert.match(verify.stdout, new RegExp(`^✓ company-factory ${V}: \\d+ plugin files match the manifest$`, 'm'));
 });
