@@ -1,0 +1,255 @@
+# company-factory tests on postgres (PostgreSQL) 17.12 — 2026-12-08T05:08:36Z; node v22.23.2
+
+> company-factory@0.1.0 test
+> node --no-warnings --test "tests/**/*.test.ts"
+
+TAP version 13
+# Subtest: §32.3: $10 budget, three processes reserve $4 at the same instant → exactly two succeed
+ok 1 - §32.3: $10 budget, three processes reserve $4 at the same instant → exactly two succeed
+  ---
+  duration_ms: 2148.263708
+  type: 'test'
+  ...
+# Subtest: §32.8 parallel reservations never exceed the budget (20 processes × ~$1 → 9)
+ok 2 - §32.8 parallel reservations never exceed the budget (20 processes × ~$1 → 9)
+  ---
+  duration_ms: 3216.9785
+  type: 'test'
+  ...
+# Subtest: §32.8 idempotency: the same reservation or usage event, also concurrently, is counted once
+ok 3 - §32.8 idempotency: the same reservation or usage event, also concurrently, is counted once
+  ---
+  duration_ms: 50.367166
+  type: 'test'
+  ...
+# Subtest: §32.8 provider timeout: after TTL the reservation keeps its hold until usage arrives
+ok 4 - §32.8 provider timeout: after TTL the reservation keeps its hold until usage arrives
+  ---
+  duration_ms: 39.602
+  type: 'test'
+  ...
+# Subtest: §32.8 worker crash: reserved then died → settled fail-safe at the reserved amount
+ok 5 - §32.8 worker crash: reserved then died → settled fail-safe at the reserved amount
+  ---
+  duration_ms: 167.855292
+  type: 'test'
+  ...
+# Subtest: §32.8 USD, token and request limits are independent
+ok 6 - §32.8 USD, token and request limits are independent
+  ---
+  duration_ms: 106.171542
+  type: 'test'
+  ...
+# Subtest: §32.8 retry cost counts in the main budget and in its own cap
+ok 7 - §32.8 retry cost counts in the main budget and in its own cap
+  ---
+  duration_ms: 51.741792
+  type: 'test'
+  ...
+# Subtest: actual usage above the hold pauses the budget; meter failure pauses it too (§32.6)
+ok 8 - actual usage above the hold pauses the budget; meter failure pauses it too (§32.6)
+  ---
+  duration_ms: 64.25325
+  type: 'test'
+  ...
+# Subtest: §32.8 telemetry outage does not affect the ledger; ledger outage rejects (fail-closed)
+ok 9 - §32.8 telemetry outage does not affect the ledger; ledger outage rejects (fail-closed)
+  ---
+  duration_ms: 37.510458
+  type: 'test'
+  ...
+# Subtest: §32.4 pricing version is frozen per execution; an unknown price fails safe
+ok 10 - §32.4 pricing version is frozen per execution; an unknown price fails safe
+  ---
+  duration_ms: 34.754291
+  type: 'test'
+  ...
+# Subtest: §32.7 audit history is append-only: UPDATE, DELETE and TRUNCATE refused even for the owner
+ok 11 - §32.7 audit history is append-only: UPDATE, DELETE and TRUNCATE refused even for the owner
+  ---
+  duration_ms: 43.561834
+  type: 'test'
+  ...
+# Subtest: application role with INSERT/SELECT only on ledger_events runs the ledger; cannot rewrite history or prices
+ok 12 - application role with INSERT/SELECT only on ledger_events runs the ledger; cannot rewrite history or prices
+  ---
+  duration_ms: 57.716917
+  type: 'test'
+  ...
+# Subtest: JCS: RFC 8785 sample vector
+ok 13 - JCS: RFC 8785 sample vector
+  ---
+  duration_ms: 1.061375
+  type: 'test'
+  ...
+# Subtest: JCS: key order independent; rejects NaN, lone surrogates, undefined
+ok 14 - JCS: key order independent; rejects NaN, lone surrogates, undefined
+  ---
+  duration_ms: 0.263375
+  type: 'test'
+  ...
+# Subtest: valid signed plan → VALIDATED
+ok 15 - valid signed plan → VALIDATED
+  ---
+  duration_ms: 2.95225
+  type: 'test'
+  ...
+# Subtest: V2.1 §31.1 example as written (stages: []) is rejected by the schema (GAP-001/002)
+ok 16 - V2.1 §31.1 example as written (stages: []) is rejected by the schema (GAP-001/002)
+  ---
+  duration_ms: 1.295708
+  type: 'test'
+  ...
+# Subtest: unknown field rejected (no commands smuggled into a plan)
+ok 17 - unknown field rejected (no commands smuggled into a plan)
+  ---
+  duration_ms: 1.236583
+  type: 'test'
+  ...
+# Subtest: content change after signing → PLAN_HASH_MISMATCH; re-hash without the key → PLAN_SIGNATURE_INVALID
+ok 18 - content change after signing → PLAN_HASH_MISMATCH; re-hash without the key → PLAN_SIGNATURE_INVALID
+  ---
+  duration_ms: 3.755166
+  type: 'test'
+  ...
+# Subtest: unknown / revoked / expired key rejected
+ok 19 - unknown / revoked / expired key rejected
+  ---
+  duration_ms: 1.191291
+  type: 'test'
+  ...
+# Subtest: expiry, clock skew and maximum lifetime
+ok 20 - expiry, clock skew and maximum lifetime
+  ---
+  duration_ms: 1.7
+  type: 'test'
+  ...
+# Subtest: target binding: job mismatch, base commit, policy and context versions
+ok 21 - target binding: job mismatch, base commit, policy and context versions
+  ---
+  duration_ms: 2.380708
+  type: 'test'
+  ...
+# Subtest: stage graph: unknown dependency and cycle
+ok 22 - stage graph: unknown dependency and cycle
+  ---
+  duration_ms: 0.911042
+  type: 'test'
+  ...
+# Subtest: a test plan cannot exclude a mandatory suite (SPK-DF3 F9)
+ok 23 - a test plan cannot exclude a mandatory suite (SPK-DF3 F9)
+  ---
+  duration_ms: 0.372625
+  type: 'test'
+  ...
+# Subtest: assigned_scope rejects absolute paths and ..
+ok 24 - assigned_scope rejects absolute paths and ..
+  ---
+  duration_ms: 0.318833
+  type: 'test'
+  ...
+# Subtest: high risk without an approval requirement is invalid; with it → AWAITING_APPROVAL
+ok 25 - high risk without an approval requirement is invalid; with it → AWAITING_APPROVAL
+  ---
+  duration_ms: 0.459583
+  type: 'test'
+  ...
+# Subtest: idempotent resubmission, conflicts, replay of a finished execution
+ok 26 - idempotent resubmission, conflicts, replay of a finished execution
+  ---
+  duration_ms: 64.818833
+  type: 'test'
+  ...
+# Subtest: the same plan submitted 10 times concurrently registers exactly once
+ok 27 - the same plan submitted 10 times concurrently registers exactly once
+  ---
+  duration_ms: 55.62275
+  type: 'test'
+  ...
+# Subtest: 10 different plans racing for one execution_id: exactly one wins, the rest conflict
+ok 28 - 10 different plans racing for one execution_id: exactly one wins, the rest conflict
+  ---
+  duration_ms: 61.617916
+  type: 'test'
+  ...
+# Subtest: one holder; takeover only after expiry with a new token; a stale holder is fenced out
+ok 29 - one holder; takeover only after expiry with a new token; a stale holder is fenced out
+  ---
+  duration_ms: 1452.984667
+  type: 'test'
+  ...
+# Subtest: release frees the lease for the next holder (new token); a stale release is ignored; write log is append-only
+ok 30 - release frees the lease for the next holder (new token); a stale release is ignored; write log is append-only
+  ---
+  duration_ms: 57.699208
+  type: 'test'
+  ...
+# Subtest: the registry and docs/FEATURE-FLAGS.md list the same flags
+ok 31 - the registry and docs/FEATURE-FLAGS.md list the same flags
+  ---
+  duration_ms: 3.771708
+  type: 'test'
+  ...
+# Subtest: defaults: every capability is off, so the deterministic Deliver Floor flow runs (D-008)
+ok 32 - defaults: every capability is off, so the deterministic Deliver Floor flow runs (D-008)
+  ---
+  duration_ms: 0.337792
+  type: 'test'
+  ...
+# Subtest: a capability cannot be turned on before it is verified
+ok 33 - a capability cannot be turned on before it is verified
+  ---
+  duration_ms: 0.413875
+  type: 'test'
+  ...
+# Subtest: guardrails cannot be overridden, not even with their own value
+ok 34 - guardrails cannot be overridden, not even with their own value
+  ---
+  duration_ms: 1.186041
+  type: 'test'
+  ...
+# Subtest: unknown flags and bad values are errors, never ignored (cf. SPK-R1 F6 typo fail-open)
+ok 35 - unknown flags and bad values are errors, never ignored (cf. SPK-R1 F6 typo fail-open)
+  ---
+  duration_ms: 0.348125
+  type: 'test'
+  ...
+# Subtest: a verified module is effective only while the master switch is on
+ok 36 - a verified module is effective only while the master switch is on
+  ---
+  duration_ms: 0.307208
+  type: 'test'
+  ...
+# Subtest: the registry file itself is checked: module defaulting to on, mutable guardrail, duplicate, missing master
+ok 37 - the registry file itself is checked: module defaulting to on, mutable guardrail, duplicate, missing master
+  ---
+  duration_ms: 190.963625
+  type: 'test'
+  ...
+# Subtest: migration files are numbered, unique and ordered
+ok 38 - migration files are numbered, unique and ordered
+  ---
+  duration_ms: 3.372292
+  type: 'test'
+  ...
+# Subtest: applied once; a re-run applies nothing; 5 concurrent runners apply each migration exactly once
+ok 39 - applied once; a re-run applies nothing; 5 concurrent runners apply each migration exactly once
+  ---
+  duration_ms: 128.875166
+  type: 'test'
+  ...
+# Subtest: an applied migration whose file changed is refused (MIGRATION_CHANGED)
+ok 40 - an applied migration whose file changed is refused (MIGRATION_CHANGED)
+  ---
+  duration_ms: 49.733084
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6259.093875

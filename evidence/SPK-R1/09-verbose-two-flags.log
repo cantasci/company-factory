@@ -1,0 +1,68 @@
+[DEBUG] Command: init
+[DEBUG] Positional: []
+[DEBUG] Flags: {"minimal":true,"global":false,"verbose":true,"keepRiskySettings":false,"dropRiskySettings":false,"force":false,"full":false,"cloudMcp":false,"skipClaude":false,"noSignup":false,"noTelemetryPrompt":false,"onlyClaude":false,"noGlobal":false,"startAll":false,"startDaemon":false,"mods":true,"pluginInstall":true,"withEmbeddings":false,"embeddingModel":"Xenova/all-MiniLM-L6-v2","codex":false,"grok":false,"grokStatusline":false,"dryRun":false,"dual":false,"noCodexDetect":false,"noSkillsSh":false,"allAgents":false,"repin":false,"help":false,"version":false,"quiet":false,"format":"text","noColor":false,"interactive":true}
+[DEBUG] CWD: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/verbose1/p
+[DEBUG] Executing: init
+
+Initializing RuFlo V3
+
+RuFlo V3 initialized successfully!
+
+[OK] Provenance: ruflo 3.84.2 packages carry SLSA provenance from github.com/ruvnet/ruflo
+
++--------- Summary ----------+
+| Directories: 12 created    |
+| Files: 13 created          |
+| Skipped: 1 (already exist) |
++----------------------------+
+
++---------- Claude Code Integration ----------+
+| CLAUDE.md:   Swarm guidance & configuration |
+| Settings:    .claude/settings.json          |
+| Skills:      .claude/skills/ (6 skills)     |
+| MCP:         .mcp.json                      |
++---------------------------------------------+
+
++------------- V3 Runtime --------------+
+| Config:      .claude-flow/config.yaml |
+| Data:        .claude-flow/data/       |
+| Logs:        .claude-flow/logs/       |
+| Sessions:    .claude-flow/sessions/   |
++---------------------------------------+
+
+[INFO] Hooks: 4 hook types enabled in settings.json
+
+
+[INFO] Registering the core `ruflo` skill for cross-agent discovery (.agents/skills/ruflo/SKILL.md)…
+  ✓ ruflo skill materialized at .agents/skills/ruflo/SKILL.md — available to any agent in this project
+    Want all 267 plugin skills? npx skills add ruvnet/ruflo --all
+    Opt out next time: --no-skills-sh or RUFLO_NO_SKILLS_SH=1
+
+[OK] ruflo mods enabled in /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/verbose1/p/.claude/settings.json (backup: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/verbose1/p/.claude/settings.json.bak-ruflo-mods-1796673526604)
+  + enabledPlugins["ruflo-mods@ruflo"] = true
+  + enabledPlugins["ruflo-swarm@ruflo"] = true
+  + enabledPlugins["ruflo-console@ruflo"] = true
+  + enabledPlugins["ruflo-protector@ruflo"] = true
+  + extraKnownMarketplaces.ruflo
+  + env.CLAUDE_CODE_ENABLE_FUNCTION_HOOKS = "1"
+  marketplace: github ruvnet/ruflo
+ruflo-mods and ruflo-console run only where Claude Code function hooks are on: with them off, or the rollout switch off, they do nothing and the classic hooks keep every event.
+ruflo-swarm's commands, skills and agents load without function hooks; with them on, ruflo-swarm is also a mod that can run host commands (pane actions you start).
+Each teammate's first trusted interactive Claude Code start clones github.com/ruvnet/ruflo; a headless claude -p on a fresh config loads nothing.
+Optional hardening: pluginConfigs["ruflo-mods@ruflo"].options.modTrust = "refuse-risky" with modTrustAllow, in user or managed settings (project settings cannot set it).
+claude plugin step skipped (CI set).
+[WARN] No ruflo marketplace clone yet, so nothing was scanned (ADR-509): ruflo-mods@ruflo, ruflo-swarm@ruflo, ruflo-console@ruflo, ruflo-protector@ruflo enabled unscanned; Claude Code clones it on the first trusted start. Run ruflo mods install again after that to scan it.
+Run these to make the plugins loadable:
+  cd "/Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/verbose1/p"
+  claude plugin marketplace add ruvnet/ruflo --scope project
+  claude plugin install ruflo-mods@ruflo --scope project
+  claude plugin install ruflo-swarm@ruflo --scope project
+  claude plugin install ruflo-console@ruflo --scope project
+  claude plugin install ruflo-protector@ruflo --scope project
+
+Try it — open Claude Code here and paste:
+  Use a ruflo swarm to review this repo: find the riskiest module, write tests for it, and summarise what you changed.
+
+Background workers: ruflo daemon start · health check: ruflo doctor
+Harness readiness: ruflo metaharness score (5-dim scorecard)
+[DEBUG] Completed in 521ms

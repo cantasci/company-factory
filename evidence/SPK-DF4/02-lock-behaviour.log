@@ -1,0 +1,14 @@
+== T1: 12 parallel 'dl jobset .settings.p_N=N' on job JOB-20261207-2133-r4-probe (lost-update check)
+keys present: 12 / 12   (took 3 s)
+seal still valid: yes
+
+== T2: a live lock holder whose lock directory is older than 2 minutes
+holder: created .work/.lock-job, mtime set 3 min back (simulates a dl write that has been running 3 min)
+  -> jobset exit=0 after 1 s
+lock dir after: REMOVED by the second writer
+settings.stolen = true
+
+== T3: a fresh lock (mtime now) blocks the writer (control, 5 s window)
+  after 5 s writer still waiting: not yet
+  writer finished after 5 s
+  settings.waited = true

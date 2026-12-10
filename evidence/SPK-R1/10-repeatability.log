@@ -1,0 +1,6 @@
+init --minimal --no-global            run1 proj_files=17   home_CLAUDE.md=no
+init --minimal --no-global            run2 proj_files=17   home_CLAUDE.md=no
+init --minimal --no-global            run3 proj_files=17   home_CLAUDE.md=no
+init --minimal --no-global --verbose  run1 proj_files=17   home_CLAUDE.md=no
+init --minimal --no-global --verbose  run2 proj_files=17   home_CLAUDE.md=no
+init --minimal --no-global --verbose  run3 proj_files=17   home_CLAUDE.md=no

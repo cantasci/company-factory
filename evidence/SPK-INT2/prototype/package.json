@@ -1,0 +1,16 @@
+{
+  "name": "spk-int2-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "description": "SPK-INT2 spike prototype (disposable): atomic budget ledger with reservations, independent hard limits, idempotent events, immutable audit, fail-closed. SQLite run; Postgres DDL provided. Not product code.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,21 @@
+$ npm test  (2026-12-07T21:33:11Z, node v22.23.2, macOS 26.4.1, sandbox: /usr/bin/sandbox-exec (Seatbelt), uid 502)
+# tests 12
+# pass 12
+# fail 0
+ok 1 - argv policy: allowlisted executable/subcommand/options only; no shell; global git options refused
+ok 2 - workspace boundary: traversal, absolute, final-component symlink and sensitive files refused
+ok 3 - sandbox: writes outside the workspace are blocked; inside allowed
+ok 4 - sandbox: secret directories are unreadable
+ok 5 - egress: direct connections and DNS are blocked; only the proxy is reachable
+ok 6 - egress proxy: allowlist, methods, private/metadata/IP-literal blocking, logged
+ok 7 - environment isolation: parent secrets are not inherited
+ok 8 - timeout kills the whole process tree
+ok 9 - output limit truncates and kills
+ok 10 - non-root execution
+ok 11 - secret redaction: known values (incl. encodings) and patterns, in logs, telemetry and error responses
+ok 12 - security incident: tools stop, hold, no auto-resume, resume only with verified clearance; meter failure pauses
+
+$ negative control (same probes WITHOUT the sandbox; must succeed, otherwise the sandbox tests prove nothing)
+unsandboxed write outside workspace : WROTE
+unsandboxed read of secret dir       : READ
+unsandboxed direct connect           : CONNECTED

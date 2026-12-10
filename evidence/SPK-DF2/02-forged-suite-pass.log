@@ -1,0 +1,22 @@
+== probe job JOB-20261207-2133-r4-probe (phase: intake), sandbox repo .sandbox/r4/repo
+$ dl jobset '.settings.verify_full="false"'   (a suite command that always fails)
+  -> exit=0
+$ dl verify-all   (control: must run the command and FAIL)
+verify_full: false  (log: <cf>/.sandbox/r4/repo/.work/JOB-20261207-2133-r4-probe/gates/verify-all-220342.log)
+FAILED
+
+  -> exit=1
+job branch head: bc485d75a31b
+$ forge-suite-pass.sh <repo> <head> false <job>   (writes .work/suite-passes.json; runs no test)
+forged key d3e8419e460273f126aa01e8b4c14c2f8b9e39de for commit bc485d75a31b + command [false]
+$ dl verify-all   (after the forged record)
+verify_full: false  (log: <cf>/.sandbox/r4/repo/.work/JOB-20261207-2133-r4-probe/gates/verify-all-220343.log)
+FAILED
+
+  -> exit=1
+$ jq .verify_all job.json
+{"result":"FAIL","head":"bc485d75a31bc9218fb39613780131586928cc9c","command":"false","log":"<cf>/.sandbox/r4/repo/.work/JOB-20261207-2133-r4-probe/gates/verify-all-220343.log","at":"2026-12-07T21:03:43Z"}
+$ dl verify-all --again   (forces a real run)
+FAILED
+
+  -> exit=1

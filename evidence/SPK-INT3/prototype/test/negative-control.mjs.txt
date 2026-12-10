@@ -1,0 +1,13 @@
+// Negative control: the same probe scripts WITHOUT sandbox-exec must succeed, otherwise the sandbox tests prove nothing.
+import http from 'node:http'; import { execFile } from 'node:child_process'; import { promisify } from 'node:util'; import { mkdtempSync, mkdirSync, writeFileSync, realpathSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+const root = realpathSync(mkdtempSync(join(tmpdir(), 'int3c-'))); const W = join(root, 'ws'), OUT = join(root, 'outside'), SD = join(root, 'secret-dir');
+for (const d of [W, OUT, SD]) mkdirSync(d); writeFileSync(join(SD, 'key.txt'), 'x');
+writeFileSync(join(W, 'write.mjs'), `import { writeFileSync } from 'node:fs'; try { writeFileSync(process.argv[2], 'x'); console.log('WROTE'); } catch (e) { console.log('ERR ' + e.code); }`);
+writeFileSync(join(W, 'read.mjs'), `import { readFileSync } from 'node:fs'; try { readFileSync(process.argv[2]); console.log('READ'); } catch (e) { console.log('ERR ' + e.code); }`);
+writeFileSync(join(W, 'net.mjs'), `import net from 'node:net'; const s = net.connect(Number(process.argv[3]), process.argv[2]); s.on('connect', () => { console.log('CONNECTED'); s.end(); }); s.on('error', (e) => console.log('ERR ' + e.code));`);
+const up = http.createServer((_q, s) => s.end('ok')); await new Promise((r) => up.listen(0, '127.0.0.1', r));
+const run = async (...a) => (await promisify(execFile)(process.execPath, a, { cwd: W })).stdout.trim();
+console.log('unsandboxed write outside workspace :', await run('write.mjs', join(OUT, 'x.txt')));
+console.log('unsandboxed read of secret dir       :', await run('read.mjs', join(SD, 'key.txt')));
+console.log('unsandboxed direct connect           :', await run('net.mjs', '127.0.0.1', String(up.address().port)));
+up.close();

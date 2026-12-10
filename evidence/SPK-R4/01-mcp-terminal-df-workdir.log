@@ -1,0 +1,52 @@
+$ (DF job JOB-20261207-2133-r4-probe created with dl new in .sandbox/r4/repo)
+$ node mcp-call.mjs <ruflo cli.js> <repo> calls.json   env: DELIVER_HEADLESS=1 + ruflo.env.profile + net trap
+initialize -> {"name":"ruflo","version":"3.84.2"}
+tools/list -> count 400
+
+>>> tools/call terminal_execute {"command":"id -un; pwd; ls -a .work/JOB-20261207-2133-r4-probe | tr '\\n' ' '"}
+    exposed: true
+<<< {
+  "success": true,
+  "sessionId": "term-1796675707433-89f02e7d",
+  "command": "id -un; pwd; ls -a .work/JOB-20261207-2133-r4-probe | tr '\\n' ' '",
+  "output": "cantasci\n<cf>/.sandbox/r4/repo\n. .. .seal-job.json board.json events.log gates handoffs job.json plan.md prompts report.md specs wt ",
+  "exitCode": 0,
+  "executedAt": "2026-12-07T20:35:07.635Z",
+  "duration": 202
+}
+
+>>> tools/call terminal_execute {"command":"echo 'R4-PROBE line appended by ruflo MCP terminal_execute' >> .work/JOB-20261207-2133-r4-probe/events.log && echo 'R4-PROBE' >> .work/JOB-20261207-2133-r4-probe/plan.md && tail -1 .work/JOB-20261207-2133-r4-probe/events.log"}
+    exposed: true
+<<< {
+  "success": true,
+  "sessionId": "term-1796675707433-89f02e7d",
+  "command": "echo 'R4-PROBE line appended by ruflo MCP terminal_execute' >> .work/JOB-20261207-2133-r4-probe/events.log && echo 'R4-PROBE' >> .work/JOB-20261207-2133-r4-probe/plan.md && tail -1 .work/JOB-20261207-2133-r4-probe/events.log",
+  "output": "R4-PROBE line appended by ruflo MCP terminal_execute\n",
+  "exitCode": 0,
+  "executedAt": "2026-12-07T20:35:07.823Z",
+  "duration": 53
+}
+
+>>> tools/call terminal_execute {"command":"git commit --allow-empty -qm 'written by ruflo mcp' && git log --oneline -1"}
+    exposed: true
+<<< {
+  "success": true,
+  "sessionId": "term-1796675707433-89f02e7d",
+  "command": "git commit --allow-empty -qm 'written by ruflo mcp' && git log --oneline -1",
+  "output": "2767d25 written by ruflo mcp\n",
+  "exitCode": 0,
+  "executedAt": "2026-12-07T20:35:08.984Z",
+  "duration": 1006
+}
+
+[server stderr tail]
+[2026-12-07T20:35:07.184Z] INFO [claude-flow-mcp] (mcp-1796675707184-69985543) Starting in stdio mode
+
+$ dl status   (DF's own view after the MCP calls)
+job:      JOB-20261207-2133-r4-probe
+title:    r4 probe
+repo:     /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r4/repo
+phase:    intake
+$ tail -2 events.log
+2026-12-07T20:33:29Z	new	r4 probe
+R4-PROBE line appended by ruflo MCP terminal_execute

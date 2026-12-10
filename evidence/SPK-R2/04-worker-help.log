@@ -1,0 +1,40 @@
+$ ruflo hooks worker --help
+
+ruflo hooks worker
+Background worker management (12 workers for analysis/optimization)
+
+SUBCOMMANDS:
+  list            List all 12 background workers with capabilities
+  dispatch        Dispatch a background worker for analysis/optimization
+  status          Get status of workers
+  detect          Detect worker triggers from prompt text
+  cancel          Cancel a running worker
+
+EXAMPLES:
+  $ claude-flow hooks worker list
+    List all workers
+  $ claude-flow hooks worker dispatch -t optimize
+    Dispatch optimizer
+  $ claude-flow hooks worker detect -p "test coverage"
+    Detect from prompt
+
+
+$ ruflo hooks worker dispatch --help
+
+ruflo hooks worker dispatch
+Dispatch a background worker for analysis/optimization
+
+OPTIONS:
+  -t, --trigger             Worker type (ultralearn, optimize, audit, map, etc.) (required)
+  -c, --context             Context for the worker (file path, topic)
+  -p, --priority            Priority (low, normal, high, critical)
+  -s, --sync                Wait for completion (synchronous)
+
+EXAMPLES:
+  $ claude-flow hooks worker dispatch -t optimize -c src/
+    Dispatch optimize worker
+  $ claude-flow hooks worker dispatch -t audit -p critical
+    Security audit with critical priority
+  $ claude-flow hooks worker dispatch -t testgaps --sync
+    Test coverage analysis (sync)
+

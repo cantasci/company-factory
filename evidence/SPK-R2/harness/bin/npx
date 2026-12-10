@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fake npx for SPK-R2: records the call and fails, so no package is fetched.
+printf '%s npx %s\n' "$(date -u +%FT%TZ)" "$*" >> "$R2_NPX_LOG"
+exit 1

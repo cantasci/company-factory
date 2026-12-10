@@ -1,0 +1,1356 @@
+$ tests/run.sh @081a352 (PATH=sandbox/bin:/usr/bin:/usr/bin:/bin, HOME/TMPDIR=sandbox)  start=2026-12-07T20:05:24Z
+Node 22: node --test <directory> fails (MODULE_NOT_FOUND) — caught before it costs an attempt
+  [32m✔[0m a directory argument to node --test is found (with or without /, after options); files, globs and none are fine
+macOS bash 3.2
+  [32m✔[0m dl, hooks and scripts parse and run on bash 3.2 (no case in $( ), no bare empty arrays, no bash-4 features)
+scope matcher
+  [32m✔[0m ** spans directories
+  [32m✔[0m * stays in one segment
+  [32m✔[0m {a,b} alternatives
+  [32m✔[0m **/ matches zero directories
+repo + job
+  [32m✔[0m dl new returns id with ascii slug
+  [32m✔[0m job dir + integration worktree
+  [32m✔[0m job registered for the hooks
+  [32m✔[0m node_modules (no slash) excluded
+  [32m✔[0m second dl new refused while a job is active
+  [32m✔[0m dl -C works from outside the repo
+  [32m✔[0m dl next names the playbook file of the phase the job is in
+  [32m✔[0m every working phase has its playbook file (dl playbook <phase>)
+  [32m✔[0m …and dl playbook alone is SKILL.md
+  [32m✔[0m SKILL.md holds setup, invariants and resume only (under 16 KB)
+  [32m✔[0m …no phase section in it
+planning guards
+  [32m✔[0m planning refused while roles are incomplete
+  [32m✔[0m roles check names the missing always-on roles
+  [32m✔[0m dl jobset refuses an expression that reads instead of changes (seen live: job.json became the string "npm test")
+  [32m✔[0m …job.json is left as it was
+  [32m✔[0m dl jobset refuses dropping the job's identity too
+  [32m✔[0m planning refused before the readiness review
+  [32m✔[0m phase readiness with valid roles
+  [32m✔[0m readiness check fails without readiness.json
+  [32m✔[0m applicable items follow the roles (backend: ARC-layer; no mobile items)
+  [32m✔[0m a missing item and a decision without source are errors
+  [32m✔[0m …both reported
+  [32m✔[0m a quote that is not in the request is an error (an interpretation, not a decision)
+  [32m✔[0m a decision from the request without its quote is an error
+  [32m✔[0m an answer from the human needs no quote
+  [32m✔[0m a language picked out of habit is refused: the choice must quote what in the request points to it
+  [32m✔[0m …and name the alternatives it weighed
+  [32m✔[0m a best-fit choice with the request's words and the alternatives is the team's decision
+file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo/[eval1]:1
+import checkJobRoles from '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs'; console.log(JSON.stringify(checkJobRoles({"phase":"intake","stack":[],"roles":[{"role":"ba","agent":"business-analyst"},{"role":"qa","agent":"qa-tester"},{"role":"backend-lead","agent":"ecc:architect"},{"role":"backend","agent":"backend-dev"}]}, loadCatalog())))
+       ^^^^^^^^^^^^^
+SyntaxError: The requested module '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs' does not provide an export named 'default'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
+file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo/[eval1]:1
+import  loadCatalog from '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs'; console.log(JSON.stringify(checkJobRoles({"phase":"intake","stack":[],"roles":[{"role":"ba","agent":"business-analyst"},{"role":"qa","agent":"qa-tester"},{"role":"backend-lead","agent":"ecc:architect"},{"role":"backend","agent":"backend-dev"}]}, loadCatalog())))
+        ^^^^^^^^^^^
+SyntaxError: The requested module '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs' does not provide an export named 'default'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
+  [32m✔[0m a repo without code may start with no stack reviewer (the language is decided at readiness)…
+file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo/[eval1]:1
+import checkJobRoles from '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs'; const j={"phase":"intake","stack":[],"roles":[{"role":"ba","agent":"business-analyst"},{"role":"qa","agent":"qa-tester"},{"role":"backend-lead","agent":"ecc:architect"},{"role":"backend","agent":"backend-dev"}]}; j.phase='planning'; console.log(JSON.stringify(checkJobRoles(j, loadCatalog())))
+       ^^^^^^^^^^^^^
+SyntaxError: The requested module '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs' does not provide an export named 'default'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
+file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo/[eval1]:1
+import  loadCatalog from '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs'; const j={"phase":"intake","stack":[],"roles":[{"role":"ba","agent":"business-analyst"},{"role":"qa","agent":"qa-tester"},{"role":"backend-lead","agent":"ecc:architect"},{"role":"backend","agent":"backend-dev"}]}; j.phase='planning'; console.log(JSON.stringify(checkJobRoles(j, loadCatalog())))
+        ^^^^^^^^^^^
+SyntaxError: The requested module '/Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/roles.mjs' does not provide an export named 'default'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
+  [32m✔[0m …but not into planning
+  [32m✔[0m the stack check is in the playbook: no default language, the best fit for the requirements
+  [32m✔[0m a product-shaping item may not be n/a because of a repo convention (seen live: no database, from CLAUDE.md)
+  [32m✔[0m …nor be decided from a repo file
+  [32m✔[0m …nor be left to the PM
+  [32m✔[0m …while the human's answer or the request's own words settle it
+  [32m✔[0m new dependencies are the human's call too: not ruled out by a repo convention
+  [32m✔[0m dl decide refuses a product-shaping item even when it is marked pm
+  [32m✔[0m a quote from the repo file named in the source counts (whitespace-insensitive)
+  [32m✔[0m a product-shaping item is settled by a standard that states it, quoted (source standard: <file>)
+  [32m✔[0m …not by words the standard does not hold
+  [32m✔[0m …not by a standard the job does not have
+  [32m✔[0m …and not without its words
+  [32m✔[0m a missing architecture is an error
+  [32m✔[0m an open item is reported as a question
+  [32m✔[0m QUESTIONS.md lists the open question
+  [32m✔[0m planning refused while a question is open
+  [32m✔[0m next asks the human the open question
+  [32m✔[0m awaiting_clarification
+  [32m✔[0m agents cannot answer readiness questions
+  [32m✔[0m headless sessions cannot answer them either
+  [32m✔[0m the PM cannot decide a business question
+  [32m✔[0m the human's answer is recorded
+  [32m✔[0m answer stored with source human + history of the question
+  [32m✔[0m readiness.md carries the decision
+  [32m✔[0m dl reopen puts an answered item back to the human
+  [32m✔[0m …same question, asked again, the rejected answer kept in its history
+  [32m✔[0m …and QUESTIONS.md asks it again
+  [32m✔[0m next asks the PM to decide an implementation detail
+  [32m✔[0m planning refused while a PM decision is open
+  [32m✔[0m PM-owned items are not put to the human
+  [32m✔[0m the PM decides it with a rationale
+  [32m✔[0m recorded with source pm: michael + rationale
+  [32m✔[0m reopening his own decision gives it back to Michael, not to the human (live run 75)
+  [32m✔[0m …its question unchanged, and not in QUESTIONS.md
+  [32m✔[0m …he decides it anew
+  [32m✔[0m agents cannot record PM decisions
+  [32m✔[0m phase planning once nothing is open
+  [32m✔[0m planning froze readiness.json (sha256 in job.json)
+  [32m✔[0m in planning Michael may still write board.json with a script (the Leads' cards)
+  [32m✔[0m role cards generated on planning
+  [32m✔[0m a role added after planning wrote the role cards gets its card too (live run 75: the blind reviewer had none)
+  [32m✔[0m a full-path job keeps a lead role from planning on: the Leads cut the cards
+  [32m✔[0m …the light path has none: the BA cuts its cards
+  [32m✔[0m role cards carry kind rules + project facts
+  [32m✔[0m empty board is invalid
+  [32m✔[0m executing refused without approval
+  [32m✔[0m cards without BA specs are rejected
+  [32m✔[0m a spec without Given/When/Then is rejected
+  [32m✔[0m valid board passes
+  [32m✔[0m a spec over the limit is refused, with what to cut
+  [32m✔[0m …a fix card's spec is smaller: only the behaviour the fix changes
+  [32m✔[0m …the same spec passes on a planned card
+  [32m✔[0m a card's context over the limit is refused
+  [32m✔[0m …a limit set to 0 is off
+  [32m✔[0m …back within the limits
+  [32m✔[0m agent outside selected roles rejected
+  [32m✔[0m unknown AC reference rejected
+  [32m✔[0m no-op verify rejected
+  [32m✔[0m parallel scope overlap warned
+  [32m✔[0m scope escaping repo rejected
+  [32m✔[0m dependency cycle rejected
+  [32m✔[0m approve refused outside the waiting phase
+  [32m✔[0m awaiting_plan_approval
+  [32m✔[0m next asks the human
+  [32m✔[0m reject needs a note
+  [32m✔[0m next shows the revision
+  [32m✔[0m executing refused after rejection
+  [32m✔[0m re-entering the gate clears the old answer
+  [32m✔[0m executing after approval
+execution guards
+  [32m✔[0m next dispatches independent cards
+  [32m✔[0m card with unmerged deps refused
+  [32m✔[0m card state merged refused
+  [32m✔[0m card state running refused
+  [32m✔[0m worktree_setup ran (node_modules symlink)
+  [32m✔[0m max_parallel enforced
+  [32m✔[0m git add -A does not commit the node_modules symlink
+  [32m✔[0m integrate refused before gate
+  [32m✔[0m gate T-01 passes
+  [32m✔[0m gate moves running → review
+  [32m✔[0m integrate refused before review
+  [32m✔[0m next asks for QA after the gate
+  [32m✔[0m review refused before QA
+  [32m✔[0m qa needs a summary
+  [32m✔[0m QA without integration tests is refused
+  [32m✔[0m QA that changes product code is refused
+  [32m✔[0m QA 'pass' with failing QA tests is refused (dl runs qa_verify)
+  [32m✔[0m QA failure re-dispatches the dev
+  [32m✔[0m gate fails when the dev edits a QA test
+  [32m✔[0m gate fails when the dev deletes a QA test
+On branch job/JOB-20261207-2105-siparis-iptali--T-01
+nothing to commit, working tree clean
+  [32m✔[0m gate runs the QA tests after a QA round
+  [32m✔[0m gate passes once the dev's fix satisfies the QA tests
+  [32m✔[0m QA pass recorded (qa_verify green)
+  [32m✔[0m next asks for the review after QA
+  [32m✔[0m integrate T-01
+  [32m✔[0m rename out of scope is caught
+  [32m✔[0m next re-dispatches a failed gate
+  [32m✔[0m review refused on a failed gate
+  [32m✔[0m untracked file fails the gate
+  [32m✔[0m gate T-02 passes on attempt 2
+  [32m✔[0m last attempt with changes → BLOCK
+  [32m✔[0m max_attempts enforced
+  [32m✔[0m a blocked card is Michael's to decide — the human is not asked after the start
+  [32m✔[0m …dropping it needs the reason
+  [32m✔[0m no questions for the human after the start
+  [32m✔[0m Michael records a decision of his own
+  [32m✔[0m …in the event log
+  [32m✔[0m integrate T-02 after human retry
+  [32m✔[0m a running card's verify command can be fixed (a form Node 22 rejects is refused by the validator)
+  [32m✔[0m the gate refuses a node --test directory before running it…
+  [32m✔[0m …without using an attempt or recording a FAIL
+  [32m✔[0m …and the fix is one command on the running card
+  [32m✔[0m merge conflict → exit 3
+  [32m✔[0m conflicted merge aborted cleanly
+Auto-merging src/index.mjs
+CONFLICT (add/add): Merge conflict in src/index.mjs
+Automatic merge failed; fix conflicts and then commit the result.
+  [32m✔[0m integrate refused: QA/review were for the old commit
+  [32m✔[0m integrate T-03 after resolving
+integration + delivery (merge_mode=local)
+  [32m✔[0m next moves to integrating
+  [32m✔[0m phase integrating
+  [32m✔[0m closing refused before verify-all
+  [32m✔[0m verify-all passes
+  [32m✔[0m verify-all again on the same head keeps the pass, runs nothing (live run 70: a fresh session ran it twice)
+  [32m✔[0m …dl verify-all --again runs it anyway
+  [32m✔[0m …with a log of its own
+  [32m✔[0m closing
+  [32m✔[0m approve merge no longer exists
+  [32m✔[0m ship refused while report.md is the template
+  [32m✔[0m next asks for the report
+  [32m✔[0m ship refuses a report that does not account for every AC of the plan (a missing row)…
+  [32m✔[0m …an AC without its status
+  [32m✔[0m …or without its evidence
+  [32m✔[0m done refused before shipping
+  [32m✔[0m ship (local) merges into the base
+  [32m✔[0m the PR body lists every change to a card's tests, with its reason (a weaker check is the human's to see)
+  [32m✔[0m …the change itself and why
+  [32m✔[0m …with the reason given
+  [32m✔[0m the PR body lists Michael's own decisions
+  [32m✔[0m …with the reason
+  [32m✔[0m local merge delivered the cards, phase done
+  [32m✔[0m the job's record is in the repo with its code (.deliver/jobs/<job>: request, readiness, plan, report, board, events)
+  [32m✔[0m …the record's report is the final PR body (with the contract changes)
+  [32m✔[0m …the request in the asker's words
+  [32m✔[0m …the board keeps every card's gate, QA and review verdicts
+  [32m✔[0m …with paths relative to the repo (no machine paths)
+  [32m✔[0m …committed by dl in the repo's commit format
+hooks
+  [32m✔[0m stop-guard blocks the owner with open cards
+  [32m✔[0m …but lets a role session of the code driver with the same transcript stop (only Michael is held to the board)
+  [32m✔[0m stop-guard ignores other sessions
+  [32m✔[0m stop-guard ignores agent sessions (a subagent id), wherever they are
+  [32m✔[0m …but Michael with his shell cd'ed into a card worktree is still Michael (held to the board)
+  [32m✔[0m stop-guard gives up after stop_guard_max
+  [32m✔[0m interactive: waiting for background agents is allowed
+  [32m✔[0m interactive, a card in review and no agent at work: Michael is held (its QA/review is his to start)
+  [32m✔[0m …an agent sent to work and not back yet: Michael may wait for it (it reports back on its own)
+  [32m✔[0m …once it is back and the card waits on him, he is held again
+  [32m✔[0m headless: Michael may not stop while agents run in the foreground flow
+  [32m✔[0m agent-guard: headless background dispatch is denied
+  [32m✔[0m agent-guard: headless foreground dispatch is fine
+  [32m✔[0m headless, a wave done and none at work: dl next says CHECKPOINT — a fresh session for the next wave
+  [32m✔[0m …only headless (an interactive session is not cut)
+  [32m✔[0m headless with open cards: Michael is held
+  [32m✔[0m dl checkpoint records the safe point
+  [32m✔[0m …and Michael may end his session there
+  [32m✔[0m …the fresh session gets the work, not another checkpoint
+  [32m✔[0m …once anything happens after it, he is held to the board again
+  [32m✔[0m a checkpoint is refused while a card is at work (its agent would die with the session)
+  [32m✔[0m an agent cannot take a checkpoint
+  [32m✔[0m agent-guard: headless dispatch without an explicit false is denied (subagents default to background)
+  [32m✔[0m agent-guard: headless with background tasks disabled lets any dispatch through (no background mode exists)
+  [32m✔[0m agent-guard: the string "false" counts as foreground
+  [32m✔[0m agent-guard: interactive background dispatch is fine
+  [32m✔[0m push to main denied
+  [32m✔[0m push refspec to main denied
+  [32m✔[0m force push denied
+  [32m✔[0m job branch push allowed for Michael
+  [32m✔[0m an agent outside a card worktree cannot push
+  [32m✔[0m Michael's own dl review is allowed with his shell inside a card worktree (seen live: refused before)
+  [32m✔[0m rm -rf .work denied
+  [32m✔[0m the main session (Michael / Claude itself, subagent mode) cannot reset a card worktree
+  [32m✔[0m …nor merge into one, even with its shell cd'ed inside
+  [32m✔[0m …nor commit in the integration worktree
+  [32m✔[0m a QA/dev subagent pushes its card branch with git -C <its worktree> (refused before: the shell's directory was used)
+  [32m✔[0m …but not another branch from there
+  [32m✔[0m …reading is fine (git log / status / diff)
+  [32m✔[0m the dev subagent commits in its own worktree
+  [32m✔[0m git in the repo outside .work is not affected
+  [32m✔[0m subagent dl integrate denied
+  [32m✔[0m subagent dl status allowed
+  [32m✔[0m Michael dl gate allowed
+  [32m✔[0m dl phase --force denied
+  [32m✔[0m headless self-approval denied
+  [32m✔[0m subagent dl qa denied
+  [32m✔[0m the playbook's "$DL" form is recognised: headless self-answer denied
+  [32m✔[0m …and ${DL} with -C too
+  [32m✔[0m a subagent calling "$DL" gate is denied
+  [32m✔[0m a script writing board.json once work has started is denied (phase executing)
+  [32m✔[0m …so is a redirect into job.json
+  [32m✔[0m …while reading them stays allowed
+  [32m✔[0m dl itself refuses a human decision in an unattended session, whatever it is called by
+  [32m✔[0m interactive approval allowed
+  [32m✔[0m unrelated commands allowed
+  [32m✔[0m dev may write in its card worktree
+  [32m✔[0m dev may write its handoff
+  [32m✔[0m dev may not write the main checkout
+  [32m✔[0m dev may not write board.json
+  [32m✔[0m dev may not write the integration worktree
+  [32m✔[0m dev may not write the main checkout through a symlinked path
+  [32m✔[0m …nor a new file in a new folder there
+  [32m✔[0m …while its card worktree stays writable that way
+  [32m✔[0m a role session of the code driver may write in its card worktree
+  [32m✔[0m …and not in the main checkout (it is a role, not Michael)
+  [32m✔[0m Michael may write plan.md
+  [32m✔[0m Michael may not write product code
+  [32m✔[0m other sessions are not restricted
+  [32m✔[0m writes outside the repo are ignored
+  [32m✔[0m subagent-log appends the agent's summary, with its full id (what SendMessage needs)
+  [32m✔[0m subagent-log skips Claude Code's own helper forks (no agent type)
+the project's config file (.deliver.json): written from what the repo says; per-role defaults reach the job
+  [32m✔[0m the first /deliver in a repo writes its config file
+  [32m✔[0m …complete: verify, merge mode, roles, with its schema
+  [32m✔[0m …and says where each value came from
+  [32m✔[0m npm's placeholder test script is not a test suite: verify_full stays empty
+  [32m✔[0m the lockfile names the package manager (pnpm), typecheck runs before the tests
+  [32m✔[0m Python with uv: uv run pytest, uv sync in each worktree
+  [32m✔[0m a repo with a project per folder: each one's tests, in its folder
+  [32m✔[0m the repo's own Makefile test target wins
+  [32m✔[0m the fixed ports a test setup starts its servers on are found (live: 5173 and 8101 made QA runs wait for each other)
+  [32m✔[0m …a port read from the environment is not one (9000 comes from OTHER_PORT)
+  [32m✔[0m …and the evidence says to name them in settings.ports
+  [32m✔[0m a repo without code: no test command and no language assumed
+  [32m✔[0m …valid against the shipped schema's keys
+  [32m✔[0m dl config shows what applies (kit defaults ⊕ .deliver.json)
+  [32m✔[0m per-role defaults from .deliver.json reach the job's roles — and QA gets one seat per developer seat
+  [32m✔[0m …logged
+  [32m✔[0m …a QA count somebody gave is kept
+  [32m✔[0m …one developer seat: one QA seat
+  [32m✔[0m …also where the terminal forces colour (run 54: node coloured the count and dl could not read it)
+  [32m✔[0m six jobsets at once: none is lost (they run one at a time)
+  [32m✔[0m …a role that names its own model keeps it (qa: opus from the request, not the default sonnet), logged
+plugin install: the kit's agents are namespaced, job files keep plain names
+  [32m✔[0m ROLES.md names kit agents with the plugin prefix
+  [32m✔[0m …and says to call them by those names
+  [32m✔[0m …ECC agents keep their own namespace
+  [32m✔[0m the role card names the agent to call
+  [32m✔[0m job.json keeps the plain name
+  [32m✔[0m a copied install (no plugin) keeps plain names
+  [32m✔[0m an installed plugin loaded from its source folder is detected
+  [32m✔[0m …and not when the plugin is not installed
+architecture: mixed stacks, frozen decisions, seats, parallel assignment
+  [32m✔[0m a Go service reviewed by the Java reviewer is rejected
+  [32m✔[0m a component owned by a non-dev role is rejected
+  [32m✔[0m 4 Spring Boot + 1 Go service + a separately owned DB: valid
+  [32m✔[0m readiness.md shows the architecture table
+  [32m✔[0m backend role card names Spring Boot and Go skills per component
+  [32m✔[0m database role card lists only the db component
+  [32m✔[0m the Go reviewer's card lists only the Go service
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/arch/.work/JOB-20261207-2110-micro/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/arch/.work/JOB-20261207-2110-micro/gates/baseline-211035.log)
+  [32m✔[0m cards on three components validate
+  [32m✔[0m a card reaching outside its component is rejected
+  [32m✔[0m a component spanning code and test directories accepts cards in all of them
+  [32m✔[0m …and still rejects a directory it does not list
+  [32m✔[0m a component listed as single files accepts cards scoped to exactly those files
+  [32m✔[0m …but not a file that merely starts with one of their names
+  [32m✔[0m a backend dev on the database component is rejected
+  [32m✔[0m editing the frozen readiness/architecture is refused
+  [32m✔[0m agents cannot unfreeze
+  [32m✔[0m concurrent assignment: exactly one of two cards gets the single database seat
+  [32m✔[0m an idle seat with work says so (backend#1 → T-01)
+  [32m✔[0m …and so does the second seat
+  [32m✔[0m dl seats lists every seat with its next card
+  [32m✔[0m no backend seat idle once both work
+  [32m✔[0m kanban shows seat utilisation
+  [32m✔[0m two backend devs work in parallel on seats backend#1 and backend#2, each on its own branch
+  [32m✔[0m …each on its own card branch
+  [32m✔[0m a third backend card waits: both backend seats are busy
+  [32m✔[0m assignment records michael + seat
+  [32m✔[0m kanban shows 3 cards in progress
+  [32m✔[0m local tracker renders kanban.html with seats
+traceability: card changes, jobset limits, seals
+  [32m✔[0m jobset cannot move the phase
+  [32m✔[0m jobset cannot approve a gate
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/trace/.work/JOB-20261207-2111-trace/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/trace/.work/JOB-20261207-2111-trace/gates/baseline-211152.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m jobset cannot clear the frozen hash
+  [32m✔[0m Michael's direct board edit is denied by the write-guard
+  [32m✔[0m an edit through any other tool breaks the seal: dl stops
+  [32m✔[0m only a human may reseal
+  [32m✔[0m the human reseals after inspecting
+  [32m✔[0m the reseal is in the event log
+  [32m✔[0m dl card set changes a field with a reason
+  [32m✔[0m card history keeps from/to/reason
+  [32m✔[0m an invalid change is reverted
+  [32m✔[0m …and the board is unchanged
+  [32m✔[0m after the start dl card add is refused: a new card goes through the planning roles
+  [32m✔[0m dl fix open opens F-1
+  [32m✔[0m dl next: the Lead cuts it first (FIX-CUT)
+  [32m✔[0m dl fix add is refused without the Lead's cards
+  [32m✔[0m dl next: then the BA specs them (FIX-SPEC)
+  [32m✔[0m …every card: dl fix add is refused while one has no spec
+  [32m✔[0m dl next: then FIX-ADD
+  [32m✔[0m dl fix add puts both on the board with the next ids
+  [32m✔[0m …the fix's tmp ids become T-ids in depends_on, each card names its fix, has its role's agent and its spec
+  [32m✔[0m dl fix list shows the fix and the cards it became
+  [32m✔[0m dl card continue still adds its continuation card after the start (not a fix: same scope, same spec)
+  [32m✔[0m after the start a fix card is cut by the roles and gets the next id (dl fix open → Lead → BA → dl fix add)
+  [32m✔[0m a dev card reaching another card's QA tests is rejected
+tracker: jira (contract stub of Jira REST v3) — statuses, comments, branch links
+  [32m✔[0m dl tracker check: signed in, project, issue types, a status per column, Blocks — before any job
+  [32m✔[0m …a missing credential is named
+  [32m✔[0m …a project the user cannot see fails
+  [32m✔[0m …a workflow without a column's status fails, naming it
+  [32m✔[0m doctor runs the same check for a Jira repo
+  [32m✔[0m …and names missing Jira credentials
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/jira-repo/.work/JOB-20261207-2112-jira-flow/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/jira-repo/.work/JOB-20261207-2112-jira-flow/gates/baseline-211254.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m executing opens an epic (WL-1) and one issue per card under it
+  [32m✔[0m T-02 depends_on T-01 becomes a 'Blocks' issue link
+  [32m✔[0m issues carry job, role and component labels
+  [32m✔[0m the card branch carries the issue key (Jira's Development panel links it)
+  [32m✔[0m dl pushed the card branch
+  [32m✔[0m assignment → In Progress
+  [32m✔[0m the branch is a remote link on the issue
+  [32m✔[0m …and in the description
+  [32m✔[0m gate PASS → QA
+  [32m✔[0m QA pass → Code Review
+  [32m✔[0m merge → Done
+  [32m✔[0m the roles' results are comments on the issue (gate, QA, review, assignment)
+  [32m✔[0m a missing workflow status is reported, the gate result stands
+  [32m✔[0m dl status shows the tracker error
+  [32m✔[0m board.json (the source of truth) is unaffected by the tracker outage
+  [32m✔[0m an agent may push its own card branch
+  [32m✔[0m …but not another card's branch
+  [32m✔[0m …nor the job branch
+  [32m✔[0m …nor main
+  [32m✔[0m …nor a force push of its own branch
+  [32m✔[0m …and must name the branch
+tests/run.sh: line 789: 31157 Terminated: 15          STUB_STATUSES_FILE="$JSF" node "$HERE/tests/jira-stub.mjs" "$JS" > "$TMP/jira.port"  (wd: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo)
+tracker: asana (contract stub) — check, open, columns, dependencies, comments, branch
+  [32m✔[0m asana: dl tracker check — signed in, the board, a column for every stage
+  [32m✔[0m asana: …a missing credential is named
+  [32m✔[0m asana: …a board without a column fails, naming it — nothing is added to your board
+  [32m✔[0m asana: doctor runs the same check
+  [32m✔[0m asana: …and names a missing credential
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/asana-repo/.work/JOB-20261207-2114-asana-flow/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/asana-repo/.work/JOB-20261207-2114-asana-flow/gates/baseline-211418.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m asana: executing opens the job and one item per card under it, in your existing board
+  [32m✔[0m asana: T-02 depends_on T-01 becomes the tool's own dependency
+  [32m✔[0m asana: a ready card is in To Do
+  [32m✔[0m asana: assignment → In Progress
+  [32m✔[0m asana: the branch is in the description
+  [32m✔[0m asana: gate PASS → QA
+  [32m✔[0m asana: QA pass → Code Review
+  [32m✔[0m asana: merge → Done
+  [32m✔[0m asana: the roles' results are comments (gate, QA, review, assignment)
+  [32m✔[0m asana: a column removed mid-job is reported, the gate result stands
+  [32m✔[0m asana: …board.json is unaffected
+tests/run.sh: line 820: 41428 Terminated: 15          STUB_COLUMNS_FILE="$TC" node "$HERE/tests/tracker-stubs.mjs" "$k" "$TS" > "$TP"  (wd: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo)
+tracker: linear (contract stub) — check, open, columns, dependencies, comments, branch
+  [32m✔[0m linear: dl tracker check — signed in, the board, a column for every stage
+  [32m✔[0m linear: …a missing credential is named
+  [32m✔[0m linear: …a board without a column fails, naming it — nothing is added to your board
+  [32m✔[0m linear: doctor runs the same check
+  [32m✔[0m linear: …and names a missing credential
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/linear-repo/.work/JOB-20261207-2115-linear-flow/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/linear-repo/.work/JOB-20261207-2115-linear-flow/gates/baseline-211513.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m linear: executing opens the job and one item per card under it, in your existing board
+  [32m✔[0m linear: T-02 depends_on T-01 becomes the tool's own dependency
+  [32m✔[0m linear: a ready card is in To Do
+  [32m✔[0m linear: the card branch carries the issue key
+  [32m✔[0m linear: assignment → In Progress
+  [32m✔[0m linear: the branch is in the description
+  [32m✔[0m linear: gate PASS → QA
+  [32m✔[0m linear: QA pass → Code Review
+  [32m✔[0m linear: merge → Done
+  [32m✔[0m linear: the roles' results are comments (gate, QA, review, assignment)
+  [32m✔[0m linear: a column removed mid-job is reported, the gate result stands
+  [32m✔[0m linear: …board.json is unaffected
+tests/run.sh: line 820: 46328 Terminated: 15          STUB_COLUMNS_FILE="$TC" node "$HERE/tests/tracker-stubs.mjs" "$k" "$TS" > "$TP"  (wd: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo)
+tracker: github (contract stub) — check, open, columns, dependencies, comments, branch
+  [32m✔[0m github: dl tracker check — signed in, the board, a column for every stage
+  [32m✔[0m github: …a missing credential is named
+  [32m✔[0m github: …a board without a column fails, naming it — nothing is added to your board
+  [32m✔[0m github: doctor runs the same check
+  [32m✔[0m github: …and names a missing credential
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/github-repo/.work/JOB-20261207-2115-github-flow/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/github-repo/.work/JOB-20261207-2115-github-flow/gates/baseline-211732.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m github: executing opens the job and one item per card under it, in your existing board
+  [32m✔[0m github: T-02 depends_on T-01 becomes the tool's own dependency
+  [32m✔[0m github: a ready card is in To Do
+  [32m✔[0m github: assignment → In Progress
+  [32m✔[0m github: the branch is in the description
+  [32m✔[0m github: gate PASS → QA
+  [32m✔[0m github: QA pass → Code Review
+  [32m✔[0m github: merge → Done
+  [32m✔[0m github: the roles' results are comments (gate, QA, review, assignment)
+  [32m✔[0m github: a column removed mid-job is reported, the gate result stands
+  [32m✔[0m github: …board.json is unaffected
+tests/run.sh: line 820: 51157 Terminated: 15          STUB_COLUMNS_FILE="$TC" node "$HERE/tests/tracker-stubs.mjs" "$k" "$TS" > "$TP"  (wd: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo)
+tracker switch mid-job (the human's /deliver:tracker): Jira → Linear
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/sw/repo/.work/JOB-20261207-2118-switch/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/sw/repo/.work/JOB-20261207-2118-switch/gates/baseline-211832.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m a card's tracker record says which tool made it
+  [32m✔[0m Claude may not switch the tracker (bash-guard)
+  [32m✔[0m a tracker not set up in .deliver.json is refused — nothing changes
+  [32m✔[0m …naming what is missing
+  [32m✔[0m …the job keeps Jira
+  [32m✔[0m /deliver:tracker switches once the new tracker passes its check
+  [32m✔[0m …the job's tracker is Linear now
+  [32m✔[0m …logged with who and why
+  [32m✔[0m Linear gets its own job issue and the cards under it — never Jira's epic key as a parent
+  [32m✔[0m …each card in its current column (T-01 In Progress)
+  [32m✔[0m …the Jira links stay in the card's and the job's history
+  [32m✔[0m the flow goes on in Linear (gate → QA); Jira keeps what it had
+  [32m✔[0m …without a tracker error
+  [32m✔[0m switching to the tracker it already has is refused
+tests/run.sh: line 891: 57581 Terminated: 15          node "$HERE/tests/jira-stub.mjs" "$SWS/jira.json" > "$SWS/j.port"  (wd: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo)
+tests/run.sh: line 891: 57582 Terminated: 15          node "$HERE/tests/tracker-stubs.mjs" linear "$SWS/linear.json" > "$SWS/l.port"  (wd: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/repo)
+ECC specialists: decisions bring their reviewers; every reviewer must approve
+  [32m✔[0m an accessibility decision without the a11y role is an error
+  [32m✔[0m …a performance decision likewise
+  [32m✔[0m security is suggested, not forced
+  [32m✔[0m with ecc:a11y-architect, ecc:performance-optimizer and ecc:doc-updater on the job the readiness passes
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 31 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ecc/.work/JOB-20261207-2118-spec/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ecc/.work/JOB-20261207-2118-spec/gates/baseline-211859.log)
+  [32m✔[0m an unknown reviewer role is rejected
+  [32m✔[0m next names both reviewers
+  [32m✔[0m one approval leaves the card pending
+  [32m✔[0m integrate refused while a reviewer is pending
+  [32m✔[0m a role that is not the card's reviewer is refused
+  [32m✔[0m a specialist's 'changes' makes the card 'changes'
+  [32m✔[0m next re-dispatches with the a11y finding
+  [32m✔[0m both approvals on the same commit → approve
+  [32m✔[0m …and the card merges
+robustness: dl next at full capacity with many ready cards (was SIGPIPE 141)
+  [32m✔[0m dl next survives a full board (5 runs)
+commit hygiene: no AI attribution, optional role trailer
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/commits/.work/JOB-20261207-2119-commits/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/commits/.work/JOB-20261207-2119-commits/gates/baseline-211915.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m role cards state the commit rule
+  [32m✔[0m a Claude co-author trailer fails the gate
+  [32m✔[0m a 'Generated with Claude Code' line fails the gate
+  [32m✔[0m a clean history passes
+  [32m✔[0m role_in_message on: a commit without 'Role:' fails
+  [32m✔[0m …and passes with the trailer
+commit messages follow the repo's convention — the devs', QA's and dl's own merges; its hooks are never skipped
+  [32m✔[0m detected: commitlint config → Conventional Commits, enforced
+  [32m✔[0m …from the history when no tool enforces it
+  [32m✔[0m …plain when neither says so
+  [32m✔[0m readiness → executing is refused (the readiness review and its freeze cannot be skipped)
+  [32m✔[0m readiness → integrating is refused
+  [32m✔[0m dl new keeps the detected convention with the job
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/cc-cl/.work/JOB-20261207-2119-notch-change/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/cc-cl/.work/JOB-20261207-2119-notch-change/gates/baseline-212101.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m role cards give the devs and QA this repo's commit format
+  [32m✔[0m the gate refuses a card commit outside the repo's convention (a hook skipped is caught too)
+  [32m✔[0m …and passes once it follows it
+  [32m✔[0m QA's commits must be recorded before the card goes anywhere else (dl wt add refuses)
+  [32m✔[0m dl's own merge commit follows the convention and passes the repo's hook: "chore: merge T-01 - notch change"
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/cc-cl/.work/JOB-20261207-2121-second/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/cc-cl/.work/JOB-20261207-2121-second/gates/baseline-212145.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m a hook refusing every merge message: exit 5, the hook's own words, 'not a conflict' — never 're-dispatch the dev'
+  [32m✔[0m …nothing half-merged, the card still waits in review
+  [32m✔[0m …Michael sets commit.merge_message and the merge goes through, the hook still run
+tracker factory: a new tracker is one file in bin/trackers/
+  [32m✔[0m an unknown tracker kind is refused at dl new
+  [32m✔[0m …and the message lists the registered ones, including the new file
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/tk/.work/JOB-20261207-2122-tk/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/tk/.work/JOB-20261207-2122-tk/gates/baseline-212244.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m the new tracker receives open, sync and branch with no other change
+knowledge: standards, memory
+  [32m✔[0m a lesson without what happened is refused (no lessons on assumptions)
+  [32m✔[0m company standard's Must reaches the dev role
+  [32m✔[0m applies_to filters roles
+  [32m✔[0m project standard overrides the company one
+  [32m✔[0m reviewer gets the review standards
+  [32m✔[0m only Must bullets are copied (rest by reference)
+  [32m✔[0m memory: a learned lesson reaches the next role cards
+  [32m✔[0m dl knowledge new writes the brand template into the project's knowledge
+  [32m✔[0m …and never overwrites a filled-in one
+  [32m✔[0m …an unknown template is named with the ones there are
+  [32m✔[0m a filled-in brand rule reaches the reviewer with its id
+  [32m✔[0m rules still holding {{…}} reach no role card…
+  [32m✔[0m …and are named as not filled in
+  [32m✔[0m brand rules follow applies_to (not the backend dev)
+  [32m✔[0m the reviewer card says each MUST is answered by id
+  [32m✔[0m the BA card says a standard settles only what it states
+  [32m✔[0m dl knowledge must lists the rules a reviewer answers, by id
+  [32m✔[0m …company ones included
+suite_runs card — QA pass runs the whole suite: tests that pass alone can break it together (seen live: two sovereign_support.py helpers)
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/qafull/.work/JOB-20261207-2123-qa-full/readiness.md
+baseline: PASS  (test -z "$(find test -name "*.mjs" | sed "s#.*/##" | sort | uniq -d)" · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/qafull/.work/JOB-20261207-2123-qa-full/gates/baseline-212349.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m a QA pass is refused when the whole suite fails with the dev's and QA's tests together
+  [32m✔[0m …and says what to look for and whose file it is
+  [32m✔[0m …no pass was recorded
+  [32m✔[0m …the suite's log is kept beside the QA log
+  [32m✔[0m a QA fail is recorded as before (the suite is run for a pass)
+  [32m✔[0m after QA renames its helper the pass goes through
+  [32m✔[0m the gate, QA's run and the whole suite each record how long they took
+  [32m✔[0m dl timeline shows each card's test runs and how long Michael waited on them
+A QA pass runs the card's component suite when the architecture gives it one (live job: 23 whole-suite runs, 19 min median)
+  [32m✔[0m a component suite that proves nothing is refused at readiness
+  [32m✔[0m readiness.md shows the suite each component's QA pass runs
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/qacomp/.work/JOB-20261207-2124-qa-component/readiness.md
+baseline: PASS  (touch "$HOME/whole-suite" · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/qacomp/.work/JOB-20261207-2124-qa-component/gates/baseline-212436.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m a QA pass is refused when the component's suite fails, and says which suite
+  [32m✔[0m …after the fix the pass goes through
+  [32m✔[0m …it ran the app component's suite, not the whole one
+  [32m✔[0m …and the card records which suite ran
+  [32m✔[0m right after the merge the job branch runs the card's component suite — the card that breaks it is named at once
+  [32m✔[0m …the merge itself stands
+  [32m✔[0m …the check is kept on the card
+  [32m✔[0m …and dl next asks for a fix card in that component now
+When the suite runs (suite_runs batch/end), a hung suite after a merge, a lockfile merge, verify-all's blame, dl wt rm of QA's worktree
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/suiteruns/.work/JOB-20261207-2124-suite-runs/readiness.md
+baseline: PASS  (if test -e "$HOME/vf-fail"; then echo "FAILED src/a/x.py::test_x"; echo "  location: file://$PWD/it/b/t.test.mjs:3:1"; echo "at file:///usr/lib/node/x.js:1"; exit 1; fi · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/suiteruns/.work/JOB-20261207-2124-suite-runs/gates/baseline-212521.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m suite_runs batch: another card of the component passed QA and waits for its review — the suite waits for it (live run 72b)
+  [32m✔[0m …and did not run
+  [32m✔[0m …it runs once after the last of them, and says so
+  [32m✔[0m …one run for two merges; both cards share its result
+  [32m✔[0m a suite after a merge whose dl was stopped half way is not taken as checked: dl next says to run it again
+  [32m✔[0m …the job does not go on to integrating meanwhile
+  [32m✔[0m …dl merge-check runs it again and records the result
+  [32m✔[0m a suite that hangs after a merge is stopped (STALLED) — the lane goes on
+  [32m✔[0m …within its limit (suite_timeout_min, a fraction of a minute here), not the suite's 30 s
+  [32m✔[0m …dl next asks for a fix card in that component
+  [32m✔[0m a merge that changed a lockfile runs worktree_setup again in the integration worktree
+  [31m✘[0m end: MERGED: T-04 → job/JOB-20261207-2124-suite-runs
+  [32m✔[0m a batched suite whose partner did not merge is owed: dl next says to run it
+  [32m✔[0m …integrating waits for it
+  [32m✔[0m …dl merge-check runs it
+  [32m✔[0m dl wt rm removes the card's QA worktree too (live job: half-written tests left behind)
+  [32m✔[0m a gate that fails on QA's own wrong test
+  [32m✔[0m QA's commits after a failed gate (qa_scope only) are QA's: the next gate takes them and passes, no new dev attempt
+  [32m✔[0m …and the event log says so
+  [32m✔[0m an unrecorded QA-test commit on top still counts as the dev's — and the gate says how to record QA's
+  [32m✔[0m dl qa-commit refuses a commit that changes more than QA's tests
+  [32m✔[0m dl qa-commit records QA's commit
+  [32m✔[0m …then the gate takes it as QA's round and passes, with no attempt lost (live run 71)
+  [32m✔[0m …the gate log and the event log say so
+  [32m✔[0m …but a dev commit below QA's recorded one that changes a QA test still fails the gate
+  [32m✔[0m verify-all names the merged cards whose files its failures point to
+  [32m✔[0m …also when the runner names them by their absolute path in the worktree (node's file:///…: live run 74 named no card)
+  [32m✔[0m …and only those (a path outside the worktree names no card)
+A suite that passed is not run again on the same files (suite_reuse): the last merge runs the whole suite, verify-all and the next baseline reuse it
+  [32m✔[0m the baseline runs the whole suite once
+  [32m✔[0m the first of two merges runs no suite (batch: the other card merges next)
+  [32m✔[0m the last open card's merge runs the whole suite, and says so
+  [32m✔[0m …once, in place of the component's suite
+  [32m✔[0m …both merges share its result
+  [32m✔[0m verify-all on the same commit does not run it again
+  [32m✔[0m …no third run, and the pass is recorded with where it came from
+  [32m✔[0m …the event log says it was not run
+  [32m✔[0m dl verify-all --again runs it anyway
+  [32m✔[0m the next job's baseline on the files the last job verified is not run
+  [32m✔[0m …recorded as a pass, with where it came from
+  [32m✔[0m dl baseline --again runs it anyway
+  [32m✔[0m changed files: the suite runs
+  [32m✔[0m suite_reuse false: every suite runs every time
+The code driver (dl run, settings.driver code): the cards are run by a program, Michael only where judgment is needed
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2129-driver/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2129-driver/gates/baseline-212940.log)
+  [32m✔[0m Michael's session with the driver is shown only what needs his judgment — no dispatch, no gate
+  [32m✔[0m …the driver itself reads the whole of dl next
+  [32m✔[0m dl run takes the cards from dispatch to merge: dev → gate → QA → review → integrate, with no Michael
+  [32m✔[0m …QA wrote each card's tests while the dev built it, and the pass is recorded with the tests QA named per AC — no QA agent to run them
+  [32m✔[0m …tests that fail on the dev's commit go back to the same QA session (QA-RUN); its commit is recorded as QA's, no dev attempt
+  [32m✔[0m …a review that asks for changes sends the card back to the same dev session with the blocking items
+  [32m✔[0m …the feedback is in the dev's second prompt
+  [32m✔[0m a blind reviewer's blocking finding is not the driver's to decide: it stops for Michael (exit 10)
+  [32m✔[0m …and says what is his, with where the finding is
+  [32m✔[0m …dl next points Michael to it
+  [32m✔[0m after Michael's triage the driver goes on: the dev again, both reviews, merged — and the phase moves to integrating
+  [32m✔[0m the event log has every agent run of the driver, as the timeline reads them
+  [32m✔[0m …and what each run cost, as Claude Code reports it (src=cc)
+  [32m✔[0m …per card and role
+  [32m✔[0m …so the cost is Claude Code's, not an estimate
+  [32m✔[0m …(not marked estimated)
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 13 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2131-driver-light/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2131-driver-light/gates/baseline-213135.log)
+  [32m✔[0m light path: the developer's role card says it writes the card's tests too
+  [32m✔[0m …and no longer forbids qa_scope
+  [32m✔[0m …the reviewer's says every acceptance criterion is checked against a test
+  [32m✔[0m light path with the driver: the developer's own tests are run by dl (qa pass from its AC-MAP), reviewed, merged
+  [32m✔[0m …two agent runs for the card: the developer and the reviewer — no QA agent
+  [32m✔[0m …the gate says whose tests they are
+  [32m✔[0m dl wt qa is refused on the light path
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2131-driver-limit/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2131-driver-limit/gates/baseline-213202.log)
+  [32m✔[0m a usage limit in an agent stops the driver (exit 3) and records nothing against the card
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2132-driver-budget/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/driver/.work/JOB-20261207-2132-driver-budget/gates/baseline-213225.log)
+  [32m✔[0m the budget used up: the driver starts nothing (no card assigned, no attempt used) and stops (exit 4)
+  [32m✔[0m …saying the human raises it
+  [32m✔[0m …and the headless loop stops on it, for the human
+Stack tests run the moment the cards they need are merged — never left for the end (live job: 5 failures at verify-all, a 2.2-hour round)
+  [32m✔[0m a stack test that proves nothing is refused
+  [32m✔[0m …stack_after naming the card itself
+  [32m✔[0m …or an unknown card
+  [32m✔[0m a card with stack tests and the cards they need is valid
+  [32m✔[0m every test run dl makes gets its card's port base and a run id (live job: fixed ports 8101 / 5173 collided)
+  [32m✔[0m dl env: the same for an agent's own runs — each card its 50 ports, its QA worktree apart
+  [32m✔[0m a merged card's stack tests wait while a card they need is not merged
+  [32m✔[0m …and dl stack-test says which card they wait for
+  [32m✔[0m the moment T-02 merges, dl next says to run T-01's stack tests
+  [32m✔[0m …integrating is refused until they pass (not left for the end)
+  [32m✔[0m dl stack-test runs them on the job branch: T-02 broke them
+  [32m✔[0m …with the job branch's own port base
+  [32m✔[0m the machine stays awake while dl runs tests, until that dl ends (macOS: caffeinate -i -w <dl's pid>)
+  [32m✔[0m a failed run prints its last lines and where the rest is — Michael re-reads every line he reads (live: 427 M tokens)
+  [32m✔[0m …only the last 8
+  [32m✔[0m …DL_VERBOSE=1 prints them all
+  [32m✔[0m …keep_awake=false: no blocker (a setting set to false reads as false — before, dl read it as unset, and qa_early, qa_verify_full, record_job could not be turned off)
+  [32m✔[0m …recorded on the card with the job branch commit
+  [32m✔[0m …and dl next asks for a fix card now
+  [32m✔[0m the fix card is added (the Lead's card, the BA's spec)
+  [32m✔[0m …and merged
+  [32m✔[0m once the fix is merged, dl next asks for the stack tests again
+  [32m✔[0m …and they pass
+  [32m✔[0m …then the job goes on to integrating
+  [32m✔[0m a merged card's stack command may be fixed (validated, logged)
+  [32m✔[0m …and its stack tests are due again
+  [32m✔[0m integrating once every stack test passed
+  [32m✔[0m dl status: the board as counts and the cards in work, not every card
+  [32m✔[0m …no card table
+  [32m✔[0m …every card with dl status --full
+  [32m✔[0m integrate, stack-test and verify-all give the integration worktree back
+  [32m✔[0m an agent cannot run the stack tests (Michael records them)
+run-headless: a usage limit is waited out until its reset, not handed to the human (live job: 36.6 of 65.7 hours were limit waits)
+  [32m✔[0m the reset is read from Claude Code's own message, in its time zone
+  [32m✔[0m …a time already past today is tomorrow's
+  [32m✔[0m …a weekly limit names its day
+  [32m✔[0m …across the end of daylight saving
+  [32m✔[0m out of credits: no reset — the human's call
+  [32m✔[0m an org's spend limit is not waited out: the reset it names is another limit's (bench 2026-11-16)
+  [32m✔[0m no limit in the text: nothing to wait for
+  [32m✔[0m a round that meets a usage limit waits for the reset Claude Code names
+  [32m✔[0m …until a minute past it by the clock, in naps of 5 minutes at most (live: a closed lid stretched one long sleep by an hour)
+  [32m✔[0m …then the job goes on by itself, the wait neither a round nor 'no progress'
+  [32m✔[0m …in the round after the wait
+  [32m✔[0m out of credits it stops and says so: the human's call
+  [32m✔[0m …without waiting
+  [32m✔[0m a request in a repo with no job starts one
+  [32m✔[0m …and next to a finished one too (seen live: the second request resumed the first, done job)
+  [32m✔[0m every question answered: the job goes on, though QUESTIONS.md still lists what Michael decided (bench: it never resumed)
+  [32m✔[0m …a question still open: it waits for the human
+Ports by name: a frontend and a backend card's QA start the same stack side by side, not in turn (live: both on 5173 and 8101)
+  [32m✔[0m planning: dl next names the fixed ports and what to do about them
+  [32m✔[0m …once the ports have names it says no more
+  [32m✔[0m every test run dl makes gets the named ports, from its card's own range
+  [32m✔[0m …dl env gives them to an agent's own runs — the QA worktree its own, the job branch its own
+baseline: the whole suite runs on the job branch before planning; already red → the human decides, at the start
+  [32m✔[0m planning is refused while the suite already fails before any card
+  [32m✔[0m …and says it is the human's call, at the start
+  [32m✔[0m …the job stays in readiness, the red baseline recorded
+  [32m✔[0m …its log kept
+  [32m✔[0m dl baseline runs it again once the base is fixed — the job branch takes the fix (fast-forward, no card yet)
+  [32m✔[0m …the job branch is at the fixed base
+  [32m✔[0m …and planning goes ahead
+inputs: asked for only when the work needs them; only the cards that name one wait for it (0.18)
+  [32m✔[0m no evidence, no input: DEL-inputs is n/a with what was checked — the human is not asked (an .env file is never needed by default)
+  [32m✔[0m an input without evidence is refused: no evidence, no input
+  [32m✔[0m QUESTIONS.md asks for it first, with why and the check dl will run with the human's values
+  [32m✔[0m …and the evidence
+  [32m✔[0m a link the repo does not ignore is refused (the link would be committed)
+  [32m✔[0m a key without a value is caught
+  [32m✔[0m planning waits while a needed input is neither provided nor deferred
+  [32m✔[0m agents cannot defer an input
+  [32m✔[0m …nor a headless session
+  [32m✔[0m the human defers it (it is not required to start)
+  [32m✔[0m …and planning goes ahead
+  [32m✔[0m only the card that names the input waits for it (no attempt used)
+  [32m✔[0m …its attempts are untouched
+  [32m✔[0m the card that does not need it is assigned as usual
+  [32m✔[0m dl next asks the human for it
+  [32m✔[0m once the human puts it there the check passes
+  [32m✔[0m …its value is printed and recorded nowhere
+  [32m✔[0m …the card is assigned with the input linked where the code reads it, ignored by git
+suite and test runs stop when they hang; pytest module-name clashes; git stash; verify inside qa_scope (0.18)
+  [32m✔[0m a run past its limit is stopped and says 124 (STALLED) — portable, no timeout(1) needed
+  [32m✔[0m …with everything it started
+  [32m✔[0m …and passes a run's own exit code through
+  [32m✔[0m two pytest modules of one name without __init__.py are a clash (seen in two live jobs)
+  [32m✔[0m …but not inside packages (__init__.py)
+  [32m✔[0m git stash is refused in a job worktree, for its own agent too (its stash list is shared by every worktree)
+  [32m✔[0m …git stash list is fine (an agent in its card worktree)
+  [32m✔[0m a verify that runs QA's tests (inside qa_scope) is an error: it deadlocks the card
+knowledge: lessons with what happened, into the project (and the shared repo) through the job's PR; a topic seen thrice becomes a standard
+  [32m✔[0m dl new clones the shared knowledge repo (settings.knowledge.repo)
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/kp/.work/JOB-20261207-2137-knowledge/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/kp/.work/JOB-20261207-2137-knowledge/gates/baseline-213803.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m …its standards reach the role cards
+  [32m✔[0m accepted project lessons (.deliver/knowledge/lessons.md) reach the role cards
+  [32m✔[0m an approval without the standards answers is refused
+  [32m✔[0m an approval that violates a Must rule is refused
+  [32m✔[0m n_a needs its reason
+  [32m✔[0m an id that is not a rule of this reviewer is refused
+  [32m✔[0m …none of the refused reviews was recorded
+  [32m✔[0m an approval answering every rule is recorded with the answers
+  [32m✔[0m dl learn --card attaches what happened (the card's gate FAIL from the event log)
+  [32m✔[0m …and a topic seen in three jobs asks for a standard
+  [32m✔[0m a standard grows only out of recorded lessons
+  [32m✔[0m ship goes through after the lessons commit (verify-all ran on the code; only .deliver/knowledge changed since)
+  [32m✔[0m the project's lessons file on main carries the lesson with its evidence
+  [32m✔[0m …and the new standard, its rule under ## Must
+  [32m✔[0m …committed in the repo's commit format
+  [32m✔[0m kit lessons do not become project rules
+  [32m✔[0m the PR body lists the lessons, the new standard, the kit feedback and the follow-ups
+  [32m✔[0m after ship a lesson is refused, with why (seen live: one learned after ship reached no PR)
+  [32m✔[0m …a follow-up too
+  [32m✔[0m shared lessons go to their own branch in the shared repo (a PR there)
+  [32m✔[0m the next job's QA card carries the new standard as a MUST rule
+merge modes: human / semi / auto (fake gh, bare origin)
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ship-human/.work/JOB-20261207-2139-ship-human/readiness.md
+baseline: PASS  (node --test · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ship-human/.work/JOB-20261207-2139-ship-human/gates/baseline-213936.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m human: PR opened, waits for the human
+  [32m✔[0m human: job branch pushed
+  [32m✔[0m human: PR created, never merged by Michael
+  [32m✔[0m human: phase awaiting_pr_merge
+  [32m✔[0m human: stop-guard lets Michael hand over
+  [32m✔[0m human: dl pr shows an open PR
+  [32m✔[0m human: dl pr sees the merge → done
+  [32m✔[0m phase done
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ship-semi/.work/JOB-20261207-2140-ship-semi/readiness.md
+baseline: PASS  (node --test · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ship-semi/.work/JOB-20261207-2140-ship-semi/gates/baseline-214117.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m semi: auto-merge armed
+  [32m✔[0m semi: gh pr merge --auto
+  [32m✔[0m semi: still waits for the human approval
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ship-auto/.work/JOB-20261207-2142-ship-auto/readiness.md
+baseline: PASS  (node --test · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/ship-auto/.work/JOB-20261207-2142-ship-auto/gates/baseline-214243.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m auto: red CI → not merged
+  [32m✔[0m auto: no merge on red CI
+  [32m✔[0m auto: merged on green
+  [32m✔[0m auto: re-ship reuses the existing PR
+  [32m✔[0m auto: phase done
+hooks on every platform: node launcher + SessionStart setup (the plugin's postinstall)
+  [32m✔[0m the node launcher runs a bash guard with its stdin and exit code (Windows: via Git Bash)
+  [32m✔[0m …an unknown hook name is a no-op, never a block
+  [32m✔[0m setup speaks JSON to Claude Code (systemMessage + additionalContext)
+  [32m✔[0m first session after install: the env a plugin cannot set goes into ~/.claude/settings.json
+  [32m✔[0m …GateGuard lets the roles write their answer files (run 53: every out/ file was refused once)
+  [32m✔[0m …and the user is told to restart once
+  [32m✔[0m a /deliver repo gets no AI attribution — in that repo only (.claude/settings.local.json)
+  [32m✔[0m …never in the user's global settings
+  [32m✔[0m ECC missing is said on the first session — as optional, with the install command
+  [32m✔[0m the setup runs once per version; later sessions only check
+  [32m✔[0m all well: the setup prints nothing
+  [32m✔[0m upgrading a copied install replaces the old .sh hook entries (no double guards)
+QA in parallel with the dev: QA writes the tests from the spec while the dev builds; they join after the gate
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/qaearly/.work/JOB-20261207-2144-qa-early/readiness.md
+baseline: PASS  (true · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/qaearly/.work/JOB-20261207-2144-qa-early/gates/baseline-214436.log)
+ERROR no lead role on a full-path job — the Leads cut the cards (tech-lead, backend-lead, …); only the light path (dl track light) has the BA cut them
+  [32m✔[0m dl next asks for QA to start the moment the card is assigned (QA-WRITE)
+  [32m✔[0m dl wt qa: QA's own worktree and branch, from the job branch
+  [32m✔[0m …asked once
+  [32m✔[0m QA's tests join only after the gate
+  [32m✔[0m after the gate dl next says QA-JOIN
+  [32m✔[0m dl qa before the join asks for the join first (live job: a second QA agent was sent)
+  [32m✔[0m QA's branch may change only qa_scope
+  [32m✔[0m …a refused dl gives the card back (no lock left behind)
+  [32m✔[0m dl qa-join merges QA's tests into the card branch — cards merged since QA's branch was cut are not QA's changes
+  [32m✔[0m …the tests are in the card worktree, QA's worktree is gone
+  [32m✔[0m after the join no QA agent is asked for: dl runs QA's tests itself at dl qa
+  [32m✔[0m …QA's commits must be recorded before the card goes back to the dev
+  [32m✔[0m …and before it is blocked (blocking first deadlocked a live card)
+  [32m✔[0m a second gate on a card is refused while one runs (live run: T-37 gated twice at once, the second failed the first)
+  [32m✔[0m …QA on that card too
+  [32m✔[0m the gate after the join counts QA's tests as QA's, not the dev's (the dead gate's lock is taken over)
+  [32m✔[0m …the lock goes with the dl that held it
+  [32m✔[0m …and the card merges as before
+dl timeline: where a job's time went, from the event log only
+  [32m✔[0m timeline: each seat's and agent's busy time and share of the job
+  [32m✔[0m …the stretches nobody worked
+  [32m✔[0m …and each card, assigned → merged
+releases: a change to the plugin raises its version and says what changed
+  [32m✔[0m CHANGELOG.md has an entry for the plugin's version (0.25.1)
+  [32m✔[0m kit/ unchanged since origin/main — no new version needed
+  [32m✔[0m the first session after an update says the new version and where the changes are
+  [32m✔[0m …once
+Windows
+  [32m✔[0m .gitattributes keeps LF in every checkout (a CRLF .sh breaks bash on Windows)
+  [32m✔[0m no CRLF in any script or config
+  [32m✔[0m Git Bash is found on Windows: CLAUDE_CODE_GIT_BASH_PATH, next to git.exe, the install folders — or reported missing
+  [32m✔[0m hooks compare Windows paths (C:\… from Claude Code) with Git Bash paths (/c/… from dl)
+  [32m✔[0m write-guard reads a Windows file path as absolute (not glued to the cwd)
+plugin packaging
+  [32m✔[0m plugin manifest names the plugin deliver
+  [32m✔[0m the repo is a marketplace offering ./kit
+  [32m✔[0m plugin hooks.json matches settings.hooks.json
+  [32m✔[0m install --plugin (settings only)
+  [32m✔[0m …copies no files and adds no hooks (the plugin brings them)
+  [32m✔[0m …but sets what a plugin cannot: env and attribution
+  [32m✔[0m uninstall --plugin
+  [32m✔[0m …removes them again
+one copy of the kit: the plugin — a copy in ~/.claude is deleted
+  [32m✔[0m the plugin's session deletes the copied kit: skill, hooks, the kit's agents
+  [32m✔[0m …never the user's own agents, even one named like a kit agent
+  [32m✔[0m …removes the copy's hook entries from settings.json, keeps the user's
+  [32m✔[0m …with a backup of settings.json
+  [32m✔[0m …and says so once
+  [32m✔[0m the stable dl in the plugin's data dir runs this version's dl
+  [32m✔[0m …and works
+  [32m✔[0m …a second session finds nothing to remove
+  [32m✔[0m a copied kit without the plugin is the user's choice: left alone
+  [32m✔[0m the plugin's bin/dl (on Claude Code's PATH) runs this version's dl
+  [32m✔[0m dl version names the plugin version
+the human's slash commands (/deliver:<name>): no dl in a terminal
+  [32m✔[0m every /deliver:<name> is the human's only (disable-model-invocation), runs its own run.sh with the rule that lets it run
+  [32m✔[0m /deliver:status with no job: dl's words and that nothing was done — never an empty answer (a failed command shows nothing)
+  [32m✔[0m …exit 0 even when dl refuses (Claude Code drops a failed command's output)
+  [32m✔[0m /deliver:new with no job active
+  [32m✔[0m /deliver:quick with no job active
+  [32m✔[0m /deliver:new with a job active says which
+  [32m✔[0m a command without what it needs says how to use it
+  [32m✔[0m /deliver:abort stops the job
+  [32m✔[0m …aborted, nothing active: a new job can start
+  [32m✔[0m …logged with who and why — what the human types reaches dl exactly: quotes, $, backticks (never a shell's parsing)
+  [32m✔[0m …and the next job starts
+  [32m✔[0m Claude may not abort for the human (bash-guard)
+  [32m✔[0m …nor pose as the human's slash command
+a stopped agent is continued, not replaced: dl agents reads Claude Code's own subagent transcripts
+  [32m✔[0m dl agents finds the agent of each card from Claude Code's transcripts (jobs started before this, too)
+  [32m✔[0m …the newest one of each role on the card, never another job's
+  [32m✔[0m …with its session
+  [32m✔[0m …and an agent that ended on an API error (a usage limit) is shown as such
+  [32m✔[0m …QA's agent on its card
+  [32m✔[0m dl agents T-01 narrows to one card
+  [32m✔[0m dl agents --all lists the plan steps' agents too
+  [32m✔[0m no transcript: said so
+  [32m✔[0m the playbook continues a stopped agent with SendMessage before a new one, and a limit is not the card's failure
+live tests: the prepared human picks the answer that fits best
+  [32m✔[0m a sign question quoting the downgrade example gets the sign answer, not the miscount one (seen live)
+  [32m✔[0m two answers fitting equally is no answer (a person must decide)
+  [32m✔[0m a question no answer fits is left to a person
+  [32m✔[0m one shared word is no answer: the compliance question is not answered with the thresholds answer (seen live)
+  [32m✔[0m a readiness item id names its answer
+  [32m✔[0m …an answer that belongs to one request reaches only that scenario (live run 72: another slice's priority answer)
+  [32m✔[0m idea: BMad's wording of the thresholds question (Ind. 11 and 13, mapping, conflict) gets the human's thresholds answer (bench: one keyword, no answer)
+  [32m✔[0m …the scope question in its words (fetching, scraping) gets the scope answer
+  [32m✔[0m …a question the human was never asked stays with Michael's proposal
+the bench: the oracles stay outside the repo, and the numbers come from Claude Code's own results
+  [32m✔[0m no oracle in the repository — only their hashes
+  [32m✔[0m …examples/watchlist-poc/oracles.sha256 names them
+  [32m✔[0m an oracle missing from DELIVER_ORACLE_DIR is said so (exit 3)
+  [32m✔[0m …naming where it is looked for
+  [32m✔[0m an oracle that differs from its recorded sha256 is not used
+  [32m✔[0m bench cost: every session's own total_cost_usd, stream-json and json alike, a missing file is nothing
+  [32m✔[0m bench cost: a session a limit ended is named — the bench writes no result for it
+  [32m✔[0m bench oracle: one failing check fails the run; no log is no code
+risk-based test design: a priority per acceptance criterion, a test design per card, every AC in the QA verdict, the NFR gate, the blind review
+  [32m✔[0m the kit's defaults: risk-based test design on, a blind review for P0/P1 cards, the light path at most 2 cards
+  [32m✔[0m a blind review: risk → a P0/P1 card, all → every card, off → none
+WARN  NFR-security is decided → consider role 'security' (its 'when' rule in roles.yaml decides)
+readiness: 30 item(s), 0 open for the human, 0 for the PM → /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/risk/.work/JOB-20261207-2147-refunds/readiness.md
+baseline: PASS  (node --test · 0 min · log: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/df2/tmp/deliver-test.prwH4g/risk/.work/JOB-20261207-2147-refunds/gates/baseline-214741.log)
+  [32m✔[0m the blind reviewer's role card: the diff alone, without the reviewers' 'judge it against the card'
+  [32m✔[0m a plan whose ACs carry no priority is refused
+  [32m✔[0m every decided non-functional requirement must be in the plan, with how it is checked
+  [32m✔[0m a card with a P0 criterion gets a blind review
+  [32m✔[0m …a card with only a P3 criterion does not
+  [32m✔[0m a spec without a test design is refused
+  [32m✔[0m a test design that leaves out one of the card's ACs is refused
+  [32m✔[0m priorities, test designs, NFRs in the plan and the blind reviewer on the P0 card: the board is valid
+  [32m✔[0m a QA pass that names no result for an AC of the card is refused
+  [32m✔[0m …named with its test, it is recorded
+  [32m✔[0m a P3 criterion may be the dev's unit test
+  [32m✔[0m the stack reviewer approves as before; the card waits for the blind review
+  [32m✔[0m the blind review is recorded only with its triage
+  [32m✔[0m --triage is the blind review's only
+  [32m✔[0m an 'intended' finding needs the spec's words
+  [32m✔[0m …found in the spec, not invented
+  [32m✔[0m an approval with a defect is refused
+  [32m✔[0m …and 'changes' without one
+  [32m✔[0m a defect the blind reviewer found sends the card back
+  [32m✔[0m …dl next re-dispatches the dev with it
+  [32m✔[0m after the fix: the blind review approves, its intended finding quoted from the spec
+  [32m✔[0m …the triage is kept on the card
+  [32m✔[0m the closing step asks for every decided NFR
+  [32m✔[0m ship refuses a report without the non-functional requirements
+  [32m✔[0m a requirement that is not PASS ships only knowingly
+  [32m✔[0m only a decided requirement can be waived
+  [32m✔[0m agents cannot waive a requirement
+  [32m✔[0m Michael waives it with its reason
+  [32m✔[0m the confirmed project architecture is proposed with the job
+  [32m✔[0m ship once every requirement is accounted for
+  [32m✔[0m the PR lists the waived requirement with its reason
+  [32m✔[0m the confirmed architecture is committed with the job and the PR says so
+the light path: a small change to existing code — the light readiness items, at most 2 cards from the BA, no Leads
+  [32m✔[0m no triage before the repo's stack is known
+  [32m✔[0m a repo without code (no stack) is never light
+  [32m✔[0m dl next offers the light path once the stack is known
+  [32m✔[0m …and drafting the project's architecture (a repo with code, no architecture.md)
+  [32m✔[0m the light path is chosen with the request's words
+  [32m✔[0m …its exact words
+  [32m✔[0m dl track light: the light readiness, the BA's cards, no Lead
+  [32m✔[0m …13 readiness items instead of 30: no data or deployment questions; contracts and acceptance stay
+  [32m✔[0m …a repo without architecture.md: the light path still asks the human to confirm the drafted architecture once
+  [32m✔[0m …with architecture.md in the repo it does not ask them again
+  [32m✔[0m …a decision listed in the PR
+  [32m✔[0m agents cannot change the path
+  [32m✔[0m no Lead on the light path: the roles are valid
+  [32m✔[0m the light path changes existing components only
+  [32m✔[0m dl next: the human confirmed the architecture → propose it
+  [32m✔[0m planning waits until the confirmed architecture is written down
+  [32m✔[0m …proposed
+  [32m✔[0m light readiness complete → planning
+  [32m✔[0m dl next: the BA plans and cuts the cards in one step
+  [32m✔[0m more cards than the light path takes is refused
+  [32m✔[0m two cards fit
+  [32m✔[0m the light path is not chosen once planning started
+  [32m✔[0m too big after all: back to the full path from planning
+  [32m✔[0m …phase readiness, the freeze lifted, the light decisions kept aside
+  [32m✔[0m …the items the light path skipped are now asked
+  [32m✔[0m …but a decision frozen on the light path does not change
+  [32m✔[0m the full readiness on top of the light one → planning (frozen again)
+  [32m✔[0m …both paths in the job's record
+  [32m✔[0m an unfinished job blocks a new request
+  [32m✔[0m a finished one does not (seen live: the second request in a repo resumed the first, done job)
+The quick path (dl quick): a small change or a fix in one step — no readiness review, no BA, no Lead, no QA role; one card, one developer, one review
+  [32m✔[0m a repo without code is not a quick change: the planned way decides its stack
+  [32m✔[0m …and no job was opened for it
+  [32m✔[0m a repo without a test command: refused, with what to set
+  [32m✔[0m …and the job it opened is closed again: nothing is left half open
+  [32m✔[0m dl quick opens the job, reads the team from the repo and cuts the one card
+  [32m✔[0m …and the quick path is never silent: Michael's first line names it, why, and the way out
+  [32m✔[0m …the way out is the planned way
+  [32m✔[0m …no BA, no Lead, no QA role: one developer and the stack reviewer
+  [32m✔[0m …straight to executing, on the quick track, with the stack from the repo's files
+  [32m✔[0m …without a readiness review
+  [32m✔[0m …the card: the repo as its scope, the whole suite as its verify, the request as its spec
+  [32m✔[0m …listed in the PR as Michael's decision
+  [32m✔[0m the developer's role card: the request is the spec, the criteria come first
+  [32m✔[0m …an unclear request comes back as a question, not a guess
+  [32m✔[0m the reviewer's role card: the criteria against the request and against the tests
+  [32m✔[0m the baseline ran the suite once
+  [32m✔[0m dl next: dispatch the one card
+  [32m✔[0m the gate runs the whole suite on the card
+  [32m✔[0m …one run
+  [32m✔[0m …its pass is the QA pass: the developer's tests ran there, no QA step
+  [32m✔[0m …and the change is measured (2 files, 4 lines: a quick change)
+  [32m✔[0m dl next goes straight to the review
+  [32m✔[0m …no QA line
+  [32m✔[0m one review
+  [32m✔[0m merge
+  [32m✔[0m verify-all reuses the gate's run of the whole suite — the merged files are the files it ran on
+  [32m✔[0m …the suite ran twice in the whole job: the baseline and the gate
+  [32m✔[0m a fix on a quick job is one command: dl cuts the card itself (no Lead, no BA)
+  [32m✔[0m …the finding is the card's spec; the repo its scope, the whole suite its verify
+  [32m✔[0m …the job is back in executing by itself
+  [32m✔[0m …and dl next dispatches the fix card
+  [32m✔[0m dl next: Michael writes the report from the developer's criteria and the review
+  [32m✔[0m ship (local)
+  [32m✔[0m the PR says how it was checked
+  [32m✔[0m …and why it took the quick path
+  [32m✔[0m …and how big the change was
+  [32m✔[0m delivered: the change is on main, phase done
+  [32m✔[0m the next quick job's baseline is not run: the last job verified these files
+  [32m✔[0m a change over the quick limit goes on, and says it is more than a quick change
+  [32m✔[0m …recorded on the card
+  [32m✔[0m …and in the event log
+  [32m✔[0m code in sub-folders is found; a frontend and a backend: dl asks which one, and names both
+  [32m✔[0m …no job is opened until it is said
+  [32m✔[0m …--role frontend: the frontend developer and the React reviewer
+  [32m✔[0m …a role the repo has no code for is refused
+  [32m✔[0m dl abort is not stopped by a folder in wt/ that git does not know as a worktree
+  [32m✔[0m …the leftover and the card worktree are gone, nothing is active
+  [32m✔[0m …and the next job starts
+  [32m✔[0m an agent cannot open a quick job (Michael does)
+  [32m✔[0m a repo with a manifest but no code yet is not a quick change: a new component, the planned way
+  [32m✔[0m …the refusal names the planned way and the line the human hears
+  [32m✔[0m …and no job was opened
+  [32m✔[0m a request naming two requirements is planned
+  [32m✔[0m …also when the request is a file that names them
+  [32m✔[0m a quick change says why it is small (the human hears it first)
+  [32m✔[0m …none of them opened a job
+  [32m✔[0m the human asks for the quick path: /deliver:quick
+  [32m✔[0m …then dl takes it, two requirements or not, and says it was asked for
+  [32m✔[0m …the request to go quick is read once
+  [32m✔[0m Michael cannot ask for the quick path himself: bash-guard
+  [32m✔[0m …nor with the Write tool: write-guard
+A fix in one card's own work is cut by dl (dl fix open --card); what a job decided about the project is carried to the next one (readiness.carry)
+  [32m✔[0m the first job of a repo: nothing is carried, every item is answered
+  [32m✔[0m dl next in readiness, before the BA's answer exists, says the step (it ended without one)
+  [32m✔[0m a card that does not exist is refused
+  [32m✔[0m …and no fix is opened for it
+  [32m✔[0m dl fix open --card cuts the fix card itself: no Lead, no BA
+  [32m✔[0m …with the card's role, component, scope, tests and criteria; it names its fix
+  [32m✔[0m …its spec is written from the finding: the finding
+  [32m✔[0m …a criterion that names the card's ACs and its spec
+  [32m✔[0m …and a test design for the dev and for QA
+  [32m✔[0m …found after the merge: the job is back in executing by itself
+  [32m✔[0m dl next: dispatch the fix card
+  [32m✔[0m …no Lead step, no BA step, no dl fix add
+  [32m✔[0m dl fix list: the fix and the card it became
+  [32m✔[0m the event log says who cut it
+  [32m✔[0m the fix card merges
+  [32m✔[0m ship (local)
+  [32m✔[0m dl ship keeps the job's project decisions with the code (.deliver/knowledge/decisions.json)
+  [32m✔[0m …the items that describe the project, with their answer, source and job
+  [32m✔[0m …not the items that are about the request (goal, scope, contracts)
+  [32m✔[0m …committed with the job's record
+  [32m✔[0m the next job: 9 decision(s) are carried, the BA answers 21 item(s) instead of 30
+  [32m✔[0m …ARC-style is not asked again, PRD-goal is
+  [32m✔[0m dl next says how many are carried
+  [32m✔[0m dl readiness is complete with the BA's shorter answer
+  [32m✔[0m …the carried decisions are in readiness.json, with where they come from
+  [32m✔[0m …and in readiness.md, the binding context of every later role
+  [32m✔[0m a carried decision that was changed by hand is refused
+  [32m✔[0m an item the BA answers itself (the request changes it) goes by the normal rules
+  [32m✔[0m readiness.carry false: every item is asked in every job
+quick.verify: a faster check in the gate of a quick card — the whole suite runs once, after the merge
+  [32m✔[0m the quick card's verify is the quick check, not the whole suite
+  [32m✔[0m the gate passes on the quick check
+  [32m✔[0m …the whole suite did not run in the gate (once so far: the baseline)
+  [32m✔[0m verify-all runs the whole suite once, after the merge
+  [32m✔[0m a fix card on this job has the quick check too
+  [32m✔[0m the PR says which check ran where
+suite_reuse and what a suite reads outside the repo: suite_reuse_key, the human's input files, suite_reuse_hours
+  [32m✔[0m the same files and the same state outside: the pass is reused
+  [32m✔[0m what suite_reuse_key prints changed (no file in the repo did): the suite runs
+  [32m✔[0m a suite_reuse_key command that fails: the state is unknown, nothing is reused
+  [32m✔[0m back on a state that passed: reused again
+  [32m✔[0m a pass older than suite_reuse_hours (24) is not reused
+  [32m✔[0m suite_reuse_hours 0: no age limit
+  [32m✔[0m a file the human provided (readiness inputs) is part of what a pass is for
+  [32m✔[0m …its content changed: the suite runs
+ECC is optional (0.22.0): without it the kit's own lead and reviewer; ECC's skills only with ECC
+  [32m✔[0m ecc off: the Lead is the kit's own lead
+  [32m✔[0m …the stack reviewer and every specialist the kit's own reviewer
+  [32m✔[0m …security too (its role card says which review it is)
+  [32m✔[0m …ecc:e2e-runner → qa-tester
+  [32m✔[0m …ecc:doc-updater → general-purpose
+  [32m✔[0m …and ROLES.md says ECC is not used
+  [32m✔[0m the role card names the agent to call
+  [32m✔[0m …and still says which review it is
+  [32m✔[0m …no role card names an ECC skill or agent
+  [32m✔[0m job.json keeps the ecc: names
+  [32m✔[0m plugin install: the fallbacks are the plugin's agents (deliver:lead)
+  [32m✔[0m …(deliver:reviewer)
+  [32m✔[0m the code driver calls the same agent (dl run → run.mjs → agentCall)
+  [32m✔[0m …run.mjs resolves every agent through agentCall
+  [32m✔[0m auto, the plugin not installed: ECC is not used
+  [32m✔[0m auto, the plugin installed: ECC is used
+  [32m✔[0m …or ECC's own install put its agents in ~/.claude/agents
+  [32m✔[0m ecc on: ROLES.md calls ECC's agents
+  [32m✔[0m …the developer's role card names its ECC skills
+  [32m✔[0m …QA's too
+  [32m✔[0m no kit agent preloads a skill in its frontmatter (a missing ECC skill)
+  [32m✔[0m the plugin depends on nothing: the install is two lines
+  [32m✔[0m the kit's lead agent is read-only (Read, Grep, Glob, Bash)
+  [32m✔[0m the kit's reviewer agent is read-only (Read, Grep, Glob, Bash)
+What a job costs (0.23.0): per role and per card from Claude Code's transcripts; the budget stops dispatch until the human raises it
+  [32m✔[0m the kit ships a price table with its date, and no budget unless one is set
+  [32m✔[0m SubagentStop records what the agent spent: its card and role from its prompt, tokens counted once per message
+  [32m✔[0m …a resumed agent stops again with its whole transcript: counted once
+  [32m✔[0m dl budget --check: 90 % of the budget → exit 2
+  [32m✔[0m …and dl next says so
+  [32m✔[0m a model without a price: its tokens are counted, its dollars are not — and it is named
+  [32m✔[0m …the budget is used up → exit 3
+  [32m✔[0m dl next: used up → dispatch nothing more, tell the human (their /deliver:budget)
+  [32m✔[0m …and names nothing else to do
+  [32m✔[0m the agent-guard refuses a dispatch once the budget is used up
+  [32m✔[0m Claude may not raise the budget — not Michael, not an agent: it is the human's /deliver:budget
+  [32m✔[0m /deliver:budget alone: what was spent, per role
+  [32m✔[0m /deliver:budget without why: how to use it
+  [32m✔[0m /deliver:budget usd=<n> <why>: the human raises it
+  [32m✔[0m …logged with their words, as typed
+  [32m✔[0m …and the job goes on: the next dispatch is let through
+  [32m✔[0m Michael's own share: his messages since the job began, not a subagent's
+  [32m✔[0m dl status shows the cost against the budget
+  [32m✔[0m dl timeline: the cost per role…
+  [32m✔[0m …and per card
+  [32m✔[0m the PR's cost section: estimated, with the price table's date
+  [32m✔[0m …per role
+  [32m✔[0m …per card
+  [32m✔[0m …appended to the PR body by dl ship
+  [32m✔[0m dl jobset does not change the budget (it is the human's)
+  [32m✔[0m a time budget: a job older than its minutes is used up too
+a repo with code: its architecture is drafted from its files, confirmed once, then quoted as a project standard
+  [32m✔[0m the draft finds the web app: stack, path and suite from its package.json
+  [32m✔[0m …and the API from its pyproject.toml
+  [32m✔[0m …the workspace root is not a component of its own
+  [32m✔[0m …the style is left to the team
+  [32m✔[0m an unconfirmed draft is not a standard (its {{…}} are not filled in)
+  [32m✔[0m the confirmed file checks out against the repo
+  [32m✔[0m a new project in the repo that the file misses is reported
+  [32m✔[0m a component whose path is gone makes the file out of date
+  [32m✔[0m dl next: a repo with code and no project architecture → draft it
+  [32m✔[0m dl context draft writes the draft into the job, for the readiness review
+  [32m✔[0m …drafted once: dl next no longer asks
+  [32m✔[0m an unconfirmed draft is not proposed for the repo
+  [32m✔[0m the confirmed one is
+  [32m✔[0m …kept with the job until dl ship commits it
+  [32m✔[0m agents cannot propose it
+  [32m✔[0m …but may check it
+  [32m✔[0m every role card points to the project architecture
+  [32m✔[0m the readiness review settles the architecture from it, quoted — no question for the human
+  [32m✔[0m …only with what it states
+  [32m✔[0m an architecture that matches the repo: dl next has nothing to ask
+shaping with the BMad Method: BMad chooses its path and writes the spec headless; Michael decides what it said with the human
+  [32m✔[0m dl next: with settings.upstream.engine bmad, BMad shapes the request first
+  [32m✔[0m the readiness review waits for shaping
+  [32m✔[0m intake → shaping
+  [32m✔[0m dl next: install BMad
+  [32m✔[0m dl shape install: the pinned BMad, into the repo
+  [32m✔[0m …pinned, headless, its output folder inside the job
+  [32m✔[0m …outside git: the repo's status is clean
+  [32m✔[0m …the input package: the request and our delivery checklist
+  [32m✔[0m a BMad session that is not signed in says so, and what to do (seen live: Claude Code does not pass its token on)
+  [32m✔[0m …DELIVER_CLAUDE_TOKEN_FILE signs it in (the token goes to BMad's session only)
+  [32m✔[0m a BMad run that ends without its JSON is not used
+  [32m✔[0m …and is tried again
+  [32m✔[0m a call that stops waiting leaves BMad running in its own session (live: a tool call's timeout took it along)
+  [32m✔[0m …a process group of its own, not dl's caller's
+  [32m✔[0m …dl shape wait picks it up: bmad-help chose BMad's own path; the review is ours, not in its sequence
+  [32m✔[0m …in its own session, marked for the hooks (DELIVER_SHAPING)
+  [32m✔[0m …dl wrote its prompt: the request, the repo, our checklist as information
+  [32m✔[0m bmad-spec: what it asked goes into the ledger
+  [32m✔[0m …and what it decided on its own (its memlog), for the human — nothing it decides binds by itself
+  [32m✔[0m …what it assumed is Michael's to decide, not the human's (live: 69 decisions on one idea)
+  [32m✔[0m dl next: Michael proposes a decision for each, on BMad's words
+  [32m✔[0m the human is not asked before every item has a proposal
+  [32m✔[0m a proposal says how sure Michael is
+  [32m✔[0m …a low one, what could make it wrong
+  [32m✔[0m a proposal stands on a BMad artifact, not on the request
+  [32m✔[0m …on words that are in it
+  [32m✔[0m Michael proposes B-1 and warns the human: BMad's sources do not state it
+  [32m✔[0m Michael alone decides nothing that changes what is built
+  [32m✔[0m Michael decides BMad's assumption himself, with his reason
+  [32m✔[0m every item proposed → the human decides
+  [32m✔[0m QUESTIONS.md: what BMad said, with Michael's proposal, his confidence and BMad's words
+  [32m✔[0m …the flagged item first, on its own, with his concern
+  [32m✔[0m …and what Michael decided himself, for the human to overrule
+  [32m✔[0m dl next asks the human, each with the proposal
+  [32m✔[0m …and marks what is to be decided on its own
+  [32m✔[0m an unattended session cannot decide for the human
+  [32m✔[0m the shaping goes on only once the human decided
+  [32m✔[0m the human decides B-2 in their words
+  [32m✔[0m a flagged proposal is never accepted with the rest: the human decides it on its own
+  [32m✔[0m …shaping waits for it
+  [32m✔[0m the human decides B-1 on its own
+  [32m✔[0m the human overrules Michael's own decision
+  [32m✔[0m dl next: back to BMad
+  [32m✔[0m awaiting_clarification → shaping
+  [32m✔[0m the decisions go back to BMad (its update)
+  [32m✔[0m …each with what BMad said and what the human decided
+  [32m✔[0m …what it changed against its own decisions is noted for the PR
+  [32m✔[0m bmad-architecture: built on the settled spec; its questions and assumptions to the ledger
+  [32m✔[0m Michael not sure of one of his: it goes to the human, with his proposal
+  [32m✔[0m a decision goes to every artifact BMad made, in its order (a spec decision can move the architecture)
+  [32m✔[0m …the update prompt says what to do when no decision concerns the artifact
+  [32m✔[0m …an update that leaves its artifact as it is, as told, is an answer, not a failure (bench: three judged invalid, the job stopped)
+  [32m✔[0m …with BMad's reason
+  [32m✔[0m BMad reviews its own work (bmad-review)
+  [32m✔[0m …a finding that changes nothing built is the PM's
+  [32m✔[0m Michael decides it, with his reason and BMad's words
+  [32m✔[0m a high finding of BMad's review is never accepted with the rest
+  [32m✔[0m a second review after the decisions; ready → shaping is finished
+  [32m✔[0m shaping → readiness
+  [32m✔[0m the architecture's AD-n rules are this job's standard: the reviewer answers each
+  [32m✔[0m the readiness review settles items from BMad's artifacts and the ledger, quoted
+  [32m✔[0m …only with words that are in them
+  [32m✔[0m readiness → planning: frozen with BMad's artifacts and the ledger
+  [32m✔[0m …job.json records the shaping manifest
+  [32m✔[0m every capability BMad shaped is traced by an acceptance criterion
+  [32m✔[0m BMad's artifacts do not change after the freeze
+  [32m✔[0m …said as such
+  [32m✔[0m …the same artifacts again: the flow goes on
+  [32m✔[0m the PR says how it was shaped: BMad's path, its reviews, every decision and who took it
+  [32m✔[0m …B-2: BMad's own decision, overruled by the human
+  [32m✔[0m …B-3: Michael's decision, overruled by the human
+  [32m✔[0m a BMad session writes in its output folder
+  [32m✔[0m …and nowhere else
+  [32m✔[0m …runs no dl
+  [32m✔[0m …and does not commit
+  [32m✔[0m agents cannot run the shaping
+  [32m✔[0m nobody edits the ledger but dl
+  [32m✔[0m a job without the setting is not shaped
+  [32m✔[0m the kit's default is upstream.engine auto
+  [32m✔[0m auto: an idea (no requirements, no acceptance criteria, no contract) is shaped
+  [32m✔[0m …the decision is in the event log
+  [32m✔[0m …a specification (requirement ids, acceptance criteria, a contract) is not
+  [32m✔[0m …and shaping it is refused
+  [32m✔[0m …bmad.mjs needs answers no (exit 3), with its reason
+  [32m✔[0m …its intake goes to the readiness review as before
+shaping converges: a question BMad asks again shows what was decided; the update chain has a limit (live run 66 never ended)
+  [32m✔[0m a question about what was decided is marked as asked before (B-2 → B-1)
+  [32m✔[0m …QUESTIONS.md shows the human their earlier answer and asks for a ruling on exactly this
+  [32m✔[0m the update chain stops after upstream.reask_rounds (2) — it no longer asks forever
+  [32m✔[0m …shaping goes on to BMad's review
+  [32m✔[0m …what was decided past the limit binds through the ledger, and the PR says so
+  [32m✔[0m after the review the chain starts again: B-3 goes into the artifacts
+  [32m✔[0m …its second review, and shaping ends — at most (made + reviewed) × reask_rounds updates
+install / uninstall
+  [32m✔[0m install --user
+  [32m✔[0m install is idempotent
+  [32m✔[0m 6 hooks (5 guards + the SessionStart setup), no duplicates
+  [32m✔[0m qa-tester agent installed
+  [32m✔[0m GateGuard exemption set
+  [32m✔[0m Claude Code commit/PR attribution switched off
+  [32m✔[0m backups stay out of skills/
+  [32m✔[0m changed skill backed up
+  [32m✔[0m uninstall
+  [32m✔[0m uninstall keeps foreign hooks and env
+  [32m✔[0m a reinstall in the same second as the last one backs up beside the old backup
+  [32m✔[0m a reinstall keeps the user's changes to the installed config
+  [32m✔[0m …in $DELIVER_HOME/config.json, only what they changed
+  [32m✔[0m …and the installed config is the shipped defaults again
+  [32m✔[0m an untouched reinstall moves nothing
+  [32m✔[0m …the newer edit wins: a later change in the installed copy updates the user file, the rest stays
+  [32m✔[0m …and several reinstalls within one second each still reset the installed config
+  [32m✔[0m …and an edit of the user file itself is never undone by a reinstall
+  [32m✔[0m dl new takes the user's settings ($DELIVER_HOME/config.json)
+  [32m✔[0m …and a repo's .deliver.json over them
+  [32m✔[0m doctor sees the install and the repo
+  [32m✔[0m …every installed hook found (none reported missing)
+  [32m✔[0m doctor: a role on another vendor's CLI is named — every role runs on Claude Code
+  [32m✔[0m doctor names how Claude signs in: an API key
+  [32m✔[0m …a gateway (another vendor's models behind ANTHROPIC_BASE_URL)
+  [32m✔[0m …Bedrock
+
+result: 1144 passed, 1 failed
+exit=1 end=2026-12-07T21:02:14Z

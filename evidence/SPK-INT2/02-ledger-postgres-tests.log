@@ -1,0 +1,117 @@
+# SPK-INT2 ledger tests on Postgres — 2026-12-08T00:09:27Z
+# image: postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+# server: postgres (PostgreSQL) 17.12
+# node: v22.23.2; pg driver: 8.23.1
+# command: node --no-warnings --test test/ledger-pg.test.mjs
+TAP version 13
+# Subtest: §32.3 example: $10 budget, three parallel $4 reservations from three processes → exactly two succeed
+ok 1 - §32.3 example: $10 budget, three parallel $4 reservations from three processes → exactly two succeed
+  ---
+  duration_ms: 1578.033834
+  type: 'test'
+  ...
+# Subtest: §32.8 parallel reservations never exceed the budget (20 processes × ~$1)
+ok 2 - §32.8 parallel reservations never exceed the budget (20 processes × ~$1)
+  ---
+  duration_ms: 2734.937584
+  type: 'test'
+  ...
+# Subtest: §32.8 duplicate reservation id is idempotent (also when sent concurrently); duplicate usage event is not counted twice
+ok 3 - §32.8 duplicate reservation id is idempotent (also when sent concurrently); duplicate usage event is not counted twice
+  ---
+  duration_ms: 47.120375
+  type: 'test'
+  ...
+# Subtest: §32.8 provider timeout: the reservation is not lost; after TTL it keeps its hold until usage arrives
+ok 4 - §32.8 provider timeout: the reservation is not lost; after TTL it keeps its hold until usage arrives
+  ---
+  duration_ms: 39.41775
+  type: 'test'
+  ...
+# Subtest: §32.8 worker crash: a process dies after reserving; reconciliation settles it fail-safe
+ok 5 - §32.8 worker crash: a process dies after reserving; reconciliation settles it fail-safe
+  ---
+  duration_ms: 118.388
+  type: 'test'
+  ...
+# Subtest: §32.8 USD hard limit and token hard limit are independent
+ok 6 - §32.8 USD hard limit and token hard limit are independent
+  ---
+  duration_ms: 60.52475
+  type: 'test'
+  ...
+# Subtest: §32.8 request limit
+ok 7 - §32.8 request limit
+  ---
+  duration_ms: 30.766083
+  type: 'test'
+  ...
+# Subtest: §32.8 retry cost counts in the main budget and in its own cap
+ok 8 - §32.8 retry cost counts in the main budget and in its own cap
+  ---
+  duration_ms: 41.57725
+  type: 'test'
+  ...
+# Subtest: actual usage above the reservation pauses the budget (no new calls)
+ok 9 - actual usage above the reservation pauses the budget (no new calls)
+  ---
+  duration_ms: 26.385291
+  type: 'test'
+  ...
+# Subtest: §32.8 telemetry outage does not affect the ledger
+ok 10 - §32.8 telemetry outage does not affect the ledger
+  ---
+  duration_ms: 24.545542
+  type: 'test'
+  ...
+# Subtest: §32.8 ledger outage stops new provider calls (fail-closed): closed pool and unreachable server both reject
+ok 11 - §32.8 ledger outage stops new provider calls (fail-closed): closed pool and unreachable server both reject
+  ---
+  duration_ms: 13.856834
+  type: 'test'
+  ...
+# Subtest: §32.6 meter failure pauses the execution
+ok 12 - §32.6 meter failure pauses the execution
+  ---
+  duration_ms: 17.518583
+  type: 'test'
+  ...
+# Subtest: §32.4 pricing version is frozen per execution; unknown price fails safe
+ok 13 - §32.4 pricing version is frozen per execution; unknown price fails safe
+  ---
+  duration_ms: 20.972166
+  type: 'test'
+  ...
+# Subtest: §32.7 audit history is append-only: UPDATE, DELETE and TRUNCATE refused (even for the table owner)
+ok 14 - §32.7 audit history is append-only: UPDATE, DELETE and TRUNCATE refused (even for the table owner)
+  ---
+  duration_ms: 27.895
+  type: 'test'
+  ...
+# Subtest: why the TRUNCATE trigger exists: row-level triggers alone do not stop TRUNCATE (the 2026-12-07 design)
+ok 15 - why the TRUNCATE trigger exists: row-level triggers alone do not stop TRUNCATE (the 2026-12-07 design)
+  ---
+  duration_ms: 10.11675
+  type: 'test'
+  ...
+# Subtest: application role: INSERT/SELECT only on ledger_events (privilege layer under the trigger)
+ok 16 - application role: INSERT/SELECT only on ledger_events (privilege layer under the trigger)
+  ---
+  duration_ms: 41.188708
+  type: 'test'
+  ...
+# Subtest: §34.1 repository lease: one holder, takeover only after expiry with a new fencing token; a stale holder is fenced out
+ok 17 - §34.1 repository lease: one holder, takeover only after expiry with a new fencing token; a stale holder is fenced out
+  ---
+  duration_ms: 1350.531459
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6363.152958

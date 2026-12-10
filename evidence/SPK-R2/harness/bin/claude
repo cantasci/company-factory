@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// Fake `claude` CLI for SPK-R2/R3. Records argv, relevant env and stdin size; never calls a model.
+'use strict';
+const fs = require('fs');
+let input = '';
+process.stdin.on('data', (d) => { input += d; });
+process.stdin.on('end', () => {
+  const keys = ['ANTHROPIC_MODEL', 'CLAUDE_CODE_HEADLESS', 'CLAUDE_CODE_SANDBOX_MODE', 'CLAUDE_ENTRYPOINT',
+    'CLAUDE_CODE_ENABLE_FUNCTION_HOOKS', 'ANTHROPIC_API_KEY', 'HOME'];
+  const env = Object.fromEntries(keys.map((k) => [k, k === 'ANTHROPIC_API_KEY' ? (process.env[k] ? '<set>' : undefined) : process.env[k]]));
+  fs.appendFileSync(process.env.R2_CLAUDE_LOG, JSON.stringify({ t: new Date().toISOString(), cwd: process.cwd(),
+    argv: process.argv.slice(2), env, stdinBytes: Buffer.byteLength(input), stdinHead: input.slice(0, 400) }) + '\n');
+  process.stdout.write(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, result: 'FAKE-CLAUDE: no findings',
+    duration_ms: 1234, total_cost_usd: 0.0421, usage: { input_tokens: 1111, output_tokens: 222 } }));
+});

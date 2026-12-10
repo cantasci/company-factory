@@ -1,0 +1,21 @@
+$ grep -rlE "@noble/ed25519" .refs/npm/cli/package/dist/src --include="*.js"
+.refs/npm/cli/package/dist/src/plugins/trust-policy.js
+.refs/npm/cli/package/dist/src/transfer/ipfs/client.js
+.refs/npm/cli/package/dist/src/transfer/store/download.js
+.refs/npm/cli/package/dist/src/transfer/store/security.js
+.refs/npm/cli/package/dist/src/transfer/store/publish.js
+.refs/npm/cli/package/dist/src/mcp-tools/agentbbs-federation.js
+.refs/npm/cli/package/dist/src/mcp-tools/agentbbs-tools.js
+.refs/npm/cli/package/dist/src/commands/verify.js
+
+$ git -C .refs/ruflo show v3.84.2:plugins/ruflo-core/scripts/mcp-launch.cjs | grep -n "@latest"
+9: * back to `npx -y @claude-flow/cli@latest mcp start` only when no local
+13: * @claude-flow/cli@latest` always re-resolved to whatever was newest on
+106:  // @latest instead would defeat the override's purpose.
+158:    throw new Error('No built local CLI found and RUFLO_MCP_SKIP_NPX=1 forbids the @latest fallback');
+167:    args: ['-y', '@claude-flow/cli@latest', ...MCP_ARGS],
+212:    ? 'Falling back to `npx -y @claude-flow/cli@latest mcp start` for this session.'
+213:    : 'Not falling back to @latest.');
+
+$ marketplace.json plugin versions
+[{"name":"ruflo-core","source":"./plugins/ruflo-core","version":null},{"name":"ruflo-loop-workers","source":"./plugins/ruflo-loop-workers","version":null},{"name":"ruflo-cost-tracker","source":"./plugins/ruflo-cost-tracker","version":null},{"name":"ruflo-mods","source":"./plugins/ruflo-mods","version":null},{"name":"ruflo-console","source":"./plugins/ruflo-console","version":null}]

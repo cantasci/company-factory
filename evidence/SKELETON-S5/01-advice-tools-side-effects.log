@@ -1,0 +1,9 @@
+# S5 probe — real Ruflo 3.84.2 MCP server (pinned, .sandbox/r1/install), isolated HOME and working folder (.sandbox/s5), ruflo.env.profile
+# 2026-12-08T11:26:57Z; calls: guidance_recommend {task}, system_status {} — candidate 'read-only advice' tools
+# Result: both calls answered; the FIRST tool call wrote files (diff of sha1 listings before/after):
+0a1,3
+> bc2a128bb099c3056848885c6aae6db4b6d3645a  ./home/.config/ruflo/policy-trust/d1eac1684c362d51d8f34f9f3a0472958f000ee2b842b49af2cdfcd2cd0e3da4/ledger-anchor-head.json
+> c882ec30fd759333b0eb378d0ac5f9acf0161589  ./ws/.claude-flow/policy/ledger-anchors.json
+> 61a3d59a3e02a1bdf28a38cd540b11158f64bcb2  ./ws/.claude-flow/policy/state.json
+# Conclusion: a Ruflo tool call has side effects on disk even for advice tools (policy ledger anchors in the workspace and in HOME).
+# So 'read-only' is never assumed from a tool's name or description; Ruflo runs in its own workspace and HOME, never in the DF repo (GAP-056).

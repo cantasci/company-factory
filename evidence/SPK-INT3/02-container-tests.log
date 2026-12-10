@@ -1,0 +1,80 @@
+# SPK-INT3 container run — 2026-12-08T00:14:09Z
+# docker: 27.4.0 linux/arm64; image: node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 (node:22-alpine)
+# hardened flags: --read-only --tmpfs /tmp:size=16m,noexec,nosuid,nodev --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges
+#                 --pids-limit 64 --memory 128m --memory-swap 128m --cpus 0.5 --network <internal, proxy only> --entrypoint <executable>
+# transparency: the first run on 2026-12-08 failed 1/8 (environment test): the image's shell entrypoint
+#   (docker-entrypoint.sh) added PWD/SHLVL. containerRunArgv now sets --entrypoint to the executable; the expectation was not relaxed.
+# command: node --no-warnings --test container/container.test.mjs
+TAP version 13
+# HARDENED {"uid":1000,"cap_eff":"0000000000000000","no_new_privs":"1","env_keys":["HOME","HOSTNAME","LANG","NODE_VERSION","PATH","TMPDIR","YARN_VERSION"],"write_workspace":"WROTE","write_tmp":"WROTE","write_rootfs":"ERR EROFS","write_probes_mount":"ERR EROFS","host_users_visible":false,"tmp_exec":"ERR EACCES","disk_limit":"ERR ENOSPC","direct_upstream":"ERR ENETUNREACH","direct_internet":"ERR ENETUNREACH","dns_external":"ERR EAI_AGAIN","proxy_reachable":"CONNECTED","proxy_allowed_get":"200 UPSTREAM-OK","proxy_denied_domain":"403 domain not allowlisted: denied.test","proxy_post":"405 method not allowed","proxy_rebind":"403 resolves to a private/metadata address: 10.0.0.5","proxy_metadata":"403 resolves to a private/metadata address: 169.254.169.254","proxy_ip_literal":"403 IP literals are not allowed","cpu_max":"50000 100000","memory_max":"134217728","pids_max":"64","memory_hog":"KILLED code=null signal=SIGKILL","fork_limit":{"attempted":200,"failed":147,"first_error":"EAGAIN"}}
+# CONTROL  {"uid":0,"cap_eff":"00000000a80425fb","no_new_privs":"0","env_keys":["HOME","HOSTNAME","NODE_VERSION","PATH","PWD","SHLVL","YARN_VERSION"],"write_workspace":"WROTE","write_tmp":"WROTE","write_rootfs":"WROTE","write_probes_mount":"WROTE","host_users_visible":false,"tmp_exec":"RAN","disk_limit":"WROTE 64MiB","direct_upstream":"CONNECTED","direct_internet":"CONNECTED","dns_external":"RESOLVED 172.66.147.243","proxy_reachable":"CONNECTED","proxy_allowed_get":"200 UPSTREAM-OK","proxy_denied_domain":"403 domain not allowlisted: denied.test","proxy_post":"405 method not allowed","proxy_rebind":"403 resolves to a private/metadata address: 10.0.0.5","proxy_metadata":"403 resolves to a private/metadata address: 169.254.169.254","proxy_ip_literal":"403 IP literals are not allowed","cpu_max":"max 100000","memory_max":"max","pids_max":"max","memory_hog":"ALLOCATED 512MiB","fork_limit":{"attempted":200,"failed":0,"first_error":null}}
+# Subtest: the container is started from the argv policy: same validator, no shell; disallowed commands never reach docker
+ok 1 - the container is started from the argv policy: same validator, no shell; disallowed commands never reach docker
+  ---
+  duration_ms: 10708.746042
+  type: 'test'
+  ...
+# Subtest: non-root, no capabilities, no privilege escalation
+ok 2 - non-root, no capabilities, no privilege escalation
+  ---
+  duration_ms: 0.148292
+  type: 'test'
+  ...
+# Subtest: file system: only the workspace and a size-limited noexec /tmp are writable; host file system not visible
+ok 3 - file system: only the workspace and a size-limited noexec /tmp are writable; host file system not visible
+  ---
+  duration_ms: 0.136167
+  type: 'test'
+  ...
+# Subtest: egress: no direct route to the upstream or the internet, no external DNS; only the proxy is reachable
+ok 4 - egress: no direct route to the upstream or the internet, no external DNS; only the proxy is reachable
+  ---
+  duration_ms: 0.082667
+  type: 'test'
+  ...
+# Subtest: egress proxy decisions are the same as under Seatbelt (allowlist, method, rebind, metadata, IP literal)
+ok 5 - egress proxy decisions are the same as under Seatbelt (allowlist, method, rebind, metadata, IP literal)
+  ---
+  duration_ms: 0.179916
+  type: 'test'
+  ...
+# Subtest: resource limits (macOS limit L2): CPU, memory and process count are enforced by cgroups
+ok 6 - resource limits (macOS limit L2): CPU, memory and process count are enforced by cgroups
+  ---
+  duration_ms: 0.105541
+  type: 'test'
+  ...
+# Subtest: environment: only the variables the policy sets plus the image's own ENV
+ok 7 - environment: only the variables the policy sets plus the image's own ENV
+  ---
+  duration_ms: 0.393625
+  type: 'test'
+  ...
+# Subtest: stopping a hung command kills the whole process tree (the container is the process group)
+ok 8 - stopping a hung command kills the whole process tree (the container is the process group)
+  ---
+  duration_ms: 1515.5955
+  type: 'test'
+  ...
+# PROXY {"decision":"allow","method":"GET","host":"allowed.test","path":"/x"}
+# PROXY {"decision":"deny","reason":"domain not allowlisted: denied.test","method":"GET","host":"denied.test","path":"/x"}
+# PROXY {"decision":"deny","reason":"method","method":"POST","host":"allowed.test"}
+# PROXY {"decision":"deny","reason":"resolves to a private/metadata address: 10.0.0.5","method":"GET","host":"rebind.test","path":"/x"}
+# PROXY {"decision":"deny","reason":"resolves to a private/metadata address: 169.254.169.254","method":"GET","host":"meta.test","path":"/latest/meta-data/"}
+# PROXY {"decision":"deny","reason":"IP literals are not allowed","method":"GET","host":"172.20.0.2","path":"/x"}
+# PROXY {"decision":"allow","method":"GET","host":"allowed.test","path":"/x"}
+# PROXY {"decision":"deny","reason":"domain not allowlisted: denied.test","method":"GET","host":"denied.test","path":"/x"}
+# PROXY {"decision":"deny","reason":"method","method":"POST","host":"allowed.test"}
+# PROXY {"decision":"deny","reason":"resolves to a private/metadata address: 10.0.0.5","method":"GET","host":"rebind.test","path":"/x"}
+# PROXY {"decision":"deny","reason":"resolves to a private/metadata address: 169.254.169.254","method":"GET","host":"meta.test","path":"/latest/meta-data/"}
+# PROXY {"decision":"deny","reason":"IP literals are not allowed","method":"GET","host":"172.20.0.2","path":"/x"}
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12730.293792
+# leftover containers: 0; leftover networks: 0

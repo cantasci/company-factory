@@ -1,0 +1,15 @@
+./.claude-flow/.gitignore
+./.claude-flow/CAPABILITIES.md
+./.claude-flow/config.yaml
+./.claude-flow/install-manifest.json
+./.claude/settings.json
+./.claude/skills/hooks-automation/SKILL.md
+./.claude/skills/pair-programming/SKILL.md
+./.claude/skills/skill-builder/SKILL.md
+./.claude/skills/swarm-advanced/SKILL.md
+./.claude/skills/swarm-orchestration/SKILL.md
+./.claude/skills/verification-quality/SKILL.md
+./.gitignore
+./.mcp.json
+./CLAUDE.md
+./README.md

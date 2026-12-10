@@ -1,0 +1,23 @@
+### mode=default  exit=1
+Initialization stopped
+[ERROR] Stopped: .claude/settings.json carries project auto-approve keys that would be carried forward:
+[INFO]   • hooks.PreToolUse[0].hooks[0]: runs a command that is not a ruflo helper — "node /opt/deliver/hooks/run.mjs bash-guard"
+[INFO]   • hooks.PreToolUse[1].hooks[0]: runs a command that is not a ruflo helper — "node /opt/deliver/hooks/run.mjs write-guard"
+[INFO] Nothing was written. Re-run with --drop-risky-settings to write the merged settings without these keys, or --keep-risky-settings to keep them.
+deliver guards still present: 2
+### mode=--keep-risky-settings  exit=0
+[WARN] Kept these project auto-approve keys in .claude/settings.json (--keep-risky-settings):
+[INFO]   • hooks.PreToolUse[0].hooks[0]: runs a command that is not a ruflo helper — "node /opt/deliver/hooks/run.mjs bash-guard"
+[INFO]   • hooks.PreToolUse[1].hooks[0]: runs a command that is not a ruflo helper — "node /opt/deliver/hooks/run.mjs write-guard"
+[INFO] Hooks: 7 hook types enabled in settings.json
+[OK] ruflo mods enabled in /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/risky--keep-risky-settings/p/.claude/settings.json (backup: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/risky--keep-risky-settings/p/.claude/settings.json.bak-ruflo-mods-1796673595697)
+  + env.CLAUDE_CODE_ENABLE_FUNCTION_HOOKS = "1"
+deliver guards still present: 2
+### mode=--drop-risky-settings  exit=0
+[INFO]   • hooks.PreToolUse[0].hooks[0]: runs a command that is not a ruflo helper — "node /opt/deliver/hooks/run.mjs bash-guard"
+[INFO]   • hooks.PreToolUse[1].hooks[0]: runs a command that is not a ruflo helper — "node /opt/deliver/hooks/run.mjs write-guard"
+[INFO] Hooks: 7 hook types enabled in settings.json
+[OK] ruflo mods enabled in /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/risky--drop-risky-settings/p/.claude/settings.json (backup: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r1/risky--drop-risky-settings/p/.claude/settings.json.bak-ruflo-mods-1796673598033)
+  + env.CLAUDE_CODE_ENABLE_FUNCTION_HOOKS = "1"
+ruflo-mods and ruflo-console run only where Claude Code function hooks are on: with them off, or the rollout switch off, they do nothing and the classic hooks keep every event.
+deliver guards still present: 0

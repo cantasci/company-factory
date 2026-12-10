@@ -1,0 +1,9 @@
+{
+  "name": "spk-int3-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "description": "SPK-INT3 spike prototype (disposable): argv command policy, macOS Seatbelt sandbox stand-in, egress allowlist proxy, workspace boundary, secret redaction, security hold. Not product code.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --no-warnings --test test/*.test.mjs" }
+}

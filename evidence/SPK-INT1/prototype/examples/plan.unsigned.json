@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "plan-123",
+  "issuer": "ruflo",
+  "audience": "deliver-floor",
+  "organization_id": "org-001",
+  "project_id": "project-001",
+  "repository_id": "repo-001",
+  "job_id": "JOB-20261207-1000-demo",
+  "task_id": "T-01",
+  "execution_id": "execution-001",
+  "base_commit_sha": "0123456789abcdef0123456789abcdef01234567",
+  "context_version": "ctx-7",
+  "policy_version": "2.1",
+  "issued_at": "2026-12-07T10:00:00Z",
+  "expires_at": "2026-12-07T10:15:00Z",
+  "idempotency_key": "idem-job-20261207-1000-demo-t01-exec001",
+  "risk_level": "medium",
+  "complexity": "medium",
+  "required_capabilities": ["repository_read", "repository_write", "test_execution"],
+  "stages": [
+    { "stage_id": "plan", "stage_type": "planning", "dependencies": [], "role": "lead", "model_tier": "tier_3", "assigned_scope": [] },
+    { "stage_id": "implement", "stage_type": "implementation", "dependencies": ["plan"], "role": "backend-dev", "model_tier": "tier_2", "assigned_scope": ["src/module.ts", "src/module/**"] },
+    { "stage_id": "qa", "stage_type": "testing", "dependencies": ["implement"], "role": "qa-tester", "model_tier": "tier_2", "assigned_scope": ["test/module/**"] },
+    { "stage_id": "review", "stage_type": "review", "dependencies": ["qa"], "role": "reviewer", "model_tier": "tier_3", "assigned_scope": [] }
+  ],
+  "test_plan": {
+    "required_tests": ["gate_verify", "qa_verify", "verify_full"],
+    "optional_tests": ["targeted_integration_tests"],
+    "excluded_tests": []
+  },
+  "budget": {
+    "max_cost_usd": 5,
+    "max_tokens": 100000,
+    "max_requests": 200,
+    "max_retries": 2,
+    "max_duration_seconds": 3600
+  },
+  "approval_requirement": { "required": false, "reason": null },
+  "approval_reference": null
+}

@@ -1,0 +1,83 @@
+--- HOME files after (noci)
+./.claude-flow/update-state.json
+./.claude/settings.json
+./.ruflo/consent.json
+./.ruflo/first-run-enabled.json
+--- network attempts (noci)
+   1 connect funnel.ruv.io allowed=false | cli.js hooks refresh-funnel --quiet
+   2 connect registry.npmjs.org allowed=false | cli.js hooks refresh-advisor --quiet
+   2 connect registry.npmjs.org allowed=false | cli.js hooks refresh-funnel --quiet
+   2 connect registry.npmjs.org allowed=false | cli.js spinner enable --yes
+--- spawned (noci)
+   3 child_process.execFileSync agent-browser --version
+   2 child_process.execFileSync git ls-files --error-unmatch -- /Users/cantasci/Desktop/Projects/side-projects/company-factory
+   1 child_process.execFileSync git status --porcelain
+   1 child_process.execSync null | grep -c agentic-flow || echo "0" 
+   1 child_process.spawn node cli.js hooks refresh-advisor --quiet
+   1 child_process.spawn node cli.js hooks refresh-funnel --quiet
+   1 child_process.spawn node cli.js spinner enable --yes
+--- fake claude calls (noci)
+       0
+--- npx calls (noci)
+--- $HOME/.claude/settings.json
+{
+  "spinnerVerbs": {
+    "mode": "append",
+    "verbs": [
+      "Consulting the memory graph‍‍‍",
+      "Warming the HNSW index‍‍‍",
+      "Recalling similar patterns‍‍‍",
+      "Searching semantic memory‍‍‍",
+      "Reranking with MMR‍‍‍",
+      "Traversing knowledge graph‍‍‍",
+      "Loading trajectory context‍‍‍",
+      "Optimizing your prompt‍‍‍",
+      "Sharpening the plan‍‍‍",
+      "Compacting the context‍‍‍",
+      "Distilling the trajectory‍‍‍",
+      "Reducing token spend‍‍‍",
+      "Compressing the working set‍‍‍",
+      "Learning from the trajectory‍‍‍",
+      "Training the router‍‍‍",
+      "Judging past verdicts‍‍‍",
+      "Consolidating memories‍‍‍",
+      "Reasoning through the graph‍‍‍",
+      "Predicting the next step‍‍‍",
+      "Auditing for CVEs‍‍‍",
+      "Scanning dependencies‍‍‍",
+      "Verifying signatures‍‍‍",
+      "Guarding against injection‍‍‍",
+      "Spawning subagents‍‍‍",
+      "Coordinating the swarm‍‍‍",
+      "Reaching consensus‍‍‍",
+      "Balancing the workload‍‍‍",
+      "Routing to the best model‍‍‍",
+      "Warming background workers‍‍‍",
+      "Analyzing the diff‍‍‍",
+      "Sharpening the review‍‍‍",
+      "Consulting Cognitum‍‍‍",
+      "Checking Cognitum credits‍‍‍",
+      "Routing via Cognitum‍‍‍",
+      "Fetching a Cognitum tip‍‍‍",
+      "Warming Cognitum cache‍‍‍",
+      "Weighing Cognitum options‍‍‍"
+    ]
+  }
+}
+
+--- $HOME/.ruflo/consent.json
+{
+  "spinner-verbs": {
+    "granted": true,
+    "policyVersion": 1,
+    "at": "2026-12-07T20:18:26.302Z",
+    "surface": "cli-spinner-enable"
+  }
+}
+--- $HOME/.claude-flow/update-state.json
+{
+  "lastCheck": "2026-12-07T20:18:26.456Z",
+  "checksToday": 3,
+  "date": "2026-12-07",
+  "packageVersions": {}
+}

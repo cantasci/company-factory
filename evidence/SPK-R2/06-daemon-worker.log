@@ -1,0 +1,75 @@
+$ ruflo daemon start  20:24:31
+[OK] Daemon started in background (PID: 82464)
+[INFO] Logs: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r2/proj/.claude-flow/daemon.log
+[INFO] Stop with: claude-flow daemon stop
+$ ruflo daemon status
++------------ RuFlo Daemon -------------+
+| Status: ● RUNNING (background)        |
+| PID: 82464                            |
+| TTL: 12h (self-shutdown)              |
+| AI Workers: off (local-only, default) |
+| Workers Enabled: 7                    |
+| Max Concurrent: 2                     |
+| Max CPU Load: 8.8                     |
+| Min Free Memory: 5%                   |
++---------------------------------------+
+
+Worker Status
++-------------+----+----------+------+---------+----------+----------+
+| Worker      | On | Status   | Runs | Success | Last Run | Next Run |
++-------------+----+----------+------+---------+----------+----------+
+| map         | ✓  | idle     | 0    | 0%      | never    | -        |
+| audit       | ✓  | idle     | 0    | 0%      | never    | -        |
+| optimize    | ✓  | idle     | 0    | 0%      | never    | -        |
+| consolidate | ✓  | idle     | 0    | 0%      | never    | -        |
+| testgaps    | ✓  | idle     | 0    | 0%      | never    | -        |
+| backup      | ✓  | idle     | 0    | 0%      | never    | -        |
+| harness     | ✓  | idle     | 0    | 0%      | never    | -        |
+| predict     | ○  | disabled | 0    | 0%      | never    | -        |
+| document    | ○  | disabled | 0    | 0%      | never    | -        |
++-------------+----+----------+------+---------+----------+----------+
+$ ruflo hooks worker dispatch -t testgaps -c src/ --sync  20:24:46
+Worker dispatched: worker_testgaps_1_mxdpyibf
+
++---------------+-----------------------------+
+| Field         | Value                       |
++---------------+-----------------------------+
+| Worker ID     | worker_testgaps_1_mxdpyibf  |
+| Trigger       | testgaps                    |
+| Context       | src/                        |
+| Priority      | normal                      |
+| Description   | Test coverage analysis      |
+| Est. Duration | 30s                         |
+| Capabilities  | testing, coverage, analysis |
+| Status        | recorded (no work executed) |
++---------------+-----------------------------+
+
+[WARN] Synchronous mode: worker record marked completed but no real work executed (no in-process runner). Use background:true with the daemon for real execution.
+$ ruflo daemon stop
+Worker daemon stopped
+$ RUFLO_DAEMON_AI_WORKERS=1 ruflo daemon start  20:25:33
+[OK] Daemon started in background (PID: 86806)
+[INFO] Logs: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r2/proj/.claude-flow/daemon.log
+[INFO] Stop with: claude-flow daemon stop
+| Status: ● RUNNING (background)      |
+| AI Workers: enabled (budget-capped) |
+Worker Status
+| Worker      | On | Status   | Runs | Success | Last Run | Next Run |
+$ ruflo hooks worker dispatch -t testgaps -c src/   (background)  20:25:44
+Worker dispatched: worker_testgaps_1_mxdpzq6k
+| Status        | queued (daemon)             |
+[WARN] Worker queued for daemon (pid 86806) at /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r2/home/.claude-flow/daemon-queue/2238590b89824ec6/worker_testgaps_1_mxdpzq6k.json. Daemon polls every 5s; processed entries move to /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r2/home/.claude-flow/daemon-queue/2238590b89824ec6/.processed. Poll hooks_worker-status until status === "completed".
+=== after 5s fake claude calls:        2
+Worker daemon stopped
+
+=== fake claude invocations (sanitized)
+{"t":"2026-12-07T20:25:35.443Z","cwd":"<cf>/.sandbox/r2/proj","argv":["--version"],"env":{"HOME":"<cf>/.sandbox/r2/home"},"stdinBytes":0,"stdinHead":""}
+{"t":"2026-12-07T20:25:46.425Z","cwd":"<cf>/.sandbox/r2/proj","argv":["--print","--output-format","json","--permission-mode","auto"],"env":{"ANTHROPIC_MODEL":"sonnet","CLAUDE_CODE_HEADLESS":"true","CLAUDE_CODE_SANDBOX_MODE":"permissive","CLAUDE_ENTRYPOINT":"worker","HOME":"<cf>/.sandbox/r2/home"},"stdinBytes":364,"stdinHead":"Analyze test coverage and identify gaps:\n- Find untested functions and classes\n- Identify edge cases not covered\n- Suggest new test scenarios\n- Check for missing error handling tests\n- Identify integration test gaps\n\nFor each gap, provide a test skeleton.\n\n## Instructions\n\nAnalyze the codebase and provide your response following the format specified in the task."}
+
+=== $HOME/.claude-flow/ai-budget.json
+{"version":1,"launches":[{"at":1796675146267,"pid":86806,"workerType":"testgaps","model":"sonnet","workspace":"<cf>/.sandbox/r2/proj"}],"active":[]}
+=== $HOME/.claude-flow/ai-budget-receipts.jsonl
+{"event":"launch","at":1796675146267,"permitId":"permit_1796675146267_86806_js2ouk","workerType":"testgaps","model":"sonnet","workspace":"<cf>/.sandbox/r2/proj"}
+{"event":"usage","at":1796675146454,"permitId":"permit_1796675146267_86806_js2ouk","workerType":"testgaps","model":"sonnet","inputTokens":1111,"outputTokens":222,"durationMs":1234,"costUsd":0.0421}
+=== network attempts during daemon run
+=== daemon.log tail

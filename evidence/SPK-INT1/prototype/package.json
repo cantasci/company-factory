@@ -1,0 +1,13 @@
+{
+  "name": "spk-int1-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "description": "SPK-INT1 spike prototype (disposable): Execution Plan schema, JCS, Ed25519 plan signature, replay/idempotency store, approval binding. Not product code.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --no-warnings --test test/*.test.mjs" },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

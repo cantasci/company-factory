@@ -1,0 +1,88 @@
+$ ruflo hooks worker dispatch -t testgaps -c src/ --sync
+Worker dispatched: worker_testgaps_1_mxdpxjkt
+
++---------------+-----------------------------+
+| Field         | Value                       |
++---------------+-----------------------------+
+| Worker ID     | worker_testgaps_1_mxdpxjkt  |
+| Trigger       | testgaps                    |
+| Context       | src/                        |
+| Priority      | normal                      |
+| Description   | Test coverage analysis      |
+| Est. Duration | 30s                         |
+| Capabilities  | testing, coverage, analysis |
+| Status        | no-daemon (not run)         |
++---------------+-----------------------------+
+
+[WARN] No worker daemon detected. Run `claude-flow daemon start` to enable real worker execution. The dispatch was recorded in-process but no actual work will run.
+exit=0 secs=2
+
+$ ruflo hooks worker dispatch -t audit -c src/ --sync
+Worker dispatched: worker_audit_1_mxdpxl0p
+
++---------------+----------------------------------------------+
+| Field         | Value                                        |
++---------------+----------------------------------------------+
+| Worker ID     | worker_audit_1_mxdpxl0p                      |
+| Trigger       | audit                                        |
+| Context       | src/                                         |
+| Priority      | critical                                     |
+| Description   | Security analysis and vulnerability scanning |
+| Est. Duration | 45s                                          |
+| Capabilities  | security, vulnerability-scanning, audit      |
+| Status        | no-daemon (not run)                          |
++---------------+----------------------------------------------+
+
+[WARN] No worker daemon detected. Run `claude-flow daemon start` to enable real worker execution. The dispatch was recorded in-process but no actual work will run.
+exit=0 secs=2
+
+$ ruflo hooks worker dispatch -t map -c src/ --sync
+Worker dispatched: worker_map_1_mxdpxnxz
+
++---------------+--------------------------------------------+
+| Field         | Value                                      |
++---------------+--------------------------------------------+
+| Worker ID     | worker_map_1_mxdpxnxz                      |
+| Trigger       | map                                        |
+| Context       | src/                                       |
+| Priority      | normal                                     |
+| Description   | Codebase mapping and architecture analysis |
+| Est. Duration | 30s                                        |
+| Capabilities  | analysis, mapping, visualization           |
+| Status        | no-daemon (not run)                        |
++---------------+--------------------------------------------+
+
+[WARN] No worker daemon detected. Run `claude-flow daemon start` to enable real worker execution. The dispatch was recorded in-process but no actual work will run.
+exit=0 secs=4
+
+$ ruflo hooks worker dispatch -t consolidate -c src/ --sync
+Worker dispatched: worker_consolidate_1_mxdpxpt8
+
++---------------+----------------------------------+
+| Field         | Value                            |
++---------------+----------------------------------+
+| Worker ID     | worker_consolidate_1_mxdpxpt8    |
+| Trigger       | consolidate                      |
+| Context       | src/                             |
+| Priority      | low                              |
+| Description   | Memory consolidation and cleanup |
+| Est. Duration | 20s                              |
+| Capabilities  | memory-management, deduplication |
+| Status        | no-daemon (not run)              |
++---------------+----------------------------------+
+
+[WARN] No worker daemon detected. Run `claude-flow daemon start` to enable real worker execution. The dispatch was recorded in-process but no actual work will run.
+exit=0 secs=3
+
+$ ruflo hooks worker detect -p "add tests and audit security of login"
+Detected 1 worker trigger(s)
+
+Detection Results
+Prompt: add tests and audit security of login
+Confidence: 50%
+
++----------+----------+------------------------+
+| Trigger  | Priority | Description            |
++----------+----------+------------------------+
+| testgaps | normal   | Test coverage analysis |
++----------+----------+------------------------+

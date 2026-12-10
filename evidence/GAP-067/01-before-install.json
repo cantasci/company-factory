@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-08T10:52:46.491Z",
+  "pin": {
+    "df_commit": "081a352968626a2c3fee7b40036ae813648e94c9",
+    "df_version": "0.25.1"
+  },
+  "claude_config_dir": "/Users/cantasci/.claude",
+  "repo": "/Users/cantasci/Desktop/Projects/side-projects/company-factory",
+  "installed": [
+    {
+      "key": "deliver@deliver-floor",
+      "scope": "user",
+      "version": "0.25.0",
+      "gitCommitSha": "c14706bd961ab6e46d003e1c06e2f04cd19ad46a",
+      "installPath": "/Users/cantasci/.claude/plugins/cache/deliver-floor/deliver/0.25.0",
+      "plugin_json_version": "0.25.0",
+      "guard_files_match_pin": true,
+      "dl_matches_pin": false
+    }
+  ],
+  "guard_hooks": {
+    "ok": true,
+    "modes": [
+      "plugin"
+    ],
+    "violations": [],
+    "registrations": [
+      {
+        "guard": "bash-guard",
+        "source": "plugin:deliver@deliver-floor",
+        "dir": "/Users/cantasci/.claude/plugins/cache/deliver-floor/deliver/0.25.0/hooks/deliver",
+        "valid": true
+      },
+      {
+        "guard": "write-guard",
+        "source": "plugin:deliver@deliver-floor",
+        "dir": "/Users/cantasci/.claude/plugins/cache/deliver-floor/deliver/0.25.0/hooks/deliver",
+        "valid": true
+      },
+      {
+        "guard": "agent-guard",
+        "source": "plugin:deliver@deliver-floor",
+        "dir": "/Users/cantasci/.claude/plugins/cache/deliver-floor/deliver/0.25.0/hooks/deliver",
+        "valid": true
+      }
+    ]
+  }
+}

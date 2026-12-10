@@ -1,0 +1,9 @@
+$ git status --porcelain (DF probe repo after the MCP session)
+?? .claude-flow/
+?? .deliver.json
+$ files created outside .work by the MCP server
+.claude-flow/terminals/store.json
+.claude-flow/policy/state.json
+.claude-flow/policy/ledger-anchors.json
+$ terminal store keeps command history:
+history entries: 3 fields: command,output,timestamp,exitCode

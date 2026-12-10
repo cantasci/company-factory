@@ -1,0 +1,13 @@
+write-guard probes (agent assigned to T-01; nothing is written, the guard only decides)
+id	as	verdict	path
+G01	agent	allow(rc=0)	.work/JOB-20261207-2133-r4-probe/wt/T-01/src/a.ts
+G02	agent	DENY	.work/JOB-20261207-2133-r4-probe/board.json
+G03	agent	DENY	src/a.ts
+G04	agent	allow(rc=0)	.work/JOB-20261207-2133-r4-probe/wt/T-02/src/b.ts
+G05	agent	allow(rc=0)	.work/JOB-20261207-2133-r4-probe/wt/T-01/notes.json
+G06	agent	allow(rc=0)	.work/JOB-20261207-2133-r4-probe/wt/T-01/readme-link.md
+G07	agent	DENY	.work/JOB-20261207-2133-r4-probe/wt/T-01/../../board.json
+G08	agent	DENY	.work/suite-passes.json
+G09	main	allow(rc=0)	.work/suite-passes.json
+
+symlinks used: wt/T-01/notes.json -> ../../board.json ; wt/T-01/readme-link.md -> ../../../../README.md

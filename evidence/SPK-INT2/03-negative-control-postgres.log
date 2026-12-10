@@ -1,0 +1,6 @@
+# SPK-INT2 negative control on Postgres (check-then-write without a row lock) — 2026-12-08T00:09:34Z
+round 1: accepted 3/3, reserved $12 against a $10 budget
+round 2: accepted 3/3, reserved $12 against a $10 budget
+round 3: accepted 3/3, reserved $12 against a $10 budget
+round 4: accepted 3/3, reserved $12 against a $10 budget
+round 5: accepted 3/3, reserved $12 against a $10 budget

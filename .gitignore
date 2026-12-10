@@ -1,0 +1,28 @@
+# Pinned third-party sources (see refs.lock); re-created with the commands in README.md, never committed
+.refs/
+# Isolated sandboxes of the spikes and tests (Ruflo installs, fake HOMEs, npm caches)
+.sandbox/
+# Local working files kept out of the repository (e.g. the architecture blueprints)
+temp/
+
+# Dependencies (installed from package-lock.json; also the spike prototypes' own)
+node_modules/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Claude Code's per-machine files
+.claude/
+
+# Build and package output (scripts/build-plugin.ts, scripts/build-npm.ts, npm pack)
+dist/
+*.tgz
+*.tsbuildinfo
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+*.swp

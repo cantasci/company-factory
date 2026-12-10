@@ -1,0 +1,61 @@
+$ run-hooks.sh optout  CI=1 RUFLO_NO_AUTO_ENABLE=1 RUFLO_FUNNEL=0 CLAUDE_FLOW_AUTO_UPDATE=false RUFLO_DAEMON_AUTOSTART=0 start=2026-12-07T20:21:53Z
+=== PreToolUse [Bash] exit=0 241ms
+[OK] Command validated
+
+=== PostToolUse [Write|Edit|MultiEdit] exit=0 179ms
+[OK] Edit recorded
+
+=== UserPromptSubmit [-] exit=0 140ms
+[INFO] Routing task: Add input validation to the login endpoint and write tests
+
++------------------- Primary Recommendation -------------------+
+| Agent: coder                                                 |
+| Confidence: 60.0%                                            |
+| Reason: Matched keyword(s) from: implement|create|build|add| |
++--------------------------------------------------------------+
+
+=== SessionStart [-] exit=0 305ms
+No session to restore
+Session started: session-1796674914171
+
+=== SessionStart [-] exit=0 351ms
+[0;36m[AutoMemory] Importing auto memory files into bridge...[0m
+[0;32m[AutoMemory] ✓ Imported 0 entries (0 skipped), verified in /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r2/proj/.claude-flow/data/auto-memory-store.json[0m
+  [2m├─ Backend entries: 0[0m
+  [2m├─ Learning: active[0m
+  [2m├─ Graph: active[0m
+  [2m└─ Agent scopes: active[0m
+
+=== SessionEnd [-] exit=0 301ms
+Session ended: session-1796674914171
+Duration: 0 minutes
+Metrics: {"edits":0,"commands":0,"tasks":0,"errors":0}
+
+=== Stop [-] exit=0 534ms
+[0;36m[AutoMemory] Syncing insights to auto memory files...[0m
+  [2mNo entries to sync[0m
+
+=== PreCompact [manual] exit=0 130ms
+
+
+=== PreCompact [auto] exit=0 113ms
+
+
+=== SubagentStart [-] exit=0 118ms
+[OK] Subagent not registered: no running swarm
+
+=== SubagentStop [-] exit=0 117ms
+[OK] Task completed
+
+--- HOME files after (optout)
+--- network attempts (optout)
+--- spawned (optout)
+   2 child_process.execFileSync agent-browser --version
+   8 child_process.execFileSync git ls-files --error-unmatch -- /Users/cantasci/Desktop/Projects/side-projects/company-factory
+   1 child_process.execFileSync git status --porcelain
+   1 child_process.execSync null | grep -c agentic-flow || echo "0" 
+   1 child_process.spawn node cli.js hooks refresh-advisor --quiet
+   1 child_process.spawn node cli.js hooks refresh-funnel --quiet
+--- fake claude calls (optout)
+       0
+--- npx calls (optout)

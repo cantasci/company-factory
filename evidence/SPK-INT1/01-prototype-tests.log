@@ -1,0 +1,21 @@
+$ npm test  (node v22.23.2, ajv 8.17.1, ajv-formats 3.0.1; 2026-12-07T21:18:28Z)
+# tests 17
+# pass 17
+# fail 0
+ok 1 - JCS: RFC 8785 sample vector
+ok 2 - JCS: key order independent, rejects NaN / lone surrogate
+ok 3 - valid signed plan → VALIDATED
+ok 4 - V2.1 §31.1 example as written (stages: []) is rejected by the schema (GAP-001/002)
+ok 5 - unknown field rejected
+ok 6 - content change after signing → PLAN_HASH_MISMATCH
+ok 7 - re-hashed by an attacker without the key → PLAN_SIGNATURE_INVALID
+ok 8 - unknown / revoked / expired key rejected
+ok 9 - expiry and clock skew
+ok 10 - target binding: job/task/repo mismatch and base commit mismatch
+ok 11 - stage graph: unknown dependency and cycle
+ok 12 - test plan cannot exclude a mandatory suite (SPK-DF3 F9)
+ok 13 - assigned_scope rejects absolute paths and ..
+ok 14 - high risk without approval requirement is invalid; with it → AWAITING_APPROVAL
+ok 15 - replay store: idempotent resubmission, conflicts, finished execution
+ok 16 - approval: valid once, then replay rejected (one-time)
+ok 17 - approval: changed plan, other action, expiry, revocation, unknown approver, scope, tampering

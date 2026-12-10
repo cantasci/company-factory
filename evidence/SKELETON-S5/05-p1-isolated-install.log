@@ -1,0 +1,21 @@
+# P1: real install of the built company-factory plugin into an ISOLATED Claude config dir (CLAUDE_CONFIG_DIR=/private/tmp/claude-502/s/287818982222/scratchpad/claude-iso; the user's ~/.claude untouched) — 2026-12-08T11:54:21Z, 2.1.339 (Claude Code)
+{"out":"/private/tmp/claude-502/s/287818982222/scratchpad/plugin-dist-iso","version":"0.1.0","deliver_floor":"081a352968626a2c3fee7b40036ae813648e94c9","ruflo":"3.84.2","files":150}
++ claude plugin marketplace add <dist>
+Adding marketplace…✔ Successfully added marketplace: company-factory (declared in user settings)
++ claude plugin install company-factory@company-factory
+Installing plugin "company-factory@company-factory"...✔ Successfully installed plugin: company-factory@company-factory (scope: user)
++ claude plugin list
+Installed plugins:
+
+  ❯ company-factory@company-factory
+    Version: 0.1.0
+    Read from: /private/tmp/claude-502/s/287818982222/scratchpad/plugin-dist-iso/company-factory
+    Scope: user
+    Status: ✔ enabled
+
+Built-in plugins:
+
+  ❯ cc-plugin-agents-md@builtin
+    Status: ✔ enabled
++ guard-hooks check (D-022) against the isolated config, pin plugin_name=company-factory
+{"ok":true,"modes":["plugin"],"violations":[],"registrations":[{"guard":"bash-guard","source":"plugin:company-factory@company-factory","valid":true},{"guard":"write-guard","source":"plugin:company-factory@company-factory","valid":true},{"guard":"agent-guard","source":"plugin:company-factory@company-factory","valid":true}]}

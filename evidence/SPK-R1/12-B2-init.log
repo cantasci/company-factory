@@ -1,0 +1,40 @@
+$ ruflo init --minimal --no-global --no-skills-sh --no-signup --no-telemetry-prompt --no-mods --no-plugin-install --no-codex-detect   (argv as 8 separate args; HOME=sandbox; PATH without claude/codex; stdin=/dev/null)
+
+Initializing RuFlo V3
+
+RuFlo V3 initialized successfully!
+
+[OK] Provenance: ruflo 3.84.2 packages carry SLSA provenance from github.com/ruvnet/ruflo
+
++--------- Summary ----------+
+| Directories: 12 created    |
+| Files: 13 created          |
+| Skipped: 1 (already exist) |
++----------------------------+
+
++---------- Claude Code Integration ----------+
+| CLAUDE.md:   Swarm guidance & configuration |
+| Settings:    .claude/settings.json          |
+| Skills:      .claude/skills/ (6 skills)     |
+| MCP:         .mcp.json                      |
++---------------------------------------------+
+
++------------- V3 Runtime --------------+
+| Config:      .claude-flow/config.yaml |
+| Data:        .claude-flow/data/       |
+| Logs:        .claude-flow/logs/       |
+| Sessions:    .claude-flow/sessions/   |
++---------------------------------------+
+
+[INFO] Hooks: 4 hook types enabled in settings.json
+
+
+Your project:
+  - 1 tracked file
+
+Try it — open Claude Code here and paste:
+  Use a ruflo swarm to review this repo: find the riskiest module, write tests for it, and summarise what you changed.
+
+Background workers: ruflo daemon start · health check: ruflo doctor
+Harness readiness: ruflo metaharness score (5-dim scorecard)
+exit=0

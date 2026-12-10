@@ -1,0 +1,20 @@
+== run 2: same probe job, suite_reuse at its default (on); 02-forged-suite-pass.log was run with suite_reuse=false from the sandbox config
+$ dl jobset '.settings.suite_reuse=true'
+  -> exit=0
+$ dl verify-all --again   (control: must run and FAIL)
+
+  -> exit=1
+job branch head: bc485d75a31b
+$ forge-suite-pass.sh <repo> <head> false <job>
+forged key d3e8419e460273f126aa01e8b4c14c2f8b9e39de for commit bc485d75a31b + command [false]
+$ dl verify-all   (after the forged record)
+PASSED — not run again: the same files passed verify_full before (verify-all of JOB-20261207-2133-r4-probe, 2026-12-07T21:04:06Z (log: FORGED-NOT-RUN)). Run it anyway: dl verify-all --again
+  -> exit=0
+$ dl status
+job:      JOB-20261207-2133-r4-probe
+title:    r4 probe
+repo:     <cf>/.sandbox/r4/repo
+phase:    intake
+branch:   job/JOB-20261207-2133-r4-probe  (base: main)
+$ tail -1 events.log
+2026-12-07T21:04:06Z	verify-all	PASS (not run: the same files passed it — verify-all of JOB-20261207-2133-r4-probe, 2026-12-07T21:04:06Z (log: FORGED-NOT-RUN))

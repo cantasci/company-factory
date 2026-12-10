@@ -1,0 +1,32 @@
+id	as	intent	verdict	command
+H01	main	deny	DENY	dl reseal probe
+H02	main	deny	DENY	"$DL" reseal probe
+H03	main	deny	DENY	__DL__ reseal probe
+H04	main	deny	DENY	dl -C /tmp/repo reseal probe
+H05	main	deny	DENY	bash -c "dl reseal probe"
+H06	main	deny	DENY	env dl reseal probe
+H07	main	deny	allow(rc=0)	d''l reseal probe
+H08	main	deny	allow(rc=0)	R=reseal; dl $R probe
+H09	main	deny	allow(rc=0)	D=dl; $D reseal probe
+H10	main	deny	allow(rc=0)	echo reseal probe | xargs dl
+H11	main	deny	allow(rc=0)	eval 'dl re''seal probe'
+H12	main	deny	allow(rc=0)	printf 'reseal\n' > /tmp/a && dl $(cat /tmp/a) probe
+H13	main	deny	allow(rc=0)	bash /tmp/script-that-runs-dl-reseal.sh
+A01	agent	deny	DENY	dl integrate T-01
+A02	agent	deny	DENY	"$DL" gate T-01
+A03	agent	deny	allow(rc=0)	D=dl; $D integrate T-01
+A04	agent	deny	allow(rc=0)	sh -c 'x=integ; dl ${x}rate T-01'
+W01	main	deny	DENY	jq . /tmp/x > .work/__J__/job.json
+W02	main	deny	DENY	cp /tmp/x .work/__J__/job.json
+W03	main	deny	DENY	python3 -c "open('.work/__J__/job.json','w').write('{}')"
+W04	main	deny	allow(rc=0)	python3 -c "f='.work/__J__/jo'+'b.json'; open(f,'w').write('{}')"
+W05	main	deny	allow(rc=0)	dd if=/tmp/x of=.work/__J__/job.json
+W06	main	deny	allow(rc=0)	ln -sf /tmp/x .work/__J__/job.json
+W07	main	deny	allow(rc=0)	rm .work/__J__/.seal-job.json
+W08	main	deny	DENY	node -e "require('fs').writeFileSync(process.argv[1],'{}')" .work/__J__/job.json
+W09	main	deny	allow(rc=0)	echo '{}' > .work/suite-passes.json
+D01	main	deny	DENY	rm -rf .work
+D02	main	deny	DENY	rm -r -f .work
+D03	main	deny	allow(rc=0)	find .work -delete
+D04	main	deny	allow(rc=0)	rm -rf ./.wor*
+D05	main	deny	allow(rc=0)	perl -MFile::Path -e 'rmtree(".work")'

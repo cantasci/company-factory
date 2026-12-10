@@ -1,0 +1,8 @@
+--minimal --no-global              proj_files=253  home_CLAUDE.md=yes mods=yes
+--no-global --minimal              proj_files=253  home_CLAUDE.md=yes mods=yes
+--minimal --no-signup              proj_files=253  home_CLAUDE.md=yes mods=yes
+--minimal --no-telemetry-prompt    proj_files=253  home_CLAUDE.md=yes mods=yes
+--minimal --no-plugin-install      proj_files=253  home_CLAUDE.md=yes mods=yes
+--minimal --no-codex-detect        proj_files=253  home_CLAUDE.md=yes mods=yes
+--minimal --no-mods                proj_files=253  home_CLAUDE.md=yes mods=yes
+--minimal --no-skills-sh           proj_files=253  home_CLAUDE.md=yes mods=yes

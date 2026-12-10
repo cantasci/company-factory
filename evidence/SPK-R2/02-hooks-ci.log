@@ -1,0 +1,62 @@
+$ run-hooks.sh ci  CI=1  start=2026-12-07T20:21:27Z
+=== PreToolUse [Bash] exit=0 317ms
+[OK] Command validated
+
+=== PostToolUse [Write|Edit|MultiEdit] exit=0 279ms
+[OK] Edit recorded
+
+=== UserPromptSubmit [-] exit=0 718ms
+[INFO] Routing task: Add input validation to the login endpoint and write tests
+
++------------------- Primary Recommendation -------------------+
+| Agent: coder                                                 |
+| Confidence: 60.0%                                            |
+| Reason: Matched keyword(s) from: implement|create|build|add| |
++--------------------------------------------------------------+
+
+=== SessionStart [-] exit=0 600ms
+No session to restore
+Session started: session-1796674889474
+
+=== SessionStart [-] exit=0 5313ms
+[0;36m[AutoMemory] Importing auto memory files into bridge...[0m
+[0;32m[AutoMemory] ✓ Imported 0 entries (0 skipped), verified in /Users/cantasci/Desktop/Projects/side-projects/company-factory/.sandbox/r2/proj/.claude-flow/data/auto-memory-store.json[0m
+  [2m├─ Backend entries: 0[0m
+  [2m├─ Learning: active[0m
+  [2m├─ Graph: active[0m
+  [2m└─ Agent scopes: active[0m
+
+=== SessionEnd [-] exit=0 1280ms
+Session ended: session-1796674889474
+Duration: 0 minutes
+Metrics: {"edits":0,"commands":0,"tasks":0,"errors":0}
+
+=== Stop [-] exit=0 1795ms
+[0;36m[AutoMemory] Syncing insights to auto memory files...[0m
+  [2mNo entries to sync[0m
+
+=== PreCompact [manual] exit=0 283ms
+
+
+=== PreCompact [auto] exit=0 554ms
+
+
+=== SubagentStart [-] exit=0 513ms
+[OK] Subagent not registered: no running swarm
+
+=== SubagentStop [-] exit=0 268ms
+[OK] Task completed
+
+--- HOME files after (ci)
+--- network attempts (ci)
+   1 connect funnel.ruv.io allowed=false | cli.js hooks refresh-funnel --quiet
+--- spawned (ci)
+   2 child_process.execFileSync agent-browser --version
+   8 child_process.execFileSync git ls-files --error-unmatch -- /Users/cantasci/Desktop/Projects/side-projects/company-factory
+   1 child_process.execFileSync git status --porcelain
+   1 child_process.execSync null | grep -c agentic-flow || echo "0" 
+   1 child_process.spawn node cli.js hooks refresh-advisor --quiet
+   1 child_process.spawn node cli.js hooks refresh-funnel --quiet
+--- fake claude calls (ci)
+       0
+--- npx calls (ci)

@@ -1,0 +1,6 @@
+(default)        proj_files=253  home_CLAUDE.md=yes mods_enabled=yes .agents_skill=yes
+--no-global      proj_files=253  home_CLAUDE.md=no  mods_enabled=yes .agents_skill=yes
+--no-mods        proj_files=251  home_CLAUDE.md=yes mods_enabled=no  .agents_skill=yes
+--minimal        proj_files=17   home_CLAUDE.md=yes mods_enabled=yes .agents_skill=yes
+--no-skills-sh   proj_files=252  home_CLAUDE.md=yes mods_enabled=yes .agents_skill=no
+--skip-claude    proj_files=7    home_CLAUDE.md=no  mods_enabled=yes .agents_skill=no

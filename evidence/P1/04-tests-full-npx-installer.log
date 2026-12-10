@@ -1,0 +1,1009 @@
+# company-factory tests — 2026-12-09T16:42:59Z; node v22.23.2; postgres (PostgreSQL) 17.12; docker 27.4.0; Darwin 25.4.0
+# command: scripts/test-full.sh (npm test with CF_PG_* and CF_DOCKER_TESTS=1)
+
+> company-factory@0.1.0 test
+> node --no-warnings --test "tests/**/*.test.ts"
+
+TAP version 13
+# Subtest: dl driver: applySettingsPin and checkpoint run headless under a live lease; every write is fenced
+ok 1 - dl driver: applySettingsPin and checkpoint run headless under a live lease; every write is fenced
+  ---
+  duration_ms: 15871.621042
+  type: 'test'
+  ...
+# Subtest: dl driver: a stale lease holder is fenced out before dl runs; a held execution runs nothing
+ok 2 - dl driver: a stale lease holder is fenced out before dl runs; a held execution runs nothing
+  ---
+  duration_ms: 7328.63225
+  type: 'test'
+  ...
+# Subtest: dl driver: a dl that differs from the pin is refused; a timeout kills dl and reports DF_TIMEOUT
+ok 3 - dl driver: a dl that differs from the pin is refused; a timeout kills dl and reports DF_TIMEOUT
+  ---
+  duration_ms: 3349.863083
+  type: 'test'
+  ...
+# Subtest: post-merge decision table (D-021): the suite always reruns; unsure or disagreeing → ask the human
+ok 4 - post-merge decision table (D-021): the suite always reruns; unsure or disagreeing → ask the human
+  ---
+  duration_ms: 0.403583
+  type: 'test'
+  ...
+# Subtest: post-merge decisions are bound to the job branch head read from git, stored once and append-only
+ok 5 - post-merge decisions are bound to the job branch head read from git, stored once and append-only
+  ---
+  duration_ms: 5446.418375
+  type: 'test'
+  ...
+# Subtest: preflight: pinned settings + guard hooks + intact seals pass; any violation puts the execution on SECURITY_HOLD
+ok 6 - preflight: pinned settings + guard hooks + intact seals pass; any violation puts the execution on SECURITY_HOLD
+  ---
+  duration_ms: 7326.197167
+  type: 'test'
+  ...
+# Subtest: review S4-R6: a dl that leaves a detached child holding its pipes still returns on timeout
+ok 7 - review S4-R6: a dl that leaves a detached child holding its pipes still returns on timeout
+  ---
+  duration_ms: 4010.013208
+  type: 'test'
+  ...
+# Subtest: review S4-R7: repository git config that can run code refuses the dl call before dl runs
+ok 8 - review S4-R7: repository git config that can run code refuses the dl call before dl runs
+  ---
+  duration_ms: 1989.320042
+  type: 'test'
+  ...
+# Subtest: review S4-R8: a lease lost while dl ran is reported (the write is then not covered by the lease)
+ok 9 - review S4-R8: a lease lost while dl ran is reported (the write is then not covered by the lease)
+  ---
+  duration_ms: 2146.286666
+  type: 'test'
+  ...
+# Subtest: a real dl job: the seal is the sha256 of job.json; read-only state; board seal not required before work starts
+ok 10 - a real dl job: the seal is the sha256 of job.json; read-only state; board seal not required before work starts
+  ---
+  duration_ms: 12891.788708
+  type: 'test'
+  ...
+# Subtest: seals: a missing seal is tampering (DF accepts it, SPK-DF2 F6); a mismatch too; board sealed once work started
+ok 11 - seals: a missing seal is tampering (DF accepts it, SPK-DF2 F6); a mismatch too; board sealed once work started
+  ---
+  duration_ms: 166.637
+  type: 'test'
+  ...
+# Subtest: a write in progress (file first, seal right after) is not reported as tampering
+ok 12 - a write in progress (file first, seal right after) is not reported as tampering
+  ---
+  duration_ms: 224.479625
+  type: 'test'
+  ...
+# Subtest: unsafe state is refused: symlinked job.json or job directory, a bad ACTIVE id, mismatched id
+ok 13 - unsafe state is refused: symlinked job.json or job directory, a bad ACTIVE id, mismatched id
+  ---
+  duration_ms: 76.726917
+  type: 'test'
+  ...
+# Subtest: settings pin: a fresh dl job drifts (suite_runs absent, suite_reuse true, plan gate off); dl jobset with the pin clears it
+ok 14 - settings pin: a fresh dl job drifts (suite_runs absent, suite_reuse true, plan gate off); dl jobset with the pin clears it
+  ---
+  duration_ms: 9370.038375
+  type: 'test'
+  ...
+# Subtest: guard hooks, plugin mode: installed + enabled + pinned files → ok; disabled, not enabled or changed → refused
+ok 15 - guard hooks, plugin mode: installed + enabled + pinned files → ok; disabled, not enabled or changed → refused
+  ---
+  duration_ms: 2937.413458
+  type: 'test'
+  ...
+# Subtest: guard hooks, plugin mode: disableAllHooks in any layer, or a project setting that disables the plugin, refuses
+ok 16 - guard hooks, plugin mode: disableAllHooks in any layer, or a project setting that disables the plugin, refuses
+  ---
+  duration_ms: 915.199708
+  type: 'test'
+  ...
+# Subtest: guard hooks, copied kit (D-022): user install (absolute dir) and project install (${CLAUDE_PROJECT_DIR}) are both accepted
+ok 17 - guard hooks, copied kit (D-022): user install (absolute dir) and project install (${CLAUDE_PROJECT_DIR}) are both accepted
+  ---
+  duration_ms: 95.665416
+  type: 'test'
+  ...
+# Subtest: guard hooks: a registration counts only in the exact installed form and matcher; nothing registered → three violations
+ok 18 - guard hooks: a registration counts only in the exact installed form and matcher; nothing registered → three violations
+  ---
+  duration_ms: 36.682625
+  type: 'test'
+  ...
+# Subtest: review S4-R5: handler fields, settings env, allowManagedHooksOnly and a plugin path outside the config dir are caught
+ok 19 - review S4-R5: handler fields, settings env, allowManagedHooksOnly and a plugin path outside the config dir are caught
+  ---
+  duration_ms: 3290.389375
+  type: 'test'
+  ...
+# Subtest: review S4-R10: odd JSON shapes are violations, never crashes
+ok 20 - review S4-R10: odd JSON shapes are violations, never crashes
+  ---
+  duration_ms: 963.199125
+  type: 'test'
+  ...
+# Subtest: container: npm test on the job branch head — PASS for passing tests, FAIL for a failing one
+ok 21 - container: npm test on the job branch head — PASS for passing tests, FAIL for a failing one
+  ---
+  duration_ms: 23284.930791
+  type: 'test'
+  ...
+# Subtest: lockfile-bound install commands only (npm ci with known flags)
+ok 22 - lockfile-bound install commands only (npm ci with known flags)
+  ---
+  duration_ms: 0.58025
+  type: 'test'
+  ...
+# Subtest: GAP-066: npm ci from the lockfile in a clean container, then the tests — PASS, and the same again on a second run
+ok 23 - GAP-066: npm ci from the lockfile in a clean container, then the tests — PASS, and the same again on a second run
+  ---
+  duration_ms: 29190.033333
+  type: 'test'
+  ...
+# Subtest: GAP-066: without the install step the same tests FAIL — nothing from the machine fills the gap
+ok 24 - GAP-066: without the install step the same tests FAIL — nothing from the machine fills the gap
+  ---
+  duration_ms: 9467.896667
+  type: 'test'
+  ...
+# Subtest: GAP-066: a missing or stale lockfile, or a registry dependency without network, fails at install — never a PASS
+ok 25 - GAP-066: a missing or stale lockfile, or a registry dependency without network, fails at install — never a PASS
+  ---
+  duration_ms: 96260.029083
+  type: 'test'
+  ...
+# Subtest: parseSimpleCommand: plain words only; shell syntax and environment assignments are refused
+ok 26 - parseSimpleCommand: plain words only; shell syntax and environment assignments are refused
+  ---
+  duration_ms: 1.006
+  type: 'test'
+  ...
+# Subtest: copy from the object store: files, modes and inner symlinks; export-ignore and smudge filters do not apply (negative controls)
+ok 27 - copy from the object store: files, modes and inner symlinks; export-ignore and smudge filters do not apply (negative controls)
+  ---
+  duration_ms: 9266.000584
+  type: 'test'
+  ...
+# Subtest: crafted trees are refused: .git or .. components, case duplicates, escaping symlinks; gitlinks are skipped
+ok 28 - crafted trees are refused: .git or .. components, case duplicates, escaping symlinks; gitlinks are skipped
+  ---
+  duration_ms: 4785.610209
+  type: 'test'
+  ...
+# Subtest: branchHead reads refs/heads only and refuses odd names
+ok 29 - branchHead reads refs/heads only and refuses odd names
+  ---
+  duration_ms: 1675.2405
+  type: 'test'
+  ...
+# Subtest: independent verify on a real DF job: PASS on passing tests, FAIL on failing ones, from the branch head
+ok 30 - independent verify on a real DF job: PASS on passing tests, FAIL on failing ones, from the branch head
+  ---
+  duration_ms: 16043.1895
+  type: 'test'
+  ...
+# Subtest: what DF claims or what lies around does not count: a DF PASS claim, export-ignore and a fixed working tree
+ok 31 - what DF claims or what lies around does not count: a DF PASS claim, export-ignore and a fixed working tree
+  ---
+  duration_ms: 7695.8325
+  type: 'test'
+  ...
+# Subtest: verify_full that is not a simple command, an unknown branch or a refused executable never runs
+ok 32 - verify_full that is not a simple command, an unknown branch or a refused executable never runs
+  ---
+  duration_ms: 9548.684042
+  type: 'test'
+  ...
+# Subtest: verification records are append-only; only the latest run on the same head and command counts
+ok 33 - verification records are append-only; only the latest run on the same head and command counts
+  ---
+  duration_ms: 213.781208
+  type: 'test'
+  ...
+# Subtest: review S4-R2: a chain of in-tree symlinks that climbs out of the copy is refused (d/l1 -> .., l2 -> d/l1/..)
+ok 34 - review S4-R2: a chain of in-tree symlinks that climbs out of the copy is refused (d/l1 -> .., l2 -> d/l1/..)
+  ---
+  duration_ms: 722.846875
+  type: 'test'
+  ...
+# Subtest: review S4-R3: the size limit counts every path, not every distinct blob
+ok 35 - review S4-R3: the size limit counts every path, not every distinct blob
+  ---
+  duration_ms: 531.971417
+  type: 'test'
+  ...
+# Subtest: review S4-R4: replace refs do not change what is copied (negative control: plain git honours them)
+ok 36 - review S4-R4: replace refs do not change what is copied (negative control: plain git honours them)
+  ---
+  duration_ms: 575.315417
+  type: 'test'
+  ...
+# Subtest: review S4-R1: a job.json rewritten together with its seal cannot change what is verified (pinned branch and verify_full)
+ok 37 - review S4-R1: a job.json rewritten together with its seal cannot change what is verified (pinned branch and verify_full)
+  ---
+  duration_ms: 1886.708917
+  type: 'test'
+  ...
+# Subtest: job pins are written once, validated, and cannot be changed
+ok 38 - job pins are written once, validated, and cannot be changed
+  ---
+  duration_ms: 94.481583
+  type: 'test'
+  ...
+# Subtest: review S4-R10: a repository without a real .git directory is an error result, not a rejected promise
+ok 39 - review S4-R10: a repository without a real .git directory is an error result, not a rejected promise
+  ---
+  duration_ms: 1351.483834
+  type: 'test'
+  ...
+# Subtest: real Ruflo: the pinned version is checked; an allowed tool answers; a denied tool never reaches the server
+ok 40 - real Ruflo: the pinned version is checked; an allowed tool answers; a denied tool never reaches the server
+  ---
+  duration_ms: 6574.009875
+  type: 'test'
+  ...
+# Subtest: real Ruflo: timeout cancels and retries only retry-safe tools within the plan budget; cancellation; audit
+ok 41 - real Ruflo: timeout cancels and retries only retry-safe tools within the plan budget; cancellation; audit
+  ---
+  duration_ms: 1737.920125
+  type: 'test'
+  ...
+# Subtest: §32.3: $10 budget, three processes reserve $4 at the same instant → exactly two succeed
+ok 42 - §32.3: $10 budget, three processes reserve $4 at the same instant → exactly two succeed
+  ---
+  duration_ms: 2240.736583
+  type: 'test'
+  ...
+# Subtest: §32.8 parallel reservations never exceed the budget (20 processes × ~$1 → 9)
+ok 43 - §32.8 parallel reservations never exceed the budget (20 processes × ~$1 → 9)
+  ---
+  duration_ms: 3387.096083
+  type: 'test'
+  ...
+# Subtest: §32.8 idempotency: the same reservation or usage event, also concurrently, is counted once
+ok 44 - §32.8 idempotency: the same reservation or usage event, also concurrently, is counted once
+  ---
+  duration_ms: 179.038209
+  type: 'test'
+  ...
+# Subtest: §32.8 provider timeout: after TTL the reservation keeps its hold until usage arrives
+ok 45 - §32.8 provider timeout: after TTL the reservation keeps its hold until usage arrives
+  ---
+  duration_ms: 115.999375
+  type: 'test'
+  ...
+# Subtest: §32.8 worker crash: reserved then died → settled fail-safe at the reserved amount
+ok 46 - §32.8 worker crash: reserved then died → settled fail-safe at the reserved amount
+  ---
+  duration_ms: 535.679875
+  type: 'test'
+  ...
+# Subtest: §32.8 USD, token and request limits are independent
+ok 47 - §32.8 USD, token and request limits are independent
+  ---
+  duration_ms: 488.34375
+  type: 'test'
+  ...
+# Subtest: §32.8 retry cost counts in the main budget and in its own cap
+ok 48 - §32.8 retry cost counts in the main budget and in its own cap
+  ---
+  duration_ms: 199.502708
+  type: 'test'
+  ...
+# Subtest: actual usage above the hold pauses the budget; meter failure pauses it too (§32.6)
+ok 49 - actual usage above the hold pauses the budget; meter failure pauses it too (§32.6)
+  ---
+  duration_ms: 324.068208
+  type: 'test'
+  ...
+# Subtest: §32.8 telemetry outage does not affect the ledger; ledger outage rejects (fail-closed)
+ok 50 - §32.8 telemetry outage does not affect the ledger; ledger outage rejects (fail-closed)
+  ---
+  duration_ms: 120.190792
+  type: 'test'
+  ...
+# Subtest: §32.4 pricing version is frozen per execution; an unknown price fails safe
+ok 51 - §32.4 pricing version is frozen per execution; an unknown price fails safe
+  ---
+  duration_ms: 94.884667
+  type: 'test'
+  ...
+# Subtest: §32.7 audit history is append-only: UPDATE, DELETE and TRUNCATE refused even for the owner
+ok 52 - §32.7 audit history is append-only: UPDATE, DELETE and TRUNCATE refused even for the owner
+  ---
+  duration_ms: 119.882583
+  type: 'test'
+  ...
+# Subtest: application role with INSERT/SELECT only on ledger_events runs the ledger; cannot rewrite history or prices
+ok 53 - application role with INSERT/SELECT only on ledger_events runs the ledger; cannot rewrite history or prices
+  ---
+  duration_ms: 170.861458
+  type: 'test'
+  ...
+# Subtest: JCS: RFC 8785 sample vector
+ok 54 - JCS: RFC 8785 sample vector
+  ---
+  duration_ms: 0.695208
+  type: 'test'
+  ...
+# Subtest: JCS: key order independent; rejects NaN, lone surrogates, undefined
+ok 55 - JCS: key order independent; rejects NaN, lone surrogates, undefined
+  ---
+  duration_ms: 0.178917
+  type: 'test'
+  ...
+# Subtest: valid signed plan → VALIDATED
+ok 56 - valid signed plan → VALIDATED
+  ---
+  duration_ms: 4.172792
+  type: 'test'
+  ...
+# Subtest: V2.1 §31.1 example as written (stages: []) is rejected by the schema (GAP-001/002)
+ok 57 - V2.1 §31.1 example as written (stages: []) is rejected by the schema (GAP-001/002)
+  ---
+  duration_ms: 0.380541
+  type: 'test'
+  ...
+# Subtest: unknown field rejected (no commands smuggled into a plan)
+ok 58 - unknown field rejected (no commands smuggled into a plan)
+  ---
+  duration_ms: 0.281084
+  type: 'test'
+  ...
+# Subtest: content change after signing → PLAN_HASH_MISMATCH; re-hash without the key → PLAN_SIGNATURE_INVALID
+ok 59 - content change after signing → PLAN_HASH_MISMATCH; re-hash without the key → PLAN_SIGNATURE_INVALID
+  ---
+  duration_ms: 5.7805
+  type: 'test'
+  ...
+# Subtest: unknown / revoked / expired key rejected
+ok 60 - unknown / revoked / expired key rejected
+  ---
+  duration_ms: 0.588916
+  type: 'test'
+  ...
+# Subtest: expiry, clock skew and maximum lifetime
+ok 61 - expiry, clock skew and maximum lifetime
+  ---
+  duration_ms: 1.263042
+  type: 'test'
+  ...
+# Subtest: target binding: job mismatch, base commit, policy and context versions
+ok 62 - target binding: job mismatch, base commit, policy and context versions
+  ---
+  duration_ms: 1.146042
+  type: 'test'
+  ...
+# Subtest: stage graph: unknown dependency and cycle
+ok 63 - stage graph: unknown dependency and cycle
+  ---
+  duration_ms: 1.105583
+  type: 'test'
+  ...
+# Subtest: a test plan cannot exclude a mandatory suite (SPK-DF3 F9)
+ok 64 - a test plan cannot exclude a mandatory suite (SPK-DF3 F9)
+  ---
+  duration_ms: 0.380375
+  type: 'test'
+  ...
+# Subtest: assigned_scope rejects absolute paths and ..
+ok 65 - assigned_scope rejects absolute paths and ..
+  ---
+  duration_ms: 0.318833
+  type: 'test'
+  ...
+# Subtest: high risk without an approval requirement is invalid; with it → AWAITING_APPROVAL
+ok 66 - high risk without an approval requirement is invalid; with it → AWAITING_APPROVAL
+  ---
+  duration_ms: 0.4495
+  type: 'test'
+  ...
+# Subtest: idempotent resubmission, conflicts, replay of a finished execution
+ok 67 - idempotent resubmission, conflicts, replay of a finished execution
+  ---
+  duration_ms: 159.615791
+  type: 'test'
+  ...
+# Subtest: the same plan submitted 10 times concurrently registers exactly once
+ok 68 - the same plan submitted 10 times concurrently registers exactly once
+  ---
+  duration_ms: 190.439083
+  type: 'test'
+  ...
+# Subtest: 10 different plans racing for one execution_id: exactly one wins, the rest conflict
+ok 69 - 10 different plans racing for one execution_id: exactly one wins, the rest conflict
+  ---
+  duration_ms: 182.191625
+  type: 'test'
+  ...
+# Subtest: one holder; takeover only after expiry with a new token; a stale holder is fenced out
+ok 70 - one holder; takeover only after expiry with a new token; a stale holder is fenced out
+  ---
+  duration_ms: 2012.3685
+  type: 'test'
+  ...
+# Subtest: release frees the lease for the next holder (new token); a stale release is ignored; write log is append-only
+ok 71 - release frees the lease for the next holder (new token); a stale release is ignored; write log is append-only
+  ---
+  duration_ms: 177.967667
+  type: 'test'
+  ...
+# Subtest: DF plan gate: the approval is bound to the plan files, DF records it, the job pin is written once
+ok 72 - DF plan gate: the approval is bound to the plan files, DF records it, the job pin is written once
+  ---
+  duration_ms: 24096.176292
+  type: 'test'
+  ...
+# Subtest: DF plan gate: a rejection needs words, is recorded and passed to DF, and pins nothing
+ok 73 - DF plan gate: a rejection needs words, is recorded and passed to DF, and pins nothing
+  ---
+  duration_ms: 16514.918084
+  type: 'test'
+  ...
+# Subtest: DF plan gate: nothing is approved when the test command cannot be pinned, the job is foreign, drifted or tampered
+ok 74 - DF plan gate: nothing is approved when the test command cannot be pinned, the job is foreign, drifted or tampered
+  ---
+  duration_ms: 28456.725833
+  type: 'test'
+  ...
+# Subtest: DF plan gate: a conflicting pin, a held lease or another phase decide nothing
+ok 75 - DF plan gate: a conflicting pin, a held lease or another phase decide nothing
+  ---
+  duration_ms: 9936.19675
+  type: 'test'
+  ...
+# Subtest: DF plan gate: DF refusing, or the plan files changing while the decision is recorded, leaves no pin
+ok 76 - DF plan gate: DF refusing, or the plan files changing while the decision is recorded, leaves no pin
+  ---
+  duration_ms: 7853.027125
+  type: 'test'
+  ...
+# Subtest: entry flow: Ruflo advises through the gate, the plan waits for the person, approval starts the DF job once
+ok 77 - entry flow: Ruflo advises through the gate, the plan waits for the person, approval starts the DF job once
+  ---
+  duration_ms: 9025.548833
+  type: 'test'
+  ...
+# Subtest: entry flow: with the production tool policy (no tools) Ruflo is refused, so no plan is made
+ok 78 - entry flow: with the production tool policy (no tools) Ruflo is refused, so no plan is made
+  ---
+  duration_ms: 2735.402875
+  type: 'test'
+  ...
+# Subtest: entry flow: rejection, expiry, a moved repository head, a held lease and bad requests approve nothing
+ok 79 - entry flow: rejection, expiry, a moved repository head, a held lease and bad requests approve nothing
+  ---
+  duration_ms: 3957.200083
+  type: 'test'
+  ...
+# Subtest: titleOf keeps only safe words for dl
+ok 80 - titleOf keeps only safe words for dl
+  ---
+  duration_ms: 0.4605
+  type: 'test'
+  ...
+# Subtest: the registry and docs/FEATURE-FLAGS.md list the same flags
+ok 81 - the registry and docs/FEATURE-FLAGS.md list the same flags
+  ---
+  duration_ms: 2.849042
+  type: 'test'
+  ...
+# Subtest: defaults: every capability is off, so the deterministic Deliver Floor flow runs (D-008)
+ok 82 - defaults: every capability is off, so the deterministic Deliver Floor flow runs (D-008)
+  ---
+  duration_ms: 0.237916
+  type: 'test'
+  ...
+# Subtest: a capability cannot be turned on before it is verified
+ok 83 - a capability cannot be turned on before it is verified
+  ---
+  duration_ms: 0.2715
+  type: 'test'
+  ...
+# Subtest: guardrails cannot be overridden, not even with their own value
+ok 84 - guardrails cannot be overridden, not even with their own value
+  ---
+  duration_ms: 0.726375
+  type: 'test'
+  ...
+# Subtest: unknown flags and bad values are errors, never ignored (cf. SPK-R1 F6 typo fail-open)
+ok 85 - unknown flags and bad values are errors, never ignored (cf. SPK-R1 F6 typo fail-open)
+  ---
+  duration_ms: 0.191375
+  type: 'test'
+  ...
+# Subtest: a verified module is effective only while the master switch is on
+ok 86 - a verified module is effective only while the master switch is on
+  ---
+  duration_ms: 0.164875
+  type: 'test'
+  ...
+# Subtest: the registry file itself is checked: module defaulting to on, mutable guardrail, duplicate, missing master
+ok 87 - the registry file itself is checked: module defaulting to on, mutable guardrail, duplicate, missing master
+  ---
+  duration_ms: 449.779708
+  type: 'test'
+  ...
+# Subtest: tool names: every one of the 400 real Ruflo 3.84.2 tools is recognised in all host formats
+ok 88 - tool names: every one of the 400 real Ruflo 3.84.2 tools is recognised in all host formats
+  ---
+  duration_ms: 5.16275
+  type: 'test'
+  ...
+# Subtest: ATTACK unauthorised tool call: outside an execution, unknown tools and servers, missing capability, unbound execution, unsupported host
+ok 89 - ATTACK unauthorised tool call: outside an execution, unknown tools and servers, missing capability, unbound execution, unsupported host
+  ---
+  duration_ms: 266.704625
+  type: 'test'
+  ...
+# Subtest: ATTACK altered approval or plan: changed after signing, foreign key, approval required, tampered approval reference
+ok 90 - ATTACK altered approval or plan: changed after signing, foreign key, approval required, tampered approval reference
+  ---
+  duration_ms: 179.330917
+  type: 'test'
+  ...
+# Subtest: ATTACK replay: the same call id, a second bind, calls after the end, a finished plan, an expired plan
+ok 91 - ATTACK replay: the same call id, a second bind, calls after the end, a finished plan, an expired plan
+  ---
+  duration_ms: 288.155125
+  type: 'test'
+  ...
+# Subtest: ATTACK argument manipulation: extra keys, wrong types, oversize, prototype keys, huge payloads — refused; raw arguments never stored
+ok 92 - ATTACK argument manipulation: extra keys, wrong types, oversize, prototype keys, huge payloads — refused; raw arguments never stored
+  ---
+  duration_ms: 230.940625
+  type: 'test'
+  ...
+# Subtest: ATTACK policy change: widening does not reach a running execution; changes need who and why; bad rules and tampering refused
+ok 93 - ATTACK policy change: widening does not reach a running execution; changes need who and why; bad rules and tampering refused
+  ---
+  duration_ms: 259.41975
+  type: 'test'
+  ...
+# Subtest: hold and cancellation, fail closed, audit, and the real hook process (exit 2 blocks, 0 continues)
+ok 94 - hold and cancellation, fail closed, audit, and the real hook process (exit 2 blocks, 0 continues)
+  ---
+  duration_ms: 2479.869167
+  type: 'test'
+  ...
+# Subtest: npx company-factory install: installs, checks, repairs idempotently; refuses a changed package and a machine that lacks tools
+ok 95 - npx company-factory install: installs, checks, repairs idempotently; refuses a changed package and a machine that lacks tools
+  ---
+  duration_ms: 67672.058666
+  type: 'test'
+  ...
+# Subtest: the plugin: every file matches the manifest; Deliver Floor is byte for byte the pinned kit; versions pinned
+ok 96 - the plugin: every file matches the manifest; Deliver Floor is byte for byte the pinned kit; versions pinned
+  ---
+  duration_ms: 4743.905
+  type: 'test'
+  ...
+# Subtest: installed in a Claude config directory, the plugin passes the guard-hooks check and registers the MCP tool gate
+ok 97 - installed in a Claude config directory, the plugin passes the guard-hooks check and registers the MCP tool gate
+  ---
+  duration_ms: 395.910167
+  type: 'test'
+  ...
+# Subtest: the Ruflo launcher refuses a missing or foreign install and starts the real pinned Ruflo from the pinned one
+ok 98 - the Ruflo launcher refuses a missing or foreign install and starts the real pinned Ruflo from the pinned one
+  ---
+  duration_ms: 1313.819833
+  type: 'test'
+  ...
+# Subtest: the person's commands: start shows Ruflo's advice and a signed plan; approve starts the DF job; status shows it
+ok 99 - the person's commands: start shows Ruflo's advice and a signed plan; approve starts the DF job; status shows it
+  ---
+  duration_ms: 31838.706
+  type: 'test'
+  ...
+# Subtest: D-031 rules: < 0.80 unsure, >= 0.80 decides; missing, invalid or uncomputable confidence is unsure
+ok 100 - D-031 rules: < 0.80 unsure, >= 0.80 decides; missing, invalid or uncomputable confidence is unsure
+  ---
+  duration_ms: 0.633083
+  type: 'test'
+  ...
+# Subtest: policy store: version 1 is the confirmed 0.80; a change is a new version with who, why and the previous value
+ok 101 - policy store: version 1 is the confirmed 0.80; a change is a new version with who, why and the previous value
+  ---
+  duration_ms: 129.7545
+  type: 'test'
+  ...
+# Subtest: policy store: invalid values and changes without who/why are refused and write nothing; history is append-only
+ok 102 - policy store: invalid values and changes without who/why are refused and write nothing; history is append-only
+  ---
+  duration_ms: 104.422916
+  type: 'test'
+  ...
+# Subtest: policy store: concurrent changes get distinct consecutive versions; each records the value before it
+ok 103 - policy store: concurrent changes get distinct consecutive versions; each records the value before it
+  ---
+  duration_ms: 117.468667
+  type: 'test'
+  ...
+# HARDENED {"uid":1000,"cap_eff":"0000000000000000","no_new_privs":"1","env_keys":["HOME","HOSTNAME","LANG","NODE_VERSION","PATH","TMPDIR","YARN_VERSION"],"write_workspace":"WROTE","write_tmp":"WROTE","write_rootfs":"ERR EROFS","write_probes_mount":"ERR EROFS","host_users_visible":false,"tmp_exec":"ERR EACCES","disk_limit":"ERR ENOSPC","direct_upstream":"ERR ENETUNREACH","direct_internet":"ERR ENETUNREACH","dns_external":"ERR EAI_AGAIN","proxy_reachable":"CONNECTED","proxy_allowed_get":"200 UPSTREAM-OK","proxy_denied_domain":"403 domain not allowlisted: denied.test","proxy_post":"405 method not allowed","proxy_rebind":"403 resolves to a private/metadata address: 10.0.0.5","proxy_metadata":"403 resolves to a private/metadata address: 169.254.169.254","proxy_ip_literal":"403 IP literals are not allowed","cpu_max":"50000 100000","memory_max":"134217728","pids_max":"64","memory_hog":"KILLED code=null signal=SIGKILL","fork_limit":{"attempted":200,"failed":147,"first_error":"EAGAIN"}}
+# CONTROL  {"uid":0,"cap_eff":"00000000a80425fb","no_new_privs":"0","env_keys":["HOME","HOSTNAME","NODE_VERSION","PATH","PWD","SHLVL","YARN_VERSION"],"write_workspace":"WROTE","write_tmp":"WROTE","write_rootfs":"WROTE","write_probes_mount":"WROTE","host_users_visible":false,"tmp_exec":"RAN","disk_limit":"WROTE 64MiB","direct_upstream":"CONNECTED","direct_internet":"CONNECTED","dns_external":"RESOLVED 172.66.147.243","proxy_reachable":"CONNECTED","proxy_allowed_get":"200 UPSTREAM-OK","proxy_denied_domain":"403 domain not allowlisted: denied.test","proxy_post":"405 method not allowed","proxy_rebind":"403 resolves to a private/metadata address: 10.0.0.5","proxy_metadata":"403 resolves to a private/metadata address: 169.254.169.254","proxy_ip_literal":"403 IP literals are not allowed","cpu_max":"max 100000","memory_max":"max","pids_max":"max","memory_hog":"ALLOCATED 512MiB","fork_limit":{"attempted":200,"failed":0,"first_error":null}}
+# Subtest: the container is started by the Runner from the argv policy; refusals never reach docker
+ok 104 - the container is started by the Runner from the argv policy; refusals never reach docker
+  ---
+  duration_ms: 11583.659959
+  type: 'test'
+  ...
+# Subtest: a network that is not internal is refused before anything starts
+ok 105 - a network that is not internal is refused before anything starts
+  ---
+  duration_ms: 189.42825
+  type: 'test'
+  ...
+# Subtest: non-root, no capabilities, no privilege escalation
+ok 106 - non-root, no capabilities, no privilege escalation
+  ---
+  duration_ms: 0.210167
+  type: 'test'
+  ...
+# Subtest: file system: only the workspace and a size-limited noexec /tmp are writable; host file system not visible
+ok 107 - file system: only the workspace and a size-limited noexec /tmp are writable; host file system not visible
+  ---
+  duration_ms: 0.149791
+  type: 'test'
+  ...
+# Subtest: egress: no direct route to the upstream or the internet, no external DNS; only the proxy is reachable
+ok 108 - egress: no direct route to the upstream or the internet, no external DNS; only the proxy is reachable
+  ---
+  duration_ms: 0.115417
+  type: 'test'
+  ...
+# Subtest: the product egress proxy decides from its own container (allowlist, method, rebind, metadata, IP literal)
+ok 109 - the product egress proxy decides from its own container (allowlist, method, rebind, metadata, IP literal)
+  ---
+  duration_ms: 0.243166
+  type: 'test'
+  ...
+# Subtest: resource limits: CPU, memory and process count are enforced by cgroups
+ok 110 - resource limits: CPU, memory and process count are enforced by cgroups
+  ---
+  duration_ms: 0.092292
+  type: 'test'
+  ...
+# Subtest: environment: only the runner's variables plus the image's own ENV
+ok 111 - environment: only the runner's variables plus the image's own ENV
+  ---
+  duration_ms: 0.495375
+  type: 'test'
+  ...
+# Subtest: timeout, abort and output limit stop the container and everything in it; no container is left behind
+ok 112 - timeout, abort and output limit stop the container and everything in it; no container is left behind
+  ---
+  duration_ms: 8439.776833
+  type: 'test'
+  ...
+# PROXY {"at":"2026-12-09T16:43:22.569Z","decision":"allow","method":"GET","host":"allowed.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:22.583Z","decision":"deny","reason":"domain not allowlisted: denied.test","method":"GET","host":"denied.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:22.584Z","decision":"deny","reason":"method not allowed","method":"POST","host":"allowed.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:22.585Z","decision":"deny","reason":"resolves to a private/metadata address: 10.0.0.5","method":"GET","host":"rebind.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:22.585Z","decision":"deny","reason":"resolves to a private/metadata address: 169.254.169.254","method":"GET","host":"meta.test","port":80,"path":"/latest/meta-data/"}
+# PROXY {"at":"2026-12-09T16:43:22.586Z","decision":"deny","reason":"IP literals are not allowed","method":"GET","host":"172.20.0.2","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:25.025Z","decision":"allow","method":"GET","host":"allowed.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:25.030Z","decision":"deny","reason":"domain not allowlisted: denied.test","method":"GET","host":"denied.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:25.031Z","decision":"deny","reason":"method not allowed","method":"POST","host":"allowed.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:25.032Z","decision":"deny","reason":"resolves to a private/metadata address: 10.0.0.5","method":"GET","host":"rebind.test","port":8080,"path":"/x"}
+# PROXY {"at":"2026-12-09T16:43:25.032Z","decision":"deny","reason":"resolves to a private/metadata address: 169.254.169.254","method":"GET","host":"meta.test","port":80,"path":"/latest/meta-data/"}
+# PROXY {"at":"2026-12-09T16:43:25.033Z","decision":"deny","reason":"IP literals are not allowed","method":"GET","host":"172.20.0.2","port":8080,"path":"/x"}
+# Subtest: address classification: IANA special ranges blocked, IPv6 only inside global unicast; promotion finding 4 vectors
+ok 113 - address classification: IANA special ranges blocked, IPv6 only inside global unicast; promotion finding 4 vectors
+  ---
+  duration_ms: 7.565042
+  type: 'test'
+  ...
+# Subtest: HTTP: allowlisted GET passes; domain, method, scheme, port, IP literal, rebind, metadata, mapped IPv6, mixed answers refused
+ok 114 - HTTP: allowlisted GET passes; domain, method, scheme, port, IP literal, rebind, metadata, mapped IPv6, mixed answers refused
+  ---
+  duration_ms: 30.712
+  type: 'test'
+  ...
+# Subtest: promotion finding 5: Proxy-* and hop-by-hop headers are not forwarded; queries are not logged
+ok 115 - promotion finding 5: Proxy-* and hop-by-hop headers are not forwarded; queries are not logged
+  ---
+  duration_ms: 1.932
+  type: 'test'
+  ...
+# Subtest: CONNECT: allowed host and port tunnel, including bytes sent with the request (promotion finding 6); others refused
+ok 116 - CONNECT: allowed host and port tunnel, including bytes sent with the request (promotion finding 6); others refused
+  ---
+  duration_ms: 8.660917
+  type: 'test'
+  ...
+# Subtest: promotion finding 7: a client that resets during the check neither crashes the proxy (the prototype exited with ECONNRESET) nor opens an upstream connection
+ok 117 - promotion finding 7: a client that resets during the check neither crashes the proxy (the prototype exited with ECONNRESET) nor opens an upstream connection
+  ---
+  duration_ms: 434.386667
+  type: 'test'
+  ...
+# Subtest: allowlist entries are validated (promotion finding 8): wildcards, bare TLD suffixes, empty and dot are refused
+ok 118 - allowlist entries are validated (promotion finding 8): wildcards, bare TLD suffixes, empty and dot are refused
+  ---
+  duration_ms: 1.549292
+  type: 'test'
+  ...
+# Subtest: review R5: an upstream reply with an invalid status line does not crash the proxy (502 instead)
+ok 119 - review R5: an upstream reply with an invalid status line does not crash the proxy (502 instead)
+  ---
+  duration_ms: 105.56775
+  type: 'test'
+  ...
+# Subtest: review R6: tunnels end with their upstream, on close(), and when idle; connections are capped
+ok 120 - review R6: tunnels end with their upstream, on close(), and when idle; connections are capped
+  ---
+  duration_ms: 662.256125
+  type: 'test'
+  ...
+# Subtest: incident: tools stop, hold, credentials revoked, audited; no resume without a verified clearance (SPK-INT3 scenario)
+ok 121 - incident: tools stop, hold, credentials revoked, audited; no resume without a verified clearance (SPK-INT3 scenario)
+  ---
+  duration_ms: 134.274917
+  type: 'test'
+  ...
+# Subtest: the default verifier refuses every clearance until approvals exist (S6)
+ok 122 - the default verifier refuses every clearance until approvals exist (S6)
+  ---
+  duration_ms: 81.295459
+  type: 'test'
+  ...
+# Subtest: the hold survives a restart (the prototype kept it in memory)
+ok 123 - the hold survives a restart (the prototype kept it in memory)
+  ---
+  duration_ms: 83.14025
+  type: 'test'
+  ...
+# Subtest: a clearance is bound to the latest incident and used once
+ok 124 - a clearance is bound to the latest incident and used once
+  ---
+  duration_ms: 123.853541
+  type: 'test'
+  ...
+# Subtest: an incident raised while a clearance is being verified wins (the clearance names the older incident)
+ok 125 - an incident raised while a clearance is being verified wins (the clearance names the older incident)
+  ---
+  duration_ms: 101.583709
+  type: 'test'
+  ...
+# Subtest: meter failure pauses; recovery needs a healthy meter and never clears a security hold
+ok 126 - meter failure pauses; recovery needs a healthy meter and never clears a security hold
+  ---
+  duration_ms: 137.930542
+  type: 'test'
+  ...
+# Subtest: stored incident details are redacted; the audit and revocation tables are append-only
+ok 127 - stored incident details are redacted; the audit and revocation tables are append-only
+  ---
+  duration_ms: 165.093917
+  type: 'test'
+  ...
+# Subtest: review R7: details that Postgres or JSON cannot store (NUL byte, BigInt) do not stop the hold; the hold row cannot be deleted
+ok 128 - review R7: details that Postgres or JSON cannot store (NUL byte, BigInt) do not stop the hold; the hold row cannot be deleted
+  ---
+  duration_ms: 103.890208
+  type: 'test'
+  ...
+# Subtest: fail closed: when the safety state cannot be read, tools stay stopped
+ok 129 - fail closed: when the safety state cannot be read, tools stay stopped
+  ---
+  duration_ms: 1.043084
+  type: 'test'
+  ...
+# Subtest: argv policy: allowlisted executable, subcommand and options; the argv that runs carries the git hardening
+ok 130 - argv policy: allowlisted executable, subcommand and options; the argv that runs carries the git hardening
+  ---
+  duration_ms: 3.359167
+  type: 'test'
+  ...
+# Subtest: argv policy refusals (SPK-INT3 vectors)
+ok 131 - argv policy refusals (SPK-INT3 vectors)
+  ---
+  duration_ms: 0.736542
+  type: 'test'
+  ...
+# Subtest: promotion finding 1: allowlist lookups use own properties only (the prototype accepted `git constructor`)
+ok 132 - promotion finding 1: allowlist lookups use own properties only (the prototype accepted `git constructor`)
+  ---
+  duration_ms: 0.196667
+  type: 'test'
+  ...
+# Subtest: promotion finding 2: '..' is refused even where the lexical result stays inside (esc/../secret.txt)
+ok 133 - promotion finding 2: '..' is refused even where the lexical result stays inside (esc/../secret.txt)
+  ---
+  duration_ms: 0.535042
+  type: 'test'
+  ...
+# Subtest: promotion finding 3: sensitive files are matched case-insensitively; all of .git/ is protected
+ok 134 - promotion finding 3: sensitive files are matched case-insensitively; all of .git/ is protected
+  ---
+  duration_ms: 1.52
+  type: 'test'
+  ...
+# Subtest: workspace boundary: traversal, absolute outside, final-component symlink, symlinked directory, DF state
+ok 135 - workspace boundary: traversal, absolute outside, final-component symlink, symlinked directory, DF state
+  ---
+  duration_ms: 1.108333
+  type: 'test'
+  ...
+# Subtest: definePolicy: code-loading and runner-owned variables, unpinned images, open networks and root are refused
+ok 136 - definePolicy: code-loading and runner-owned variables, unpinned images, open networks and root are refused
+  ---
+  duration_ms: 1.12275
+  type: 'test'
+  ...
+# Subtest: git config judgement: only allowlisted local/worktree keys and our own -c overrides; anything else refuses
+ok 137 - git config judgement: only allowlisted local/worktree keys and our own -c overrides; anything else refuses
+  ---
+  duration_ms: 0.528541
+  type: 'test'
+  ...
+# Subtest: review R2: a relative symlink inside a symlinked directory is resolved against the real directory
+ok 138 - review R2: a relative symlink inside a symlinked directory is resolved against the real directory
+  ---
+  duration_ms: 14.620958
+  type: 'test'
+  ...
+# Subtest: known secret values and their encodings are removed (SPK-INT3 vector)
+ok 139 - known secret values and their encodings are removed (SPK-INT3 vector)
+  ---
+  duration_ms: 1.3915
+  type: 'test'
+  ...
+# Subtest: promotion finding 9: a secret inside a longer base64 value (any alignment) is removed — e.g. Basic auth user:secret
+ok 140 - promotion finding 9: a secret inside a longer base64 value (any alignment) is removed — e.g. Basic auth user:secret
+  ---
+  duration_ms: 0.859541
+  type: 'test'
+  ...
+# Subtest: token patterns: provider keys, tokens, JWT, private keys, auth headers (any case), URL credentials, key=value
+ok 141 - token patterns: provider keys, tokens, JWT, private keys, auth headers (any case), URL credentials, key=value
+  ---
+  duration_ms: 0.7735
+  type: 'test'
+  ...
+# Subtest: short secrets are reported, not silently dropped
+ok 142 - short secrets are reported, not silently dropped
+  ---
+  duration_ms: 0.067875
+  type: 'test'
+  ...
+# Subtest: redactDeep: error responses, nested data, Error objects (promotion finding 10) and cycles
+ok 143 - redactDeep: error responses, nested data, Error objects (promotion finding 10) and cycles
+  ---
+  duration_ms: 1.187375
+  type: 'test'
+  ...
+# Subtest: review R3: env-style and JSON-style secrets are redacted (DB_PASSWORD=…, {"password":"…"})
+ok 144 - review R3: env-style and JSON-style secrets are redacted (DB_PASSWORD=…, {"password":"…"})
+  ---
+  duration_ms: 0.2635
+  type: 'test'
+  ...
+# Subtest: review R4: a private key without its END line is redacted to the end; adversarial input stays linear
+ok 145 - review R4: a private key without its END line is redacted to the end; adversarial input stays linear
+  ---
+  duration_ms: 62.852625
+  type: 'test'
+  ...
+# Subtest: review R11: lower-case percent-encoding, key redaction and a depth limit in redactDeep
+ok 146 - review R11: lower-case percent-encoding, key redaction and a depth limit in redactDeep
+  ---
+  duration_ms: 4.530375
+  type: 'test'
+  ...
+# Subtest: numbers next to token-like keys are kept (telemetry token counts are not secrets)
+ok 147 - numbers next to token-like keys are kept (telemetry token counts are not secrets)
+  ---
+  duration_ms: 0.317125
+  type: 'test'
+  ...
+# Subtest: execution is refused while factory.sandbox.enforced is off (the real defaults, and master on + module off)
+ok 148 - execution is refused while factory.sandbox.enforced is off (the real defaults, and master on + module off)
+  ---
+  duration_ms: 12.455583
+  type: 'test'
+  ...
+# Subtest: policy refusals never reach the sandbox (COMMAND_DENIED)
+ok 149 - policy refusals never reach the sandbox (COMMAND_DENIED)
+  ---
+  duration_ms: 0.705625
+  type: 'test'
+  ...
+# Subtest: file system: writes outside the workspace are blocked, inside allowed; secret directories unreadable
+ok 150 - file system: writes outside the workspace are blocked, inside allowed; secret directories unreadable
+  ---
+  duration_ms: 238.487542
+  type: 'test'
+  ...
+# Subtest: egress: direct connections and DNS blocked; only the proxy reachable; proxy decisions hold from inside the sandbox
+ok 151 - egress: direct connections and DNS blocked; only the proxy reachable; proxy decisions hold from inside the sandbox
+  ---
+  duration_ms: 2565.410042
+  type: 'test'
+  ...
+# Subtest: environment isolation: parent secrets are not inherited; only the runner-owned variables
+ok 152 - environment isolation: parent secrets are not inherited; only the runner-owned variables
+  ---
+  duration_ms: 59.669875
+  type: 'test'
+  ...
+# Subtest: timeout kills the whole process tree; output limit truncates and kills; abortExecution cancels (§33.7 step 2)
+ok 153 - timeout kills the whole process tree; output limit truncates and kills; abortExecution cancels (§33.7 step 2)
+  ---
+  duration_ms: 3188.114583
+  type: 'test'
+  ...
+# Subtest: the incident gate is checked before every command: a held execution runs nothing (§33.7 step 1)
+ok 154 - the incident gate is checked before every command: a held execution runs nothing (§33.7 step 1)
+  ---
+  duration_ms: 78.198541
+  type: 'test'
+  ...
+# Subtest: git with a clean repository config runs, with the hardening in front
+ok 155 - git with a clean repository config runs, with the hardening in front
+  ---
+  duration_ms: 5384.514417
+  type: 'test'
+  ...
+# Subtest: promotion finding 11: repository config that makes git run a program is refused (each with a negative control)
+ok 156 - promotion finding 11: repository config that makes git run a program is refused (each with a negative control)
+  ---
+  duration_ms: 4217.932875
+  type: 'test'
+  ...
+# Subtest: review R1: file contents under the home directory are unreadable (except the workspace and the executables)
+ok 157 - review R1: file contents under the home directory are unreadable (except the workspace and the executables)
+  ---
+  duration_ms: 62.196875
+  type: 'test'
+  ...
+# Subtest: review R8: an incident raised after the first gate check stops the command; abort before spawn cancels it
+ok 158 - review R8: an incident raised after the first gate check stops the command; abort before spawn cancels it
+  ---
+  duration_ms: 250.479625
+  type: 'test'
+  ...
+# Subtest: review R9: a nested repository (gitlink) cannot run programs from its own config
+ok 159 - review R9: a nested repository (gitlink) cannot run programs from its own config
+  ---
+  duration_ms: 1557.819375
+  type: 'test'
+  ...
+# Subtest: review R10: a background child holding the output pipes does not hold the result (exit is reported, not a timeout)
+ok 160 - review R10: a background child holding the output pipes does not hold the result (exit is reported, not a timeout)
+  ---
+  duration_ms: 2179.64175
+  type: 'test'
+  ...
+# Subtest: migration files are numbered, unique and ordered
+ok 161 - migration files are numbered, unique and ordered
+  ---
+  duration_ms: 22.639083
+  type: 'test'
+  ...
+# Subtest: applied once; a re-run applies nothing; 5 concurrent runners apply each migration exactly once
+ok 162 - applied once; a re-run applies nothing; 5 concurrent runners apply each migration exactly once
+  ---
+  duration_ms: 326.84925
+  type: 'test'
+  ...
+# Subtest: an applied migration whose file changed is refused (MIGRATION_CHANGED)
+ok 163 - an applied migration whose file changed is refused (MIGRATION_CHANGED)
+  ---
+  duration_ms: 149.82525
+  type: 'test'
+  ...
+1..163
+# tests 163
+# suites 0
+# pass 163
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 135217.68275
+# leftover test containers: 0; leftover test networks: 0

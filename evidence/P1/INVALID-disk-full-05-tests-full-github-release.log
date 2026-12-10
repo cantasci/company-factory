@@ -1,0 +1,221 @@
+# company-factory tests — 2026-12-09T17:06:01Z; node v22.23.2; postgres (PostgreSQL) 17.12; docker 27.4.0; Darwin 25.4.0
+# command: scripts/test-full.sh (npm test with CF_PG_* and CF_DOCKER_TESTS=1)
+
+> company-factory@0.1.0 test
+> node --no-warnings --test "tests/**/*.test.ts"
+
+TAP version 13
+# Subtest: dl driver: applySettingsPin and checkpoint run headless under a live lease; every write is fenced
+ok 1 - dl driver: applySettingsPin and checkpoint run headless under a live lease; every write is fenced
+  ---
+  duration_ms: 8773.662958
+  type: 'test'
+  ...
+# Subtest: dl driver: a stale lease holder is fenced out before dl runs; a held execution runs nothing
+ok 2 - dl driver: a stale lease holder is fenced out before dl runs; a held execution runs nothing
+  ---
+  duration_ms: 4963.353792
+  type: 'test'
+  ...
+# Subtest: dl driver: a dl that differs from the pin is refused; a timeout kills dl and reports DF_TIMEOUT
+ok 3 - dl driver: a dl that differs from the pin is refused; a timeout kills dl and reports DF_TIMEOUT
+  ---
+  duration_ms: 5643.167917
+  type: 'test'
+  ...
+# Subtest: post-merge decision table (D-021): the suite always reruns; unsure or disagreeing → ask the human
+ok 4 - post-merge decision table (D-021): the suite always reruns; unsure or disagreeing → ask the human
+  ---
+  duration_ms: 0.409
+  type: 'test'
+  ...
+# Subtest: post-merge decisions are bound to the job branch head read from git, stored once and append-only
+ok 5 - post-merge decisions are bound to the job branch head read from git, stored once and append-only
+  ---
+  duration_ms: 8777.124416
+  type: 'test'
+  ...
+# Subtest: preflight: pinned settings + guard hooks + intact seals pass; any violation puts the execution on SECURITY_HOLD
+ok 6 - preflight: pinned settings + guard hooks + intact seals pass; any violation puts the execution on SECURITY_HOLD
+  ---
+  duration_ms: 7052.484042
+  type: 'test'
+  ...
+# Subtest: review S4-R6: a dl that leaves a detached child holding its pipes still returns on timeout
+ok 7 - review S4-R6: a dl that leaves a detached child holding its pipes still returns on timeout
+  ---
+  duration_ms: 4020.192792
+  type: 'test'
+  ...
+# Subtest: review S4-R7: repository git config that can run code refuses the dl call before dl runs
+not ok 8 - review S4-R7: repository git config that can run code refuses the dl call before dl runs
+  ---
+  duration_ms: 2039.469292
+  type: 'test'
+  location: '/Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/flow.test.ts:176:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/dl -C /private/var/folders/w5/8znsy1yj36bbmqwyk5nlcc4m0000gp/T/cf-s4-fwPKdV/repo new probe probe request
+    created /private/var/folders/w5/8znsy1yj36bbmqwyk5nlcc4m0000gp/T/cf-s4-fwPKdV/repo/.deliver.json — this repo's /deliver settings, read from the repo:
+      verify_full: (empty) — no code in the repo yet — set once the stack is decided
+      merge_mode: local — no origin remote → merged locally
+      commit: plain — the history: 0 of the last 1 commits are Conventional Commits — no convention
+    Edit it any time; dl config shows what applies.
+    /Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/dl: line 532: cannot create temp file for here document: No space left on device
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    dl (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/support.ts:52:10)
+    newDfJob (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/support.ts:60:15)
+    TestContext.<anonymous> (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/flow.test.ts:179:30)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: review S4-R8: a lease lost while dl ran is reported (the write is then not covered by the lease)
+not ok 9 - review S4-R8: a lease lost while dl ran is reported (the write is then not covered by the lease)
+  ---
+  duration_ms: 1.380042
+  type: 'test'
+  location: '/Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/flow.test.ts:191:1'
+  failureType: 'testCodeFailure'
+  error: "ENOSPC: no space left on device, mkdtemp '/var/folders/w5/8znsy1yj36bbmqwyk5nlcc4m0000gp/T/cf-s4-XXXXXX'"
+  code: 'ENOSPC'
+  stack: |-
+    mkdtempSync (node:fs:3054:18)
+    sandbox (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/support.ts:24:29)
+    newDfJob (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/support.ts:57:13)
+    TestContext.<anonymous> (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/flow.test.ts:192:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+  ...
+# Subtest: a real dl job: the seal is the sha256 of job.json; read-only state; board seal not required before work starts
+ok 10 - a real dl job: the seal is the sha256 of job.json; read-only state; board seal not required before work starts
+  ---
+  duration_ms: 8500.197417
+  type: 'test'
+  ...
+# Subtest: seals: a missing seal is tampering (DF accepts it, SPK-DF2 F6); a mismatch too; board sealed once work started
+ok 11 - seals: a missing seal is tampering (DF accepts it, SPK-DF2 F6); a mismatch too; board sealed once work started
+  ---
+  duration_ms: 333.979334
+  type: 'test'
+  ...
+# Subtest: a write in progress (file first, seal right after) is not reported as tampering
+ok 12 - a write in progress (file first, seal right after) is not reported as tampering
+  ---
+  duration_ms: 228.711625
+  type: 'test'
+  ...
+# Subtest: unsafe state is refused: symlinked job.json or job directory, a bad ACTIVE id, mismatched id
+ok 13 - unsafe state is refused: symlinked job.json or job directory, a bad ACTIVE id, mismatched id
+  ---
+  duration_ms: 162.403583
+  type: 'test'
+  ...
+# Subtest: settings pin: a fresh dl job drifts (suite_runs absent, suite_reuse true, plan gate off); dl jobset with the pin clears it
+ok 14 - settings pin: a fresh dl job drifts (suite_runs absent, suite_reuse true, plan gate off); dl jobset with the pin clears it
+  ---
+  duration_ms: 6802.323167
+  type: 'test'
+  ...
+# Subtest: guard hooks, plugin mode: installed + enabled + pinned files → ok; disabled, not enabled or changed → refused
+ok 15 - guard hooks, plugin mode: installed + enabled + pinned files → ok; disabled, not enabled or changed → refused
+  ---
+  duration_ms: 2477.713208
+  type: 'test'
+  ...
+# Subtest: guard hooks, plugin mode: disableAllHooks in any layer, or a project setting that disables the plugin, refuses
+ok 16 - guard hooks, plugin mode: disableAllHooks in any layer, or a project setting that disables the plugin, refuses
+  ---
+  duration_ms: 1352.889667
+  type: 'test'
+  ...
+# Subtest: guard hooks, copied kit (D-022): user install (absolute dir) and project install (${CLAUDE_PROJECT_DIR}) are both accepted
+ok 17 - guard hooks, copied kit (D-022): user install (absolute dir) and project install (${CLAUDE_PROJECT_DIR}) are both accepted
+  ---
+  duration_ms: 131.590708
+  type: 'test'
+  ...
+# Subtest: guard hooks: a registration counts only in the exact installed form and matcher; nothing registered → three violations
+ok 18 - guard hooks: a registration counts only in the exact installed form and matcher; nothing registered → three violations
+  ---
+  duration_ms: 40.175125
+  type: 'test'
+  ...
+# Subtest: review S4-R5: handler fields, settings env, allowManagedHooksOnly and a plugin path outside the config dir are caught
+ok 19 - review S4-R5: handler fields, settings env, allowManagedHooksOnly and a plugin path outside the config dir are caught
+  ---
+  duration_ms: 6777.096625
+  type: 'test'
+  ...
+# Subtest: review S4-R10: odd JSON shapes are violations, never crashes
+ok 20 - review S4-R10: odd JSON shapes are violations, never crashes
+  ---
+  duration_ms: 1303.604292
+  type: 'test'
+  ...
+# Subtest: container: npm test on the job branch head — PASS for passing tests, FAIL for a failing one
+ok 21 - container: npm test on the job branch head — PASS for passing tests, FAIL for a failing one
+  ---
+  duration_ms: 18071.616834
+  type: 'test'
+  ...
+# Subtest: lockfile-bound install commands only (npm ci with known flags)
+ok 22 - lockfile-bound install commands only (npm ci with known flags)
+  ---
+  duration_ms: 0.767375
+  type: 'test'
+  ...
+# Subtest: GAP-066: npm ci from the lockfile in a clean container, then the tests — PASS, and the same again on a second run
+ok 23 - GAP-066: npm ci from the lockfile in a clean container, then the tests — PASS, and the same again on a second run
+  ---
+  duration_ms: 25820.840417
+  type: 'test'
+  ...
+# Subtest: GAP-066: without the install step the same tests FAIL — nothing from the machine fills the gap
+ok 24 - GAP-066: without the install step the same tests FAIL — nothing from the machine fills the gap
+  ---
+  duration_ms: 11655.039708
+  type: 'test'
+  ...
+# Subtest: GAP-066: a missing or stale lockfile, or a registry dependency without network, fails at install — never a PASS
+not ok 25 - GAP-066: a missing or stale lockfile, or a registry dependency without network, fails at install — never a PASS
+  ---
+  duration_ms: 3513.984958
+  type: 'test'
+  location: '/Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/verify-deps.test.ts:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /Users/cantasci/Desktop/Projects/side-projects/company-factory/.refs/deliver-floor/kit/skills/deliver/bin/dl -C /private/var/folders/w5/8znsy1yj36bbmqwyk5nlcc4m0000gp/T/cf-s4-ux80bU/repo new probe probe request
+    created /private/var/folders/w5/8znsy1yj36bbmqwyk5nlcc4m0000gp/T/cf-s4-ux80bU/repo/.deliver.json — this repo's /deliver settings, read from the repo:
+      verify_full: npm test — package.json scripts test
+      worktree_setup: npm install --no-package-lock — the install command for the package manager/lockfile found
+      merge_mode: local — no origin remote → merged locally
+      commit: plain — the history: 0 of the last 1 commits are Conventional Commits — no convention
+    Edit it any time; dl config shows what applies.
+    error: cannot update the ref 'HEAD': unable to append to '.git/worktrees/_integration/logs/HEAD': No space left on device
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    dl (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/support.ts:52:10)
+    newDfJob (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/support.ts:60:15)
+    verify (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/verify-deps.test.ts:66:13)
+    TestContext.<anonymous> (file:///Users/cantasci/Desktop/Projects/side-projects/company-factory/tests/adapters/deliver-floor/verify-deps.test.ts:96:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: parseSimpleCommand: plain words only; shell syntax and environment assignments are refused
+1..164

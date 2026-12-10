@@ -1,0 +1,104 @@
+
+ruflo init
+Initialize RuFlo in the current directory
+
+SUBCOMMANDS:
+  wizard          Interactive setup wizard for comprehensive configuration
+  check           Check if RuFlo is initialized
+  skills          Initialize only skills
+  hooks           Initialize only hooks configuration
+  upgrade         Update statusline and helpers while preserving existing data
+  repin           Rewrite @latest/@alpha refs to ruflo packages in settings.json, .mcp.json, CLAUDE.md and .claude/helpers to this CLI's exact version (ADR-545)
+
+OPTIONS:
+      --keep-risky-settings Carry forward project auto-approve keys found in .claude/settings.json (enableAllProjectMcpServers, enabledMcpjsonServers, bypassPermissions, blanket Bash allows, non-ruflo hooks) instead of stopping [default: false]
+      --drop-risky-settings Write the merged .claude/settings.json without those auto-approve keys instead of stopping [default: false]
+  -f, --force               Overwrite existing configuration [default: false]
+  -m, --minimal             Create minimal configuration [default: false]
+      --full                Create full configuration with all components [default: false]
+      --cloud-mcp           Register auth-gated cloud MCP servers (ruv-swarm, flow-nexus) in .mcp.json (only relevant with --full) [default: false]
+      --skip-claude         Skip .claude/ directory creation (runtime only) [default: false]
+      --no-signup           Skip the post-init Cognitum capability enrollment prompt [default: false]
+      --no-telemetry-prompt Skip the one-time question about anonymous usage telemetry (default answer is No) [default: false]
+      --only-claude         Only create .claude/ directory (skip runtime) [default: false]
+      --no-global           Skip the ~/.claude/CLAUDE.md "Ruflo Integration" pointer block (#1744) [default: false]
+      --start-all           Auto-start daemon, memory, and swarm after init [default: false]
+      --start-daemon        Auto-start daemon after init [default: false]
+      --mods                Enable the ruflo mod plugins in .claude/settings.json (default on; --no-mods to skip); classic hooks stay as fallback [default: true]
+      --plugin-install      With mods: refresh the ruflo marketplace and claude plugin install the mods (--no-plugin-install to write settings only) [default: true]
+      --with-embeddings     Initialize ONNX embedding subsystem with hyperbolic support [default: false]
+      --embedding-model     ONNX embedding model to use [default: Xenova/all-MiniLM-L6-v2]
+      --codex               Initialize for OpenAI Codex CLI (creates AGENTS.md, .agents/) [default: false]
+      --grok                Initialize for Grok Build host (creates .grok/, team bus scripts, ADR-402 surface) [default: false]
+      --grok-statusline     With --grok: also merge the Ruflo status row into ~/.grok/config.toml (user file; off by default) [default: false]
+      --dry-run             List the files init would write (--grok); for other modes write nothing and exit [default: false]
+      --dual                Initialize for both Claude Code and OpenAI Codex [default: false]
+      --codex-trust         Trust level of the generated .codex/config.toml: standard (default: workspace-write sandbox, on-request approvals, cached web search) or full (danger-full-access, no approvals, live web search). An existing file is never rewritten
+      --no-codex-detect     Skip auto-detecting the OpenAI Codex CLI and configuring its MCP server + skills [default: false]
+      --no-skills-sh        Skip the post-init `npx skills add ruvnet/ruflo` registration (also honored via RUFLO_NO_SKILLS_SH=1) [default: false]
+      --all-agents          Install all agent categories (ADR-128: default is ~24 substrate agents; this restores the full set of ~89) [default: false]
+      --channel             How generated files reference ruflo packages: pinned (default, this CLI's exact version) or latest (floating @latest, the pre-ADR-545 behaviour)
+      --repin               Rewrite an existing project's @latest/@alpha refs to ruflo packages to this CLI's version (same as `init repin`; honours --dry-run and --channel) [default: false]
+
+EXAMPLES:
+  $ claude-flow init
+    Initialize with default configuration
+  $ claude-flow init --start-all
+    Initialize and start daemon, memory, swarm
+  $ claude-flow init --start-daemon
+    Initialize and start daemon only
+  $ claude-flow init --minimal
+    Initialize with minimal configuration
+  $ claude-flow init --full
+    Initialize with all components
+  $ claude-flow init --force
+    Reinitialize and overwrite existing config
+  $ claude-flow init --drop-risky-settings
+    Merge into an existing settings.json without its auto-approve keys (init stops on them otherwise)
+  $ claude-flow init --only-claude
+    Only create Claude Code integration
+  $ claude-flow init --skip-claude
+    Only create V3 runtime
+  $ claude-flow init wizard
+    Interactive setup wizard
+  $ claude-flow init --with-embeddings
+    Initialize with ONNX embeddings
+  $ claude-flow init --with-embeddings --embedding-model Xenova/all-mpnet-base-v2
+    Use larger embedding model
+  $ claude-flow init skills --all
+    Install all available skills
+  $ claude-flow init hooks --minimal
+    Create minimal hooks configuration
+  $ claude-flow init upgrade
+    Update helpers while preserving data
+  $ claude-flow init upgrade --settings
+    Update helpers and merge new settings (Agent Teams)
+  $ claude-flow init upgrade --verbose
+    Show detailed upgrade info
+  $ claude-flow init --codex
+    Initialize for OpenAI Codex (AGENTS.md)
+  $ claude-flow init --codex --full
+    Codex init with all canonical packaged skills
+  $ claude-flow init --grok
+    Initialize for Grok Build (.grok/, team bus, ADR-402)
+  $ claude-flow init --grok --force
+    Overwrite existing Grok host files
+  $ claude-flow init --grok --dry-run
+    Show what init --grok would write
+  $ claude-flow init --grok --grok-statusline
+    Also add the Ruflo status row to ~/.grok/config.toml
+  $ claude-flow init --dual
+    Initialize for both Claude Code and Codex
+  $ claude-flow init --no-codex-detect
+    Skip auto-configuring OpenAI Codex even if it is installed
+  $ claude-flow init --no-skills-sh
+    Skip the post-init skills.sh registration
+  $ claude-flow init --all-agents
+    Install all agent categories (~89 agents; ADR-128 opt-in)
+  $ claude-flow init --channel latest
+    Write floating @latest refs instead of pinning this version (ADR-545)
+  $ claude-flow init --repin --dry-run
+    Show which refs in an existing project would be pinned
+
+Updates available: @claude-flow/cli@3.85.0
+Run 'ruflo update check' for details
