@@ -1,6 +1,6 @@
 # company-factory
 
-One plugin: company-factory 0.1.0 + Deliver Floor (081a352) + Ruflo 3.84.2, installed and updated together.
+One plugin: company-factory 0.1.1 + Deliver Floor (081a352) + Ruflo 3.84.2, installed and updated together.
 
 ## Use
 

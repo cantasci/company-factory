@@ -1,6 +1,6 @@
 {
   "name": "company-factory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Governed, AI-driven software delivery for Claude Code: installer and plugin.",
   "license": "Apache-2.0",
   "type": "module",
