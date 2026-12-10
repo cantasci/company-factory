@@ -1,0 +1,8 @@
+company-factory
+This plugin includes Deliver Floor (Apache-2.0) at commit 081a352968626a2c3fee7b40036ae813648e94c9 and installs Ruflo 3.84.2 (MIT) from a pinned lockfile.
+
+--- Deliver Floor NOTICE ---
+deliver-floor
+Copyright 2026 cantasci
+
+This product includes software developed by the deliver-floor contributors (https://github.com/cantasci/deliver-floor).

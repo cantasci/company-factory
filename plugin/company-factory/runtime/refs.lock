@@ -1,0 +1,43 @@
+{
+  "$comment": "Every spike finding cites one of these pins. A finding is only valid for the version pinned here; when a pin changes, the findings that cite it are re-verified (V2.0 §14.2 R-05).",
+  "locked_at": "2026-12-07",
+  "references": {
+    "deliver-floor": {
+      "source": "https://github.com/cantasci/deliver-floor.git",
+      "commit": "081a352968626a2c3fee7b40036ae813648e94c9",
+      "commit_date": "2026-11-19T16:13:45+01:00",
+      "local_path": ".refs/deliver-floor",
+      "note": "The installed plugin (~/.claude/plugins/marketplaces/deliver-floor) is at c14706b and is NOT the reference."
+    },
+    "ruflo-repo": {
+      "source": "https://github.com/ruvnet/ruflo.git",
+      "tag": "v3.84.2",
+      "commit": "eb04a1d82e624afda0ed56f90a6d1b7ff99a155d",
+      "commit_date": "2026-12-07T07:15:35-05:00",
+      "local_path": ".refs/ruflo",
+      "note": "Clone HEAD is 5af3913 (main); findings cite the v3.84.2 tag."
+    },
+    "ruflo-npm": {
+      "package": "ruflo@3.84.2",
+      "sha256": "5cf5c776e10d7837784c47478134ec47f6f81a7cdc68e1450422dc86982dbf29",
+      "local_path": ".refs/npm/ruflo/package",
+      "note": "Thin wrapper; real code is in @claude-flow/cli."
+    },
+    "claude-flow-cli-npm": {
+      "package": "@claude-flow/cli@3.84.2",
+      "sha256": "b21a15fcff114ce469dc7316f08bddca6f3483eef8eda78f8f128c54c06f5d40",
+      "local_path": ".refs/npm/cli/package",
+      "note": "The published artifact is the authority for runtime behaviour; the repo tag is used to read the source."
+    }
+  },
+  "toolchain_observed": {
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "git": "2.50.1",
+    "jq": "1.7.1",
+    "sqlite3": "3.51.0",
+    "docker": "27.4.0 (daemon not running on 2026-12-07)",
+    "postgres": "not installed (planned: container)",
+    "os": "Darwin 25.4.0"
+  }
+}

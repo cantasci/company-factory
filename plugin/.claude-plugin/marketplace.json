@@ -1,0 +1,13 @@
+{
+  "name": "company-factory",
+  "owner": {
+    "name": "cantasci"
+  },
+  "plugins": [
+    {
+      "name": "company-factory",
+      "source": "./company-factory",
+      "description": "Deliver Floor + Ruflo behind company-factory's safety layer."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cantasci/deliver-floor/main/kit/skills/deliver/deliver.schema.json",
+  "title": ".deliver.json — how /deliver runs in this repository",
+  "description": "Per-repo settings for the deliver plugin. Deep-merged over the kit defaults (kit/skills/deliver/config.json). `dl config` shows what applies; a running job keeps the snapshot it took at `dl new`. Reference: docs/03-settings.md.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "dispatch": { "enum": ["subagent"], "deprecated": true, "description": "No longer used: every role runs as a Claude Code agent (subagents, or the sessions of the code driver). Accepted so that an older .deliver.json stays valid." },
+    "base_branch": { "type": "string", "default": "auto", "description": "Branch the job starts from and the PR targets (auto = the main checkout's current branch)." },
+    "record_job": { "type": "boolean", "default": true, "description": "dl ship commits the job's record to .deliver/jobs/<job>/ with its code: the request, the readiness decisions and their sources, the plan, the specs, the board (every gate, QA and review verdict), the report and the event log — the audit trail in git. false keeps it in .work/ only." },
+    "suite_runs": { "type": "string", "enum": ["batch", "card", "end"], "default": "batch", "description": "When the whole (or the component's) suite runs besides the baseline and verify-all. A card is always checked with its own tests (verify, qa_verify). batch: after a merge, once per group of merges into a component. card: also at every QA pass and after every single merge — a break is named at once, at the price of a suite run per card. end: only at the start and in verify-all — fastest, a break is found late." },
+    "suite_timeout_min": { "type": "number", "exclusiveMinimum": 0, "description": "Minutes (a fraction is fine: 0.5 is 30 s) a suite run may take before dl stops it as STALLED. Default: 3 × the baseline's time (at least 20), or 60." },
+    "qa_verify_full": { "type": "boolean", "default": true, "description": "A QA pass also runs verify_full on the card's commit, with the dev's and QA's tests together, before review — catches tests that pass alone but break the suite together (e.g. two helpers with the same module name). When the architecture gives the card's component its own suite (readiness.json components[].verify), that one runs instead. false only for a suite too slow to run per card; verify_full still runs on the job branch at the end." },
+    "test_design": { "type": "object", "additionalProperties": false, "properties": {
+      "risk": { "type": "boolean", "default": true, "description": "Risk-based test design: every acceptance criterion of the plan carries a priority [P0]…[P3]; each card spec has a \"## Test design\" (per AC: priority, level, scenarios); a QA pass names a result for every AC of the card; every decided non-functional requirement (readiness NFR-*) is in the plan and gets PASS / CONCERNS / FAIL in the closing report — anything but PASS ships only with dl waive, listed in the PR." } } },
+    "review": { "type": "object", "additionalProperties": false, "properties": {
+      "blind": { "enum": ["risk", "all", "off"], "default": "risk", "description": "A blind review: a reviewer who sees only the diff — no card, no spec, no QA result — judges what the code does. risk: cards with a P0 or P1 acceptance criterion; all: every card; off: none. Michael triages each finding against the spec: intended (the spec's words quoted) or a defect for the dev." } } },
+    "quick": { "type": "object", "additionalProperties": false, "description": "The quick path (dl quick): one card, the developer states the criteria and writes tests and code, one review — no readiness review, no BA, no Lead, no QA role. A change bigger than these numbers still goes on; the PR says it was bigger.", "properties": {
+      "verify": { "type": "string", "description": "A faster check than verify_full for the gate of a quick card (e.g. the unit tests only). Every attempt of the card runs it; the whole suite (verify_full) then runs once, after the merge (verify-all). Not set: the gate runs verify_full, and verify-all reuses that pass." },
+      "max_files": { "type": "integer", "minimum": 1, "default": 15 },
+      "max_lines": { "type": "integer", "minimum": 1, "default": 400, "description": "Lines added plus removed." } } },
+    "light": { "type": "object", "additionalProperties": false, "properties": {
+      "max_cards": { "type": "integer", "minimum": 1, "maximum": 5, "default": 2, "description": "The light path (dl track light: a small change inside existing code) plans at most this many cards; a bigger job goes to the full path (dl track full)." },
+      "qa": { "type": "boolean", "default": false, "description": "false: on the light path the developer writes the card's code and all of its tests (qa_scope too) and one reviewer checks every acceptance criterion against a test — no QA agent. true: the QA role writes and runs the integration tests, as on the full path." } } },
+    "upstream": { "type": "object", "additionalProperties": false, "properties": {
+      "engine": { "enum": ["auto", "bmad", "off"], "default": "auto", "description": "Shaping before the readiness review. auto: only a request that is not a specification yet — it states fewer than two of requirement ids, acceptance criteria and a contract (measured live: on a specified request shaping cost 30 % more for the same product; on an idea it caught decisions the readiness review missed). bmad: every full-path job. the BMad Method (installed into the repo, outside git) chooses its own path and writes the specification headless from the request, the repo, the standards and our delivery checklist; every decision, assumption, question and review finding it reports is decided by Michael with the human, sent back to BMad, and frozen with the readiness decisions at planning. off: the readiness review works from the request alone." },
+      "bmad_version": { "type": "string", "default": "6.12.2", "description": "The BMad Method release dl shape install installs (npx bmad-method@<version>); its output formats are read by bin/bmad.mjs." },
+      "review_rounds": { "type": "integer", "minimum": 0, "maximum": 5, "default": 2, "description": "How many times bmad-review reviews the artifacts (after the decisions went back to BMad). 0: no review." },
+      "reask_rounds": { "type": "integer", "minimum": 1, "maximum": 5, "default": 2, "description": "How often the decisions go back to the same artifacts before BMad makes something new or reviews. Past it, the decisions bind through the shaping ledger and the PR lists them as such (an update that keeps raising questions on what it was just told cannot hold shaping forever)." },
+      "model": { "type": "string", "default": "", "description": "The model of the BMad sessions (claude --model); empty: Claude Code's default." },
+      "timeout_min": { "type": "integer", "minimum": 5, "maximum": 120, "default": 20, "description": "A BMad session that runs longer is stopped and counted as a failed run." } } },
+    "merge_verify": { "type": "boolean", "default": true, "description": "Right after dl integrate, the job branch runs the merged card's component suite (readiness.json components[].verify), so the card that breaks it is named at once and a fix card opened. Only for components with their own suite; false turns it off (verify-all still runs at the end)." },
+    "keep_awake": { "type": "boolean", "default": true, "description": "While dl runs tests the machine does not sleep (macOS caffeinate, Linux systemd-inhibit, Windows SetThreadExecutionState); the hold ends with that dl run. false turns it off." },
+    "checkpoints": { "type": "boolean", "default": true, "description": "Headless (scripts/run-headless.sh): Michael ends his session at every phase change and after every wave of cards (dl checkpoint) and the next round goes on in a fresh one, so his context stays small. false: one session runs as long as it can." },
+    "ports": { "type": "object", "default": {}, "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 49 }, "description": "The project's names for the ports its test setup starts servers on, each an offset into a test run's 50 ports: {\"WEB_PORT\": 0, \"API_PORT\": 1} gives T-07's run WEB_PORT=20700 and API_PORT=20701, its QA worktree 20750 and 20751, the job branch 20000 and 20001. dl exports them for every test run and dl env prints them; the test setup reads them (old port as fallback), so a frontend and a backend card's QA run side by side instead of waiting for each other." },
+    "verify_full": { "type": "string", "default": "", "description": "The full test suite, run on the job branch after every card merged (what your CI runs). Detected from the repo when /deliver writes this file; in a repo without code it is set once the stack is decided." },
+    "worktree_setup": { "type": "string", "default": "", "description": "Runs in every new card worktree (install deps, copy .env, …)." },
+    "worktree_exclude": { "type": "array", "items": { "type": "string" }, "description": "Paths worktree_setup creates that never count as changes." },
+    "merge_mode": {
+      "enum": ["human", "semi", "auto", "local"],
+      "default": "human",
+      "description": "human: a PR you merge · semi: auto-merge armed, you approve · auto: merged on green CI · local: merged into the base branch locally, no remote."
+    },
+    "max_parallel": { "type": "integer", "minimum": 1, "default": 3, "description": "Cards running at once (all roles together)." },
+    "driver": { "type": "string", "enum": ["michael", "code"], "default": "michael", "description": "Who runs the cards in the executing phase of an unattended run (scripts/run-headless.sh). michael: the PM's own session dispatches every agent and runs every step. code: dl run — a program reads dl next, calls each role's agent in its own session and runs gate, QA, review and merge itself; Michael is called only where judgment is needed (a fix, a blocked card, a blind reviewer's blocking finding)." },
+    "qa_early": { "type": "boolean", "default": true, "description": "QA writes each card's tests from its spec while the developer builds it (own worktree; joined after the gate with dl qa-join), instead of after the gate." },
+    "max_attempts": { "type": "integer", "minimum": 1, "default": 2, "description": "Tries per card before it is blocked and Michael decides (split, replace or drop — listed in the PR)." },
+    "gates": {
+      "type": "object",
+      "properties": { "plan": { "type": "boolean", "default": false, "description": "true: you approve the plan and board before any code." } }
+    },
+    "suite_reuse": { "type": "boolean", "default": true, "description": "A suite that passed is not run again on the same files: the PASS is remembered for the repo by the command and the content it ran on (the next job's baseline, verify-all after the last merge's suite, an unchanged merge-check), and the suite after the last open card's merge is the whole suite, which verify-all then reuses. false: every suite runs every time. dl verify-all --again / dl baseline --again run one anyway." },
+    "suite_reuse_hours": { "type": "integer", "minimum": 0, "default": 24, "description": "How long a remembered pass is reused (suite_reuse). A service outside the repo changes without any file changing, so an older pass is run again. 0: no limit." },
+    "suite_reuse_key": { "type": "string", "description": "A command, run in the repo, whose output is part of what a pass is remembered for (suite_reuse): the state of what the suite reads outside the tracked files — a database image's id, a schema version, the tool versions. A different output, or a command that fails, means the suite runs. The files the human provided for a job (readiness inputs) are part of it without this." },
+    "readiness": { "type": "object", "additionalProperties": false, "description": "The readiness review.", "properties": {
+      "carry": { "type": "boolean", "default": true, "description": "What a delivered job decided about the project itself (readiness.yaml: project: true — architecture style, stack, test strategy, deployment …) is kept with the code (.deliver/knowledge/decisions.json, written by dl ship) and carried into later jobs: not asked, not answered again. The BA answers such an item itself only when the request changes it. false: every job answers every item." } } },
+    "limits": { "type": "object", "additionalProperties": false, "description": "How much a role may write for a card — dl validate refuses more. 0 = no limit.", "properties": {
+      "spec_bytes": { "type": "integer", "minimum": 0, "default": 8000, "description": "A card's spec (specs/T-xx.md), in bytes. Every dev, QA and reviewer of the card reads all of it." },
+      "fix_spec_bytes": { "type": "integer", "minimum": 0, "default": 3000, "description": "A fix card's spec: only the criteria of the behaviour the fix changes." },
+      "context_chars": { "type": "integer", "minimum": 0, "default": 3000, "description": "A card's context field, in characters." } } },
+    "gate_timeout": { "type": "integer", "default": 1800, "description": "Seconds a card's verify / qa_verify may run." },
+    "stop_guard_max": { "type": "integer", "default": 5 },
+    "push_branches": { "enum": ["auto", true, false], "default": "auto" },
+    "budget": { "type": "object", "additionalProperties": false, "description": "The job's budget: what its agents and the orchestrator may spend (usd, estimated from prices unless the code driver reports it) and how long it may run (minutes since it began). null = no limit. At 75 % and 90 % dl next says so; used up, nothing more is dispatched until the human raises it (dl budget raise).", "properties": { "usd": { "type": ["number", "null"], "exclusiveMinimum": 0 }, "minutes": { "type": ["integer", "null"], "exclusiveMinimum": 0 } } },
+    "prices_as_of": { "type": "string", "description": "The date the price table was taken from Anthropic's published prices." },
+    "prices": { "type": "object", "description": "$ per million tokens per model id (a key also matches ids that start with it): in, out, cw5m / cw1h (cache writes, 5-minute / 1-hour), cr (cache reads). A model not listed: its tokens are counted, not its dollars.", "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["in", "out", "cw5m", "cw1h", "cr"], "properties": { "in": { "type": "number", "minimum": 0 }, "out": { "type": "number", "minimum": 0 }, "cw5m": { "type": "number", "minimum": 0 }, "cw1h": { "type": "number", "minimum": 0 }, "cr": { "type": "number", "minimum": 0 } } } },
+    "ecc": { "enum": ["auto", "on", "off"], "default": "auto", "description": "The ECC plugin's agents (the Leads' architect, the stack reviewers, the specialists) and skills. auto: used when Claude Code has the plugin installed; off — or auto without it: the kit's own lead and reviewer agents take their place and no ECC skill is named." },
+    "roles": {
+      "type": "object",
+      "description": "Project defaults per role, applied when Michael picks the roles. A role entry that names its own value (from the request's Staffing, or what you tell Michael at the start) keeps it. Role names: ba, backend, frontend, mobile, database, qa, backend-lead, frontend-lead, reviewer-<stack>, security, accessibility, performance, …",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "model": { "type": "string", "description": "e.g. opus, sonnet, haiku, or a full model id." },
+          "provider": { "type": "string", "enum": ["claude"], "deprecated": true, "description": "Every role runs on Claude Code; name a model instead." },
+          "count": { "type": "integer", "minimum": 1, "description": "Seats of this role working in parallel (backend#1, backend#2 …)." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "default": "local", "description": "local (kanban + kanban.html), jira, asana, linear, github (GitHub Projects), or a registered tracker plugin." },
+        "columns": { "type": "object", "description": "Your board's own names for the stages: todo, in_progress, qa, review, done, blocked, wontdo (default To Do, In Progress, QA, Code Review, Done, Blocked, Won't Do)." },
+        "jira": { "type": "object", "description": "project (key), issue_type, epic_type, labels, api_version. Credentials: JIRA_BASE_URL + JIRA_EMAIL + JIRA_API_TOKEN, or JIRA_PAT." },
+        "asana": { "type": "object", "properties": { "project": { "type": "string", "description": "The project's gid (from its URL); its sections are the columns." } }, "description": "Credentials: ASANA_TOKEN (a personal access token)." },
+        "linear": { "type": "object", "properties": { "team": { "type": "string", "description": "The team's key (e.g. ENG); its workflow states are the columns." } }, "description": "Credentials: LINEAR_API_KEY." },
+        "github": { "type": "object", "properties": {
+          "repo": { "type": "string", "description": "owner/name — where the issues are opened." },
+          "project": { "type": "integer", "description": "The project (v2) number, from its URL." },
+          "project_owner": { "type": "string", "description": "The organization or user that owns the project (default: the repo's owner)." },
+          "status_field": { "type": "string", "default": "Status", "description": "The project's single-select field whose options are the columns." },
+          "labels": { "type": "array", "items": { "type": "string" }, "description": "Labels put on every issue (they must exist in the repo)." } },
+          "description": "Credentials: GITHUB_TOKEN (or GH_TOKEN) with access to the repo's issues and the project." }
+      }
+    },
+    "knowledge": {
+      "type": "object",
+      "description": "The shared knowledge repo — standards and lessons several projects share. dl new clones it (into ~/.deliver/shared/) and updates it at every job's start; shared lessons are proposed to it as a PR. Without it, each project keeps its own in .deliver/knowledge/.",
+      "properties": {
+        "repo": { "type": "string", "description": "git URL or path of the shared knowledge repo (standards/*.md, lessons.md)." },
+        "branch": { "type": "string", "description": "Its branch (default: the clone's default branch)." }
+      }
+    },
+    "commit": {
+      "type": "object",
+      "properties": {
+        "convention": { "enum": ["auto", "conventional", "plain"], "default": "auto", "description": "The repo's commit message convention — every commit of a job follows it (the devs', QA's and dl's own merges; the gate checks the card's commits, with the repo's own commitlint when installed). Detected when this file is written: commitlint / commitizen / a commit-msg hook, else the history." },
+        "merge_message": { "type": "string", "default": "", "description": "The message of dl's merge commits, when the convention's default forms are refused by the repo's hooks: {card}, {title} and {key} (the tracker key) are filled in. Empty: dl picks a form that fits the convention." },
+        "ai_attribution": { "type": "boolean", "default": false, "description": "false: commits must not carry AI attribution (the gate checks)." },
+        "role_in_message": { "type": "boolean", "default": false, "description": "true: every card commit carries a 'Role: <seat>' trailer." }
+      }
+    }
+  }
+}

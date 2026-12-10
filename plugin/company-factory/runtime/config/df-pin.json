@@ -1,0 +1,14 @@
+{
+  "df_commit": "081a352968626a2c3fee7b40036ae813648e94c9",
+  "plugin_name": "deliver",
+  "files": {
+    "run.mjs": "c209dd30777d27a8b447f215e152fd3e800ca63b7527eaa3f3092b6e06d88aee",
+    "bash-path.mjs": "7f8af5055952b30b9d8f6e5727b845f076d59bfceeca959ee1714385b499fc36",
+    "lib.sh": "4a17144229b20f5270b17d83fa38aff94443074ab18a8781af7eb02dc8b9785d",
+    "bash-guard.sh": "9ebe26b60d4c3809485f162df0339c052c7d438f1c38401720d3ef6477610a13",
+    "write-guard.sh": "a2d097ffcc51e972b4511109deaa3689dd156086d5edb1e44a23fe4b007658ee",
+    "agent-guard.sh": "91d33ec6c1ece1a8f2035ae13cac90b2e5938892b126f864662766907a62cc74"
+  },
+  "dl_sha256": "8b38895dc7bf3a9a379ade0b7f92574fb6ff434bbd0a4232705fafb59b1ca729",
+  "df_version": "0.25.1"
+}

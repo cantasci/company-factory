@@ -1,0 +1,22 @@
+{
+  "id": "",
+  "title": "",
+  "request": "",
+  "created": "",
+  "repo": "",
+  "phase": "intake",
+  "stack": [],
+  "roles": [],
+  "assumptions": [],
+  "base_branch": "",
+  "branch": "",
+  "integration_worktree": "",
+  "gates": {
+    "plan": null
+  },
+  "verify_all": null,
+  "settings": {},
+  "pr": null,
+  "shipped": false,
+  "delivery": null
+}

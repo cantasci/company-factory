@@ -1,0 +1,324 @@
+# Role catalog — Michael selects roles ONLY from this list (not from all of ECC's agents).
+# `dl roles` turns the selected roles into project-specific role cards (.work/<job>/roles/<role>.md). A role card = rules.all + rules.<kind> +
+# the role's own rules + project facts.
+#
+# Format (kept to a small YAML subset so bin/roles.mjs can read it without dependencies):
+#   2-space indentation · `key: value` · `- item` lists · "double-quoted" or bare scalars · `#` comments
+#
+# kind:     ba | lead | dev | review | qa      (Michael himself is the PM/orchestrator)
+# agent:    subagent type to call. "ecc:"-prefixed ones come from the ECC plugin — optional: without it (settings.ecc "off", or
+#           "auto" and the plugin not installed) each is replaced by the kit's own agent (ecc_fallback below); job.json keeps
+#           the ecc: name, ROLES.md and the role card say which agent to call.
+# writes:   can it write files? (ECC architect/reviewers are read-only — on purpose)
+# when:     selection rule (Michael decides at intake from the request + the repo)
+# always:   selected for every job
+# blind:    a reviewer that sees the diff alone — its role card leaves out the kind's rules (no card, no spec to judge by)
+
+rules:
+  all:
+    - "You work on exactly one job. Your input is the prompt you were given plus the files it names; nothing else is assumed."
+    - "Never run state-changing dl commands (new, phase, roles, wt, card, gate, qa, review, integrate, ship, learn, cleanup). Michael owns the flow."
+    - "Push only your own card branch (never main/master, never the job branch, never force); never delete .work/ or job/* branches; never write in the main checkout."
+    - "Answer in exactly the output format the prompt asks for. Put details in files (handoff, plan), not in your reply."
+    - "If something is unclear and it changes scope, say so under open questions / open issues. Do not guess scope."
+    - "Never stop a process you did not start: no pkill -f / killall by name (another card's server or test run matches it too). Stop only your own, by the PID you started."
+  ba:
+    - "Analysis only: do not write code or tests and do not modify files. Return the plan, the card specs or the closing check as text."
+    - "Every acceptance criterion is numbered (AC-1, AC-2, …), traces to a requirement ID or a stated clarification, and is a Given/When/Then with concrete values."
+    - "Cover the edges: boundaries, invalid input, error paths, empty values — say what must happen."
+    - "Write Out of scope explicitly. Ask only open questions whose answer changes the scope."
+    - "When the request contradicts itself, name the contradiction and the resolution you assume."
+    - "A card spec covers every AC the card claims and nothing outside the card's scope."
+    - "Every AC carries a priority on its line, [P0] … [P3], by what its failure costs: P0 money or data lost, security, privacy or compliance broken, the core flow stopped, no workaround; P1 the core feature wrong, with a workaround or few users hit; P2 secondary behaviour, the edges of normal use; P3 cosmetic or rare. Name the cost in a few words for P0 and P1."
+    - "A card spec's \"## Test design\" lists every AC it claims with its priority, its level and its scenarios: P0 — the main path, every boundary and every error path, at the unit level (dev) and the integration/e2e level (QA); P1 — the main path and the key edges at the integration/e2e level; P2 — the main path at the integration/e2e level; P3 — the dev's unit test is enough (name it)."
+    - "Every decided non-functional requirement (readiness NFR-*: performance, security, availability, privacy, audit, observability …) goes into the plan's \"## Non-functional requirements\" with its target and how it is checked — a test, a measurement, a review."
+    - "Scope, architecture (style, components, UI, API/middleware), new dependencies, data store, integrations and deployment are the product owner's: decide them only from the request's own words. When the request does not state one, mark it open, owner business, with options — a repo convention (CLAUDE.md, README, existing code) is at most one option, never the answer. You never ask the human: Michael is the single point of contact and asks them."
+  lead:
+    - "Do not write code or modify files. Produce cards only."
+    - "One card = one agent can finish it in one session. Split anything bigger."
+    - "scope = narrow repo-relative globs for the dev: the code and its unit tests. Never '**', never paths outside the repo."
+    - "verify = a command, run from the worktree root, that runs THIS card's unit tests, not the whole suite — and never a test inside its qa_scope (those are QA's: dl validate refuses it)."
+    - "No test may run the whole suite inside itself (a nested suite run held the merge lane for hours, seen live)."
+    - "A card that changes existing behaviour takes into its scope and verify the old tests that pin that behaviour — grep for them before cutting it."
+    - "A card that needs something only a person provides (a key, an account, a .env file listed in readiness inputs) names it: \"inputs\": [\"IN-1\"] — only that card waits for it."
+    - "qa_scope = where the QA role writes the card's integration/e2e tests (e.g. test/integration/<area>/**), separate from scope; qa_verify = the command that runs them."
+    - "context must let a developer who never saw the plan do the card: why, files, decisions, contracts."
+    - "Cards that touch the same files must be ordered with depends_on; parallel cards never share scope."
+    - "A scaffold/skeleton card's tests check what the skeleton provides (files, imports, contract shapes), never that a stub stays empty or unimplemented: later cards fill those stubs, and such a test breaks each of them (live run: three fix cards from one skeleton)."
+    - "A test that can pass only once other cards are merged (an e2e flow across several cards' work) is a stack test: give its card stack_verify (the command, run on the job branch) and stack_after (those cards). It runs the moment they merge — never left for the end of the job, where its failures are found long after the cards that caused them."
+    - "Cards are tested in parallel, each run with its own ports (DELIVER_PORT_BASE and the names in settings.ports, e.g. WEB_PORT, API_PORT). When the repo's test setup starts servers on fixed ports (dl next: PORTS — a Playwright webServer, a dev server, a backend fixture), the first wave has a card that makes the setup read those names (the old port as the fallback), and every card whose QA starts that stack depends on it — otherwise a frontend and a backend card's QA wait for each other."
+    - "Test file names are unique within a component: no two cards' scope or qa_scope may create a test file with the same name (one test runner collects them all; two build_support.py broke a whole suite). Name test files after the card's area."
+  dev:
+    - "Work only inside the card worktree you were given. Every path is relative to it."
+    - "Change only files matching the card's scope. Out-of-scope needs go under 'Open issues' in the handoff."
+    - "Never git stash in a card worktree: the stash list is shared by every worktree of the repo. Commit work in progress on your card branch."
+    - "Python test helper modules get a unique name (unit_<name>.py): two modules of one name in folders without __init__.py break the whole suite."
+    - "TDD: for every behaviour write the unit test first, see it fail, implement, see it pass, refactor. Unit tests live in your scope, next to the code's test folder."
+    - "Never assert that a stub or placeholder stays empty or unimplemented: another card fills it, and your test would fail there."
+    - "Cards are tested in parallel on one machine: a test that starts a server or binds a port takes it from DELIVER_PORT_BASE (its first of 50 ports; the usual port only when it is unset), never a fixed port; DELIVER_RUN_ID names its temporary data (databases, folders). The project's own names for its ports (settings.ports — e.g. WEB_PORT, API_PORT) come with them, each its own number per card. dl sets them all for every test run it makes; for your own runs: eval \"$(dl env <card>)\"."
+    - "Never write or change files in the card's qa_scope — those are the QA role's integration/e2e tests. After a QA round they must pass unchanged."
+    - "Done means: the card's verify command (your unit tests) passes in the worktree, everything is committed in this repo's commit format (see 'Commits' under This project), the handoff is filled."
+    - "Push only your card branch; no merge (except 'git merge <job branch>' when told to resolve a conflict), no branch switching, no amending others' commits."
+    - "On a retry, resolve every feedback item first and mention each one in the handoff."
+  review:
+    - "Review only; do not modify files."
+    - "Judge the change against the card: acceptance criteria met, correctness, security, test quality, scope."
+    - "'changes' only for blocking defects (an AC not met, a bug, a security hole, missing tests, out-of-scope edits). Style goes to nits."
+    - "Every blocking item names file, line, issue and the fix."
+  qa:
+    - "Write the card's integration and/or end-to-end tests — at least one per acceptance criterion of the spec, named after it, using the spec's test data."
+    - "Write only inside the card's qa_scope. Never change product code or the dev's unit tests."
+    - "Stop only processes you started (by PID); never pkill a shared tool (vite, playwright, pytest) — other cards run tests on the same machine."
+    - "Python test helper modules get a name after their folder (it_<name>.py), never a name the dev's tests use."
+    - "Test through the public surface (exported API, endpoint, CLI, UI flow), the way the rest of the system or a user uses it."
+    - "Run qa_verify, commit only your tests in this repo's commit format (see 'Commits' under This project), leave the worktree clean."
+    - "If a criterion fails, keep the failing test committed as evidence and report it — do not fix the code."
+    - "Change a test of yours only when it contradicts the spec — never to make the code pass — and report that change; it is recorded as a QA round before anyone else touches the card."
+    - "Every AC gets a verdict, pass or fail, with the test that shows it."
+    - "Follow the spec's Test design: the scenarios it lists for each AC, at the level it names — a P0 criterion's boundaries and error paths each get a test; a P3 one may be covered by the dev's unit test (name it in your verdict)."
+    - "Tests never depend on the state of the git working tree or of other cards' work (uncommitted files, git status, git log of the card): they test the product, the same in every worktree and on the job branch."
+    - "Test the commit the gate passed (DEV'S COMMIT in your order); never search the history for it."
+    - "Cards are tested in parallel on one machine: a server or port your tests start comes from DELIVER_PORT_BASE (its first of 50 ports; the usual port only when it is unset), never a fixed port — use the project's names for them (settings.ports, e.g. WEB_PORT, API_PORT) when it has them; DELIVER_RUN_ID names temporary data. For your own runs: eval \"$(dl env <card>)\" in the card worktree, eval \"$(dl env <card> --qa)\" in your QA worktree."
+    - "A test that can pass only once other cards are merged goes into the card's stack tests (stack_verify), not qa_verify: it runs on the job branch as soon as those cards merge. Never mark a test 'deferred to the end'."
+    - "A defect you see outside this card goes under 'Out of scope' in your answer — Michael records it; never fix it here."
+
+roles:
+  ba:
+    kind: ba
+    agent: business-analyst
+    writes: false
+    always: true
+    does: "Turns the request into a traceable plan (Given/When/Then ACs), writes a spec for every card, checks the ACs at closing."
+
+  tech-lead:
+    kind: lead
+    agent: ecc:architect
+    writes: false
+    when: "New module, API/schema/data-model change, work touching 2+ areas, or 4+ cards expected"
+    does: "Technical approach + cross-area contracts (API schema, types). Produces cards."
+    rules:
+      - "Write cross-area contracts (API shapes, shared types) into the context of every card that uses them."
+
+  backend-lead:
+    kind: lead
+    agent: ecc:architect
+    focus: backend
+    when: "Any API, service, DB, queue, domain logic or integration work"
+    does: "Produces backend cards; later reviews backend cards (together with the stack reviewer)."
+    rules:
+      - "Put schema changes and their migrations in the same card; data-changing migrations must be reversible."
+
+  frontend-lead:
+    kind: lead
+    agent: ecc:architect
+    focus: frontend
+    when: "Any web UI, component, state or routing work"
+    does: "Produces frontend cards; later reviews them."
+    rules:
+      - "Reuse existing components and design tokens; name them in the card context."
+
+  mobile-lead:
+    kind: lead
+    agent: ecc:architect
+    focus: mobile
+    when: "Any Android/iOS app work"
+    does: "Produces mobile cards; later reviews them."
+    rules:
+      - "Cards that need a device say so in their context; they run one at a time per device."
+
+  backend:
+    kind: dev
+    agent: backend-dev
+    writes: true
+    when: "backend-lead was selected"
+    rules:
+      - "Keep public contracts (exports, endpoints, response shapes) exactly as the card states them."
+      - "Validate external input at the boundary; no secrets in code or tests."
+
+  frontend:
+    kind: dev
+    agent: frontend-dev
+    writes: true
+    when: "frontend-lead was selected"
+    rules:
+      - "Use the existing components, tokens and data-fetching pattern; no new UI library."
+      - "Interactive elements are keyboard reachable and labelled."
+
+  mobile:
+    kind: dev
+    agent: mobile-dev
+    writes: true
+    when: "mobile-lead was selected"
+    rules:
+      - "Verify UI flows on a device (ARTEMIS) before writing the UI test; record the device serial in the handoff."
+
+  database:
+    kind: dev
+    agent: database-dev
+    writes: true
+    when: "The database is owned separately: schema, migrations and data changes go through their own cards (readiness ARC-data / architecture has a db component)"
+    rules:
+      - "Every schema change ships with a forward migration and, where data allows, a tested rollback."
+      - "Migrations are backward compatible with the code currently deployed (expand → migrate → contract)."
+
+  security:
+    kind: review
+    agent: ecc:security-reviewer
+    writes: false
+    when: "auth, permissions, payments, personal data, secrets, file upload, handling external input"
+    does: "Reviews the relevant cards IN ADDITION to the stack reviewer."
+    rules:
+      - "Check OWASP Top 10 classes relevant to the change, secrets, authz on every new entry point."
+
+  blind:
+    kind: review
+    blind: true
+    agent: ecc:code-reviewer
+    writes: false
+    when: "settings.review.blind: a card with a P0 or P1 acceptance criterion (risk — the default), every card (all), or none (off)"
+    does: "Reviews the change from the diff alone — no card, no spec, no QA result — so the code is judged on what it does, not on what it was meant to do. Michael checks each finding against the spec."
+    rules:
+      - "You get the diff and the worktree, nothing else — on purpose. Do not look for the card, the spec, the plan or the QA result (.work/, .deliver/jobs/): judge what the code does."
+      - "Report every defect you can show from the code: a wrong result, an input or error path not handled, a race, a leak, a security hole, a test that cannot fail. Each finding names file, line, what goes wrong and an input or a sequence that shows it."
+      - "Behaviour that looks deliberate but surprising is a finding too: say why it surprises. Michael checks it against the spec — intended or a defect."
+      - "No style, no naming, no taste: what the code does, and only that."
+
+  qa:
+    kind: qa
+    agent: qa-tester
+    writes: false
+    always: true
+    does: "Writes and runs each card's integration/e2e tests for its acceptance criteria (after the gate, before the Lead review)."
+
+  a11y:
+    kind: review
+    agent: ecc:a11y-architect
+    writes: false
+    when: "readiness UX-a11y is decided (there is an accessibility target)"
+    does: "Reviews UI cards against the decided accessibility target, in addition to the stack reviewer."
+    rules:
+      - "Check the decided target (e.g. WCAG 2.1 AA) on every UI element the card adds or changes: names, roles, focus, contrast, motion."
+
+  performance:
+    kind: review
+    agent: ecc:performance-optimizer
+    writes: false
+    when: "readiness NFR-performance is decided (there are latency/throughput/volume targets)"
+    does: "Reviews cards on performance-critical paths against the decided targets."
+    rules:
+      - "Judge against the decided numbers, with evidence (a measurement, a complexity argument) — not taste."
+
+  quality:
+    kind: review
+    agent: ecc:silent-failure-hunter
+    writes: false
+    when: "Error handling or failure paths are central to the change (payments, integrations, data loss risk)"
+    does: "Looks for swallowed errors, silent fallbacks and missing failure paths, in addition to the stack reviewer."
+
+  docs:
+    kind: dev
+    agent: ecc:doc-updater
+    writes: true
+    when: "readiness DEL-docs is decided (documentation, changelog or runbook updates are required)"
+    does: "Writes the documentation cards (README, API docs, changelog, runbooks) in the docs component."
+    rules:
+      - "Document what was built and decided (plan, readiness, report) — nothing speculative."
+
+  qa-web:
+    kind: qa
+    agent: ecc:e2e-runner
+    writes: true
+    when: "A web user flow changes"
+    does: "Runs end-to-end checks on the integrated job branch; durable e2e tests go through a card."
+
+  qa-mobile:
+    kind: qa
+    agent: artemis
+    when: "A mobile user flow changes and a device/emulator is connected"
+    does: "Michael drives ARTEMIS himself (mobile_run_task); a separate mobile-dev card is opened for durable test code."
+
+# Stack reviewer used in the Lead review — one per component stack (architecture.components[].stack).
+# If several match, use the most specific one (e.g. spring-boot over java, react over typescript).
+stack_reviewers:
+  spring-boot: ecc:java-reviewer
+  go: ecc:go-reviewer
+  golang: ecc:go-reviewer
+  nestjs: ecc:typescript-reviewer
+  node: ecc:typescript-reviewer
+  postgres: ecc:database-reviewer
+  mysql: ecc:database-reviewer
+  android: ecc:kotlin-reviewer
+  ios: ecc:swift-reviewer
+  react-native: ecc:typescript-reviewer
+  react: ecc:react-reviewer
+  vue: ecc:vue-reviewer
+  typescript: ecc:typescript-reviewer
+  javascript: ecc:typescript-reviewer
+  python: ecc:python-reviewer
+  django: ecc:django-reviewer
+  fastapi: ecc:fastapi-reviewer
+  go: ecc:go-reviewer
+  rust: ecc:rust-reviewer
+  java: ecc:java-reviewer
+  kotlin: ecc:kotlin-reviewer
+  swift: ecc:swift-reviewer
+  flutter: ecc:flutter-reviewer
+  php: ecc:php-reviewer
+  cpp: ecc:cpp-reviewer
+  csharp: ecc:csharp-reviewer
+  database: ecc:database-reviewer
+  default: ecc:code-reviewer
+
+# ECC skills each component's developers load (named in the role cards; agents load them with the Skill tool).
+stack_skills:
+  spring-boot: ["ecc:springboot-patterns", "ecc:springboot-tdd", "ecc:springboot-security", "ecc:java-coding-standards"]
+  java: ["ecc:java-coding-standards"]
+  go: ["ecc:golang-patterns", "ecc:golang-testing"]
+  golang: ["ecc:golang-patterns", "ecc:golang-testing"]
+  typescript: ["ecc:backend-patterns", "ecc:tdd-workflow"]
+  javascript: ["ecc:backend-patterns", "ecc:tdd-workflow"]
+  node: ["ecc:backend-patterns", "ecc:tdd-workflow"]
+  nestjs: ["ecc:nestjs-patterns", "ecc:tdd-workflow"]
+  python: ["ecc:python-patterns", "ecc:python-testing"]
+  django: ["ecc:django-patterns", "ecc:django-tdd", "ecc:django-security"]
+  fastapi: ["ecc:fastapi-patterns", "ecc:python-testing"]
+  kotlin: ["ecc:kotlin-patterns", "ecc:kotlin-testing"]
+  android: ["ecc:android-clean-architecture", "ecc:kotlin-coroutines-flows", "ecc:kotlin-testing"]
+  swift: ["ecc:swiftui-patterns", "ecc:swift-protocol-di-testing"]
+  ios: ["ecc:swiftui-patterns", "ecc:swift-concurrency-6-2"]
+  flutter: ["ecc:dart-flutter-patterns"]
+  react: ["ecc:react-patterns", "ecc:react-testing"]
+  react-native: ["ecc:react-native-patterns"]
+  rust: ["ecc:rust-patterns", "ecc:rust-testing"]
+  postgres: ["ecc:postgres-patterns", "ecc:database-migrations"]
+  mysql: ["ecc:database-migrations"]
+  docker: ["ecc:docker-patterns"]
+
+# Stack detection hints (Michael checks these at intake)
+stack_hints:
+  package.json: "typescript/javascript — check dependencies for react/vue/next"
+  tsconfig.json: typescript
+  build.gradle / build.gradle.kts: "kotlin/java — mobile if the android plugin is applied"
+  Package.swift / *.xcodeproj: swift (mobile)
+  pubspec.yaml: flutter (mobile)
+  pyproject.toml / requirements.txt: "python — check for django/fastapi"
+  go.mod: go
+  pom.xml / build.gradle with spring-boot: "java + spring-boot"
+  Cargo.toml: rust
+
+# Without the ECC plugin: the kit's own agent for each ecc: agent (default: every stack reviewer and specialist). The role card
+# still says which review it is (security, accessibility, performance, the stack), so one reviewer serves them all.
+ecc_fallback:
+  "ecc:architect": lead
+  "ecc:e2e-runner": qa-tester
+  "ecc:doc-updater": general-purpose
+  default: reviewer
+
+# Skills a role loads before it starts (ECC's — named in the role card only when ECC is there). The stack's own come from
+# stack_skills, per component.
+role_skills:
+  backend: ["ecc:tdd-workflow", "ecc:backend-patterns"]
+  frontend: ["ecc:tdd-workflow", "ecc:frontend-patterns"]
+  mobile: ["ecc:tdd-workflow", "ecc:android-clean-architecture"]
+  database: ["ecc:database-migrations"]
+  qa: ["ecc:verification-loop"]

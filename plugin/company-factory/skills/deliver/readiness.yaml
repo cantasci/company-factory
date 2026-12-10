@@ -1,0 +1,188 @@
+# Readiness catalog — what must be decided before a single card is cut.
+# The Business Analyst answers every applicable item from the request and the repository, with a source; an item
+# nobody can answer becomes a question for the human. `dl phase planning` refuses while any item is open.
+# The BA also adds items this catalog does not have (ids starting with "X-") when the request needs them.
+#
+# area: always | backend | frontend | mobile | data | integration | ui     (derived from the selected roles + request)
+# requires_role: when the item is DECIDED (not n_a), this role must be on the job — it is how the decision gets
+#   checked by the right ECC specialist (security → ecc:security-reviewer, a11y → ecc:a11y-architect, …)
+# ask: human — the item shapes the product (scope, architecture, UI, data, integrations, deployment). It is settled only
+#   by the request's own words (decided/n_a with a quote from the request), by a company or project standard that states
+#   it in so many words (source "standard: <file>" + its words verbatim — brand visual identity, architecture … from the
+#   job's knowledge) or by the human's answer — which Michael, the single point of contact, asks for and records (dl
+#   clarify). Any other repo file, a convention or silence is never enough: when neither the request nor a standard says
+#   it, the BA marks the item open, owner business, and the repo's conventions are at most one of the options. The BA
+#   never asks the human; it raises the item to Michael.
+# light: true — answered on the light path too (dl track light: a small change inside existing code). The others shape a
+#   product or a new part of one — new dependencies, data, integrations, UI, deployment, performance targets …; a light job
+#   that needs one of them is not light (dl track full).
+# project: true — the item describes the project, not the request (its architecture style, stack, test strategy, how it is
+#   deployed …). Once a delivered job has decided it, dl ship keeps the decision with the code
+#   (.deliver/knowledge/decisions.json) and later jobs carry it — it is not asked again. The BA answers one itself only when
+#   the request changes it. settings.readiness.carry false asks every item in every job.
+# Format: the same small YAML subset as roles.yaml.
+
+items:
+  # ---- product & scope ------------------------------------------------------------------------------------------
+  - id: PRD-goal
+    area: always
+    light: true
+    q: "What business outcome does this deliver, and how is success measured?"
+  - id: PRD-users
+    area: always
+    q: "Who uses it (roles/personas), and what may each role see or do?"
+  - id: PRD-scope
+    area: always
+    light: true
+    ask: human
+    q: "What is explicitly in scope and out of scope for this delivery?"
+  - id: PRD-acceptance
+    area: always
+    light: true
+    q: "Does every requirement have testable acceptance criteria with concrete examples?"
+  - id: PRD-conflicts
+    area: always
+    light: true
+    q: "Do any requirements, examples or clarifications contradict each other? How is each resolved?"
+  - id: PRD-priority
+    area: always
+    q: "What is the priority order (MoSCoW) if not everything can ship together?"
+
+  # ---- contracts ----------------------------------------------------------------------------------------------------
+  - id: CON-interface
+    area: always
+    light: true
+    q: "Are all public interfaces fully specified — names, inputs, outputs, types, units, signs, ranges, null/empty handling?"
+  - id: CON-errors
+    area: always
+    light: true
+    q: "What happens on invalid input and on failure (error types, codes, messages, fallbacks)?"
+  - id: CON-compat
+    area: always
+    light: true
+    q: "Must existing behaviour, APIs or data stay backward compatible? Is there versioning?"
+
+  # ---- architecture -------------------------------------------------------------------------------------------------
+  - id: ARC-style
+    project: true
+    area: always
+    ask: human
+    q: "Architecture style: monolith, modular monolith, microservices, library? Where does this change live?"
+  - id: ARC-components
+    area: always
+    ask: human
+    q: "Every component (service, BFF, app, library, worker, database) with its stack, repo path and owning role — written to readiness.json → architecture."
+  - id: ARC-ui
+    project: true
+    area: always
+    ask: human
+    q: "Is there a user interface — none, web, desktop or mobile app? Who uses it, and with which stack?"
+  - id: ARC-layer
+    project: true
+    area: always
+    ask: human
+    q: "Which layer owns the logic: BFF/API gateway or other middleware, core/domain service, shared library, client? Is there an API, and for whom?"
+  - id: ARC-stack
+    project: true
+    area: always
+    light: true
+    q: "Languages, frameworks and runtime versions From the repo's code or the request (quoted). A repo without code and a request that names no language → the best fit for the requirements, never a default: open, owner pm, with the evidence the request gives (the libraries, tools, platforms and data sources it names) and the alternatives — Michael decides it with that evidence quoted."
+  - id: ARC-deps
+    area: always
+    ask: human
+    q: "May the delivery add new dependencies or libraries (which, under which licences), or must it stay on what the repo already uses?"
+  - id: ARC-data
+    area: always
+    ask: human
+    q: "Is there a database or other store? What data is stored, in which store, with which schema and migrations; who owns it?"
+  - id: ARC-integration
+    area: always
+    ask: human
+    q: "Which external systems are called — protocol, auth, rate limits, timeouts, retries, failure behaviour?"
+  - id: ARC-async
+    area: backend
+    q: "Synchronous or asynchronous (queues, events, jobs)? Ordering and idempotency requirements?"
+
+  # ---- frontend / mobile ------------------------------------------------------------------------------------------
+  - id: FE-stack
+    project: true
+    area: frontend
+    q: "Web framework, design system/components, state management, supported browsers and screen sizes?"
+  - id: MOB-stack
+    project: true
+    area: mobile
+    q: "Native (Kotlin/Swift) or cross-platform (Flutter/React Native)? Minimum OS versions, devices, tablets?"
+  - id: MOB-offline
+    area: mobile
+    q: "Offline/poor-connectivity behaviour, background work, push notifications?"
+  - id: MOB-release
+    project: true
+    area: mobile
+    q: "How is it released (stores, internal distribution, feature flags, forced update)?"
+  - id: UX-a11y
+    project: true
+    area: ui
+    q: "Accessibility target (e.g. WCAG 2.1 AA): screen readers, contrast, keyboard/focus, dynamic type?"
+    requires_role: a11y
+
+  - id: UX-i18n
+    project: true
+    area: ui
+    q: "Languages, locale formats (dates, numbers, currency), RTL?"
+  - id: UX-design
+    area: ui
+    q: "Are there designs (screens, states: loading, empty, error) the UI must match?"
+
+  # ---- non-functional -----------------------------------------------------------------------------------------------
+  - id: NFR-performance
+    area: always
+    q: "Latency, throughput, data volume or load targets — or none for this delivery?"
+    requires_role: performance
+
+  - id: NFR-availability
+    area: backend
+    q: "Availability/resilience expectations, degradation when a dependency is down?"
+  - id: NFR-security
+    area: always
+    light: true
+    q: "Authentication, authorisation, input validation, secrets handling — what applies here?"
+    suggests_role: security
+
+  - id: NFR-privacy
+    area: always
+    light: true
+    q: "Personal or sensitive data involved (KVKK/GDPR)? Retention, masking, logging rules?"
+  - id: NFR-audit
+    area: always
+    q: "Must actions or changes be audited (who, what, when), and for how long?"
+  - id: NFR-observability
+    area: backend
+    q: "Logging, metrics, tracing and alerting required for this change?"
+  - id: NFR-compliance
+    project: true
+    area: always
+    q: "Domain regulations or internal policies that constrain the solution (e.g. banking regulation, model risk)?"
+
+  # ---- quality & delivery -------------------------------------------------------------------------------------------
+  - id: TST-strategy
+    project: true
+    area: always
+    light: true
+    q: "Test expectations: unit (dev, TDD), integration/e2e (QA), coverage, test data, test environments?"
+  - id: DEL-ci
+    project: true
+    area: always
+    q: "Which checks must pass to merge (lint, typecheck, tests, security scans)?"
+  - id: DEL-deploy
+    project: true
+    area: always
+    ask: human
+    q: "How and where is it deployed or consumed; feature flags; rollback; migration order?"
+  - id: DEL-inputs
+    area: always
+    q: "Does the work need something only a person can provide — credentials, API keys, accounts, sandbox access, licences, a .env file? Only with evidence: the request names a service or account to call, or the repo reads a secret (an .env.example, a config that reads an env var, a client that needs a key). No such evidence → n_a, with the evidence you checked as its source (e.g. 'no .env.example, no env reads in src/'). A .env file is never needed by default. For each input that is needed: what it is, the evidence (`evidence`: the request's words or the file that reads it), the absolute path where the human puts it (outside the repo, or git-ignored on the base branch), where the code reads it, its variable names (never values), one read-only check (e.g. a GET that reports only the HTTP status) and which work needs it — readiness.json → inputs. Michael asks the human for each one at the start; only the cards that name it (card.inputs) wait for it."
+  - id: DEL-docs
+    project: true
+    area: always
+    q: "Documentation, changelog or runbook updates required?"
+    requires_role: docs

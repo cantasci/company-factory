@@ -1,0 +1,98 @@
+{
+  "base_branch": "auto",
+  "max_parallel": 3,
+  "qa_early": true,
+  "driver": "michael",
+  "max_attempts": 2,
+  "gates": {
+    "plan": false
+  },
+  "verify_full": "",
+  "qa_verify_full": true,
+  "test_design": {
+    "risk": true
+  },
+  "review": {
+    "blind": "risk"
+  },
+  "quick": {
+    "max_files": 15,
+    "max_lines": 400
+  },
+  "light": {
+    "max_cards": 2,
+    "qa": false
+  },
+  "upstream": {
+    "engine": "auto",
+    "bmad_version": "6.12.2",
+    "review_rounds": 2,
+    "reask_rounds": 2,
+    "model": "",
+    "timeout_min": 20
+  },
+  "merge_verify": true,
+  "suite_reuse": true,
+  "suite_reuse_hours": 24,
+  "readiness": {
+    "carry": true
+  },
+  "keep_awake": true,
+  "checkpoints": true,
+  "ports": {},
+  "record_job": true,
+  "worktree_setup": "",
+  "worktree_exclude": [
+    "node_modules",
+    ".venv",
+    ".env",
+    ".claude/settings.local.json"
+  ],
+  "limits": {
+    "spec_bytes": 8000,
+    "fix_spec_bytes": 3000,
+    "context_chars": 3000
+  },
+  "gate_timeout": 1800,
+  "stop_guard_max": 5,
+  "merge_mode": "human",
+  "push_branches": "auto",
+  "tracker": {
+    "kind": "local",
+    "columns": {},
+    "jira": {
+      "project": "",
+      "issue_type": "Task",
+      "epic_type": "Epic",
+      "labels": [
+        "deliver"
+      ],
+      "api_version": "3"
+    }
+  },
+  "knowledge": {
+    "repo": "",
+    "branch": ""
+  },
+  "commit": {
+    "convention": "auto",
+    "merge_message": "",
+    "ai_attribution": false,
+    "role_in_message": false
+  },
+  "roles": {},
+  "ecc": "auto",
+  "budget": {
+    "usd": null,
+    "minutes": null
+  },
+  "prices_as_of": "2026-11-03",
+  "prices": {
+    "claude-fable-5-2": { "in": 8, "out": 40, "cw5m": 10, "cw1h": 16, "cr": 0.2 },
+    "claude-opus-5-5": { "in": 4, "out": 20, "cw5m": 5, "cw1h": 8, "cr": 0.2 },
+    "claude-sonnet-5-5": { "in": 2, "out": 10, "cw5m": 2.5, "cw1h": 4, "cr": 0.1 },
+    "claude-haiku-5-5": { "in": 0.1, "out": 0.5, "cw5m": 0.125, "cw1h": 0.2, "cr": 0.01 },
+    "claude-opus-5": { "in": 5, "out": 25, "cw5m": 6.25, "cw1h": 10, "cr": 0.5 },
+    "claude-sonnet-5": { "in": 2, "out": 10, "cw5m": 2.5, "cw1h": 4, "cr": 0.2 }
+  }
+}

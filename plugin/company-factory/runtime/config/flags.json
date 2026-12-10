@@ -1,0 +1,50 @@
+{
+  "$comment": "Machine-readable copy of docs/FEATURE-FLAGS.md. A test keeps the two in step. kind: module = a capability (off until verified, D-008); guardrail = fixed value, never overridable; setting = a value from an allowed list. 'verified' turns true only when the flag's spike + acceptance-test conditions in FEATURE-FLAGS.md are met.",
+  "flags": [
+    { "name": "factory.optimization_layer.enabled", "kind": "module", "default": false, "verified": false, "source": "V2.0 §14.3, V2.1 §40" },
+
+    { "name": "factory.execution_plan_adapter", "kind": "module", "default": false, "verified": false, "source": "SPK-INT1" },
+    { "name": "factory.budget.ledger", "kind": "module", "default": false, "verified": false, "source": "SPK-INT2" },
+    { "name": "factory.budget.reconciliation", "kind": "module", "default": false, "verified": false, "source": "D-024" },
+    { "name": "factory.context_optimizer", "kind": "module", "default": false, "verified": false, "source": "V2.0 §3.1" },
+    { "name": "factory.test_optimizer", "kind": "module", "default": false, "verified": false, "source": "V2.0 §3.2, §21" },
+    { "name": "factory.model_router", "kind": "module", "default": false, "verified": false, "source": "V2.0 §3.3, §20" },
+    { "name": "factory.retry_intelligence", "kind": "module", "default": false, "verified": false, "source": "V2.0 §3.4" },
+    { "name": "factory.parallel_execution", "kind": "module", "default": false, "verified": false, "source": "V2.1 §34" },
+    { "name": "factory.sandbox.enforced", "kind": "module", "default": false, "verified": false, "source": "SPK-INT3; false = execution refused" },
+    { "name": "factory.telemetry.learning", "kind": "module", "default": false, "verified": false, "source": "V2.0 §8, §23" },
+    { "name": "factory.df.pause_via_adapter", "kind": "module", "default": false, "verified": false, "source": "SPK-DF1, GAP-030" },
+
+    { "name": "ruflo.hook.pre_task", "kind": "module", "default": false, "verified": false, "source": "SPK-R2" },
+    { "name": "ruflo.hook.post_task", "kind": "module", "default": false, "verified": false, "source": "SPK-R2" },
+    { "name": "ruflo.hook.pre_edit", "kind": "module", "default": false, "verified": false, "source": "SPK-R2" },
+    { "name": "ruflo.hook.post_edit", "kind": "module", "default": false, "verified": false, "source": "SPK-R2" },
+    { "name": "ruflo.hook.route", "kind": "module", "default": false, "verified": false, "source": "SPK-R2, GAP-051" },
+    { "name": "ruflo.worker.testgaps", "kind": "module", "default": false, "verified": false, "source": "SPK-R2 (LLM)" },
+    { "name": "ruflo.worker.audit", "kind": "module", "default": false, "verified": false, "source": "SPK-R2 (LLM)" },
+    { "name": "ruflo.worker.optimize", "kind": "module", "default": false, "verified": false, "source": "SPK-R2 (LLM)" },
+    { "name": "ruflo.worker.consolidate", "kind": "module", "default": false, "verified": false, "source": "SPK-R2" },
+    { "name": "ruflo.daemon.enabled", "kind": "module", "default": false, "verified": false, "source": "SPK-R2 F2-F5" },
+    { "name": "ruflo.cost_tracker.plugin", "kind": "module", "default": false, "verified": false, "source": "SPK-R3 F4-F5" },
+    { "name": "ruflo.mcp.allow_npx_latest", "kind": "module", "default": false, "verified": false, "source": "SPK-R1 F5, GAP-040" },
+
+    { "name": "factory.sandbox.backend", "kind": "setting", "default": "container", "allowed": ["container", "seatbelt"], "source": "SPK-INT3 (container run F11-F15; Seatbelt has no cgroup limits, L2)" },
+    { "name": "ruflo.install.mode", "kind": "setting", "default": "plugin-pinned", "allowed": ["plugin-pinned"], "source": "D-020" },
+    { "name": "ruflo.init.profile", "kind": "setting", "default": "full-project-scoped", "allowed": ["full-project-scoped"], "source": "D-020" },
+    { "name": "ruflo.mcp.in_df_session", "kind": "setting", "default": "gated", "allowed": ["gated"], "source": "D-020; requires factory.mcp.gate" },
+    { "name": "ruflo.mcp.tool_allowlist", "kind": "setting", "default": [], "source": "SPK-R4 F9; tools are added one by one as their spikes pass" },
+
+    { "name": "ruflo.env.profile", "kind": "guardrail", "default": true, "immutable": true, "source": "SPK-R2 F11" },
+    { "name": "ruflo.advisor.consent", "kind": "guardrail", "default": false, "immutable": true, "source": "SPK-R2 F6 (never granted)" },
+    { "name": "ruflo.init.allow_drop_risky_settings", "kind": "guardrail", "default": false, "immutable": true, "source": "SPK-R1 F11, D-022" },
+    { "name": "factory.mcp.gate", "kind": "guardrail", "default": true, "immutable": true, "source": "D-020, GAP-055" },
+    { "name": "factory.df.independent_verify", "kind": "guardrail", "default": true, "immutable": true, "source": "SPK-DF2 F4, GAP-057" },
+    { "name": "factory.df.settings_pin", "kind": "guardrail", "default": true, "immutable": true, "source": "SPK-DF3 §4, GAP-058" },
+    { "name": "factory.df.seal_presence_check", "kind": "guardrail", "default": true, "immutable": true, "source": "SPK-DF2 F6" },
+    { "name": "factory.df.guard_hooks_pin", "kind": "guardrail", "default": true, "immutable": true, "source": "D-022" },
+    { "name": "factory.post_merge.review_decision", "kind": "guardrail", "default": "suite-always; ruflo-advice+michael-decides; ask-human-when-unsure", "immutable": true, "source": "D-021" },
+    { "name": "factory.command.shell_allowed", "kind": "guardrail", "default": false, "immutable": true, "source": "SPK-INT3 F1, F11" },
+    { "name": "factory.egress.default_action", "kind": "guardrail", "default": "deny", "immutable": true, "source": "SPK-INT3 F4-F5, F14" },
+    { "name": "factory.budget.allow_unreserved_requests", "kind": "guardrail", "default": false, "immutable": true, "source": "SPK-INT2" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "company-factory",
+  "version": "0.1.0",
+  "description": "Deliver Floor and Ruflo in one plugin, behind company-factory's safety layer: tool gate, sandbox, independent tests, permanent records.",
+  "author": {
+    "name": "cantasci"
+  },
+  "license": "Apache-2.0"
+}
